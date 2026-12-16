@@ -122,13 +122,15 @@ export default function Header() {
         <div className="topbar__right">
           {isOwnerUser(user) && (
             <button
-              className="pill-btn pill-btn--icon"
+              className="pill-btn"
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('async-open-owner-panel'))}
               title="Owner Live Control Panel (Ctrl+Shift+O)"
               aria-label="Owner Live Control Panel"
+              style={{ gap: 6, borderColor: 'rgba(34, 197, 94, 0.35)', background: 'rgba(34, 197, 94, 0.1)' }}
             >
-              <Radio size={14} strokeWidth={1.6} />
+              <span className="owner-visitor-dot" />
+              <span>Live</span>
             </button>
           )}
           <button className="pill-btn pill-btn--icon" type="button" onClick={() => setPaletteOpen(true)} title="Search (Ctrl/Cmd + K)">
