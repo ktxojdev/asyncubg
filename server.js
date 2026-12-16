@@ -7919,7 +7919,7 @@ async function requireOwnerUser(req) {
 
 app.post('/api/live/heartbeat', async (req, res) => {
   try {
-    const { clientId, page, viewport } = req.body || {};
+    const { clientId, page, viewport, visitorName } = req.body || {};
     const cid = String(clientId || '').trim().slice(0, 80);
     if (!cid) return res.status(400).json({ error: 'clientId required' });
 
@@ -7936,12 +7936,18 @@ app.post('/api/live/heartbeat', async (req, res) => {
       return res.json({ ok: true, announcements: [], messages: [] });
     }
 
+    const city = String(req.headers['x-vercel-ip-city'] || '').trim();
+    const country = String(req.headers['x-vercel-ip-country'] || '').trim();
+    const location = [decodeURIComponent(city || ''), country].filter(Boolean).join(', ');
+
     await pgDb.upsertLiveVisitor({
       clientId: cid,
       page: String(page || 'home'),
       userAgent: req.headers['user-agent'] || '',
       viewport: String(viewport || ''),
-      username
+      username,
+      visitorName: String(visitorName || '').trim(),
+      location
     });
     const [announcements, messages, commands, siteConfig] = await Promise.all([
       pgDb.listRecentLiveAnnouncements({ minutes: 15, limit: 10 }),
@@ -7973,13 +7979,14 @@ app.get('/api/live/owner/state', async (req, res) => {
   const owner = await requireOwnerUser(req);
   if (!owner) return res.status(403).json({ error: 'Owner access required' });
   try {
-    const [visitors, announcements, siteConfig, stats] = await Promise.all([
+    const [visitors, recentVisitors, announcements, siteConfig, stats] = await Promise.all([
       pgDb.listActiveLiveVisitors(),
+      pgDb.listRecentLiveVisitors(40),
       pgDb.listRecentLiveAnnouncements({ minutes: 720, limit: 25 }),
       pgDb.getLiveSiteConfig(),
       pgDb.getLiveOverviewStats()
     ]);
-    res.json({ ok: true, visitors, announcements, siteConfig, stats });
+    res.json({ ok: true, visitors, recentVisitors, announcements, siteConfig, stats });
   } catch (err) {
     res.status(500).json({ error: err.message || 'Failed to load live state' });
   }
@@ -8106,6 +8113,18 @@ app.post('/api/live/owner/chat/:clientId', async (req, res) => {
     res.json({ ok: true, message });
   } catch (err) {
     res.status(500).json({ error: err.message || 'Failed to send chat message' });
+  }
+});
+
+app.delete('/api/live/owner/chat/:clientId', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    const cid = String(req.params.clientId || '').trim();
+    await pgDb.clearLiveChatMessages(cid);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to clear chat' });
   }
 });
 

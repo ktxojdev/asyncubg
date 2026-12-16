@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Krillion — Deep-Cut Rare Answer Dive</title>
+  <link rel="icon" href="/games/krillion/icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg-top: #050a14;
+      --bg-mid: #0c1729;
+      --bg-bot: #02050b;
+      --card: rgba(13, 24, 48, 0.78);
+      --line: rgba(168, 186, 210, 0.18);
+      --line-hi: rgba(77, 227, 255, 0.42);
+      --ink: #e8f1ff;
+      --ink2: #a8bad2;
+      --ink3: #577395;
+      --cyan: #4de3ff;
+      --pink: #ff5d8f;
+      --mint: #4ade80;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 50% 12%, #123048 0%, var(--bg-mid) 36%, var(--bg-top) 70%, var(--bg-bot) 100%);
+      overflow-x: hidden;
+    }
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bubble {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(77, 227, 255, 0.5), rgba(77, 227, 255, 0.05));
+      border: 1px solid rgba(77, 227, 255, 0.25);
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      from { transform: translateY(0) scale(1); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.4; }
+      to { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(11, 21, 38, 0.85);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .mode-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink2);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pill:hover { border-color: var(--line-hi); color: var(--ink); }
+    .pill.on {
+      background: linear-gradient(135deg, rgba(77, 227, 255, 0.2), rgba(255, 93, 143, 0.18));
+      border-color: var(--cyan);
+      color: #fff;
+    }
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .hud-box {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    .hud-lbl { font-size: 11.5px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.06em; }
+    .hud-val { font-size: 22px; font-weight: 800; margin-top: 3px; color: var(--cyan); }
+    .hud-val.pink { color: var(--pink); }
+    .depth-track {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .depth-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      transition: width 0.55s cubic-bezier(.22, 1, .36, 1);
+    }
+    .card {
+      padding: 26px;
+      border-radius: 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .prompt-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink2);
+      margin-bottom: 10px;
+    }
+    .timer-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(77, 227, 255, 0.12);
+      border: 1px solid rgba(77, 227, 255, 0.35);
+      color: var(--cyan);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.low {
+      background: rgba(255, 93, 143, 0.16);
+      border-color: var(--pink);
+      color: var(--pink);
+    }
+    .prompt-q {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .prompt-sub {
+      font-size: 13.5px;
+      color: var(--ink2);
+      margin: 0 0 20px;
+    }
+    .answer-row {
+      display: flex;
+      gap: 10px;
+    }
+    .answer-inp {
+      flex: 1;
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(5, 10, 20, 0.72);
+      color: var(--ink);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .answer-inp:focus { border-color: var(--cyan); }
+    .btn-dive {
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--cyan), #22b8cf);
+      color: #050a14;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn-dive:hover { filter: brightness(1.08); }
+    .btn-dive:active { transform: scale(0.97); }
+    .btn-dive.pink {
+      background: linear-gradient(135deg, var(--pink), #ff85ad);
+      color: #fff;
+    }
+    .feedback {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .feedback.good { border-color: rgba(77, 227, 255, 0.5); background: rgba(77, 227, 255, 0.1); }
+    .feedback.rare { border-color: rgba(255, 93, 143, 0.6); background: rgba(255, 93, 143, 0.12); }
+    .feedback.miss { border-color: rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.09); }
+    .tier-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      color: var(--ink2);
+    }
+    @media (max-width: 600px) {
+      .hud { grid-template-columns: 1fr; }
+      .answer-row { flex-direction: column; }
+      .prompt-q { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bubbles" id="bubbles"></div>
+
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/games/krillion/icon.svg" alt="Krillion" />
+        <span>KRILLION</span>
+      </div>
+      <div class="mode-pills">
+        <button type="button" class="pill on" id="btnDaily">Daily Dive (7)</button>
+        <button type="button" class="pill" id="btnEndless">Endless Dive</button>
+        <button type="button" class="pill" id="btnZen">Zen Timer: OFF</button>
+      </div>
+    </header>
+
+    <section class="hud">
+      <div class="hud-box">
+        <div class="hud-lbl">Total Depth</div>
+        <div class="hud-val" id="hudDepth">0m</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-lbl">Ocean Zone</div>
+        <div class="hud-val pink" id="hudZone">Surface</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-lbl">Best Dive</div>
+        <div class="hud-val" id="hudBest">0m</div>
+      </div>
+    </section>
+
+    <div class="depth-track">
+      <div class="depth-fill" id="depthFill"></div>
+    </div>
+
+    <section class="card" id="stage"></section>
+  </main>
+
+  <script>
+    const PROMPTS = [
+      {
+        q: "Name a country in Europe that starts with the letter S",
+        hint: "Aim obscure — Sweden sinks shallow, San Marino dives deep.",
+        answers: [
+          { names: ["spain", "sweden", "switzerland", "scotland"], tier: "Surface", depth: 180 },
+          { names: ["serbia", "slovakia", "slovenia"], tier: "Twilight", depth: 620 },
+          { names: ["san marino"], tier: "Abyssal Cut", depth: 1650 }
+        ]
+      },
+      {
+        q: "Name a planet or moon in our Solar System",
+        hint: "Earth & Mars are crowded. Think outer moons.",
+        answers: [
+          { names: ["earth", "mars", "jupiter", "saturn", "venus", "mercury", "uranus", "neptune", "pluto", "moon"], tier: "Surface", depth: 160 },
+          { names: ["titan", "europa", "io", "ganymede", "callisto", "triton", "phobos", "deimos"], tier: "Deep", depth: 880 },
+          { names: ["enceladus", "mimas", "charon", "oberon", "miranda", "rhea", "iapetus", "hyperion", "ariel"], tier: "One in a Krillion", depth: 1950 }
+        ]
+      },
+      {
+        q: "Name an element on the Periodic Table with a 1-letter symbol",
+        hint: "H, O, C are everywhere. Try K, W, Y, or V.",
+        answers: [
+          { names: ["hydrogen", "oxygen", "carbon", "nitrogen", "fluorine", "sulfur", "iodine", "h", "o", "c", "n", "f", "s", "i"], tier: "Surface", depth: 200 },
+          { names: ["potassium", "phosphorus", "boron", "uranium", "tungsten", "k", "p", "b", "u", "w"], tier: "Deep", depth: 920 },
+          { names: ["vanadium", "yttrium", "v", "y"], tier: "One in a Krillion", depth: 2100 }
+        ]
+      },
+      {
+        q: "Name a fruit that has a hard pit or stone inside",
+        hint: "Peaches & cherries are obvious.",
+        answers: [
+          { names: ["peach", "plum", "cherry", "avocado", "mango"], tier: "Surface", depth: 190 },
+          { names: ["apricot", "nectarine", "olive", "date"], tier: "Twilight", depth: 740 },
+          { names: ["lychee", "longan", "rambutan", "jujube", "mirabelle", "sloe", "damson"], tier: "One in a Krillion", depth: 1850 }
+        ]
+      },
+      {
+        q: "Name an ocean creature without a backbone (invertebrate)",
+        hint: "Think beyond octopus and jellyfish.",
+        answers: [
+          { names: ["octopus", "jellyfish", "crab", "lobster", "shrimp", "starfish", "squid"], tier: "Surface", depth: 210 },
+          { names: ["krill", "clam", "oyster", "urchin", "sea urchin", "coral", "sponge", "nautilus", "cuttlefish"], tier: "Deep", depth: 960 },
+          { names: ["nudibranch", "tardigrade", "salp", "comb jelly", "ctenophore", "pyrosome", "brachiopod", "isopod", "mantis shrimp"], tier: "One in a Krillion", depth: 2250 }
+        ]
+      },
+      {
+        q: "Name a musical instrument in the brass or woodwind family",
+        hint: "Trumpet & flute stay near the top.",
+        answers: [
+          { names: ["trumpet", "flute", "clarinet", "saxophone", "sax", "trombone", "tuba", "french horn", "horn"], tier: "Surface", depth: 170 },
+          { names: ["oboe", "bassoon", "piccolo", "euphonium", "cornet", "recorder"], tier: "Twilight", depth: 790 },
+          { names: ["flugelhorn", "contrabassoon", "sousaphone", "english horn", "cor anglais", "didgeridoo", "ophicleide", "shawm", "crumhorn"], tier: "One in a Krillion", depth: 2050 }
+        ]
+      },
+      {
+        q: "Name a U.S. State that touches the Great Lakes",
+        hint: "Michigan & Illinois are popular; Pennsylvania only gets a tiny sliver.",
+        answers: [
+          { names: ["michigan", "illinois", "new york", "ohio", "wisconsin"], tier: "Surface", depth: 240 },
+          { names: ["minnesota", "indiana"], tier: "Twilight", depth: 820 },
+          { names: ["pennsylvania", "pa"], tier: "Abyssal Cut", depth: 1720 }
+        ]
+      },
+      {
+        q: "Name a programming language created before 2000",
+        hint: "Python & Java are classic. Try Haskell, Erlang, Forth, or Ada.",
+        answers: [
+          { names: ["c", "c++", "java", "python", "javascript", "js", "html", "php", "ruby", "perl", "sql"], tier: "Surface", depth: 190 },
+          { names: ["pascal", "fortran", "cobol", "lisp", "basic", "lua", "r"], tier: "Twilight", depth: 760 },
+          { names: ["haskell", "erlang", "ada", "forth", "prolog", "smalltalk", "ocaml", "scheme", "tcl", "awk"], tier: "One in a Krillion", depth: 1980 }
+        ]
+      },
+      {
+        q: "Name a color shade used in CSS / design that isn't basic (red, blue, green...)",
+        hint: "Think chartreuse, vermilion, cerulean, or puce.",
+        answers: [
+          { names: ["teal", "cyan", "magenta", "purple", "pink", "navy", "maroon", "aqua", "lime", "olive", "gold", "silver"], tier: "Surface", depth: 230 },
+          { names: ["crimson", "indigo", "violet", "turquoise", "coral", "salmon", "lavender", "beige", "plum", "khaki"], tier: "Twilight", depth: 720 },
+          { names: ["chartreuse", "vermilion", "cerulean", "puce", "periwinkle", "rebeccapurple", "aquamarine", "bisque", "thistle", "cornsilk", "gainsboro", "burlywood"], tier: "One in a Krillion", depth: 2150 }
+        ]
+      },
+      {
+        q: "Name a chess piece or special chess move",
+        hint: "En passant and castling dive way deeper than pawn or queen.",
+        answers: [
+          { names: ["pawn", "rook", "knight", "bishop", "queen", "king"], tier: "Surface", depth: 150 },
+          { names: ["castling", "castle", "check", "checkmate", "promotion", "stalemate"], tier: "Twilight", depth: 690 },
+          { names: ["en passant", "fianchetto", "zugzwang", "fork", "pin", "skewer", "discovered check"], tier: "One in a Krillion", depth: 1920 }
+        ]
+      },
+      {
+        q: "Name a desert anywhere on Earth",
+        hint: "Sahara is too crowded; think Atacama, Namib, Taklamakan.",
+        answers: [
+          { names: ["sahara", "mojave", "gobi", "arabian", "sonoran"], tier: "Surface", depth: 210 },
+          { names: ["kalahari", "chihuahuan", "patagonian", "great victoria", "antarctica"], tier: "Twilight", depth: 780 },
+          { names: ["atacama", "namib", "taklamakan", "karakum", "kyzylkum", "thar", "simpson", "danakil"], tier: "One in a Krillion", depth: 2040 }
+        ]
+      },
+      {
+        q: "Name a bone in the human body",
+        hint: "Femur & skull stay at the surface.",
+        answers: [
+          { names: ["femur", "skull", "rib", "ribs", "spine", "pelvis", "humerus", "tibia", "jaw", "collarbone", "clavicle"], tier: "Surface", depth: 190 },
+          { names: ["radius", "ulna", "fibula", "patella", "kneecap", "scapula", "sternum", "mandible"], tier: "Twilight", depth: 760 },
+          { names: ["stapes", "malleus", "incus", "hyoid", "scaphoid", "talus", "calcaneus", "ethmoid", "sphenoid", "vomer", "coccyx"], tier: "One in a Krillion", depth: 2180 }
+        ]
+      },
+      {
+        q: "Name a Shakespeare play",
+        hint: "Romeo & Juliet floats; Cymbeline or Troilus dives.",
+        answers: [
+          { names: ["romeo and juliet", "hamlet", "macbeth", "othello", "king lear", "julius caesar", "the tempest", "tempest"], tier: "Surface", depth: 200 },
+          { names: ["twelfth night", "midsummer night's dream", "a midsummer night's dream", "merchant of venice", "much ado about nothing", "richard iii"], tier: "Twilight", depth: 750 },
+          { names: ["cymbeline", "timon of athens", "coriolanus", "titus andronicus", "pericles", "measure for measure", "troilus and cressida"], tier: "One in a Krillion", depth: 2120 }
+        ]
+      },
+      {
+        q: "Name a type of cloud",
+        hint: "Cumulus is common. Mammatus or lenticular dives deep!",
+        answers: [
+          { names: ["cumulus", "stratus", "cirrus", "nimbus", "cumulonimbus"], tier: "Surface", depth: 220 },
+          { names: ["altocumulus", "altostratus", "nimbostratus", "stratocumulus", "cirrostratus", "cirrocumulus"], tier: "Twilight", depth: 820 },
+          { names: ["mammatus", "lenticular", "noctilucent", "nacreous", "pyrocumulus", "asperitas", "kelvin-helmholtz"], tier: "One in a Krillion", depth: 2200 }
+        ]
+      },
+      {
+        q: "Name a capital city in Africa",
+        hint: "Cairo & Nairobi are popular. Try Mbabane, Gaborone, or Windhoek.",
+        answers: [
+          { names: ["cairo", "nairobi", "accra", "lagos", "addis ababa", "rabat", "tunis", "algiers"], tier: "Surface", depth: 240 },
+          { names: ["dakar", "kampala", "lusaka", "harare", "kigali", "pretoria", "cape town", "maputo", "luanda"], tier: "Twilight", depth: 860 },
+          { names: ["gaborone", "windhoek", "mbabane", "maseru", "antananarivo", "ouagadougou", "yamassoukro", "yamoussoukro", "djibouti", "niamey", "bamako"], tier: "One in a Krillion", depth: 2100 }
+        ]
+      },
+      {
+        q: "Name a pasta shape",
+        hint: "Spaghetti & penne stay shallow.",
+        answers: [
+          { names: ["spaghetti", "penne", "macaroni", "fettuccine", "lasagna", "ravioli", "rigatoni", "fusilli", "linguine", "bowtie", "farfalle"], tier: "Surface", depth: 170 },
+          { names: ["tortellini", "gnocchi", "orzo", "rotini", "ziti", "pappardelle", "tagliatelle", "angel hair"], tier: "Twilight", depth: 710 },
+          { names: ["orecchiette", "cavatappi", "radiatori", "trofie", "pizzoccheri", "gemelli", "casarecce", "bucatini", "strozzapreti", "paccheri", "mafaldine"], tier: "One in a Krillion", depth: 1990 }
+        ]
+      }
+    ];
+
+    // Bubble ambience
+    const bubbleBox = document.getElementById('bubbles');
+    for (let i = 0; i < 22; i++) {
+      const b = document.createElement('span');
+      b.className = 'bubble';
+      const sz = 4 + Math.random() * 14;
+      b.style.width = sz + 'px';
+      b.style.height = sz + 'px';
+      b.style.left = (Math.random() * 100) + '%';
+      b.style.animationDuration = (6 + Math.random() * 10) + 's';
+      b.style.animationDelay = (-Math.random() * 10) + 's';
+      bubbleBox.appendChild(b);
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    }
+
+    function seededShuffle(arr, seedStr) {
+      let seed = 0;
+      for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        const j = seed % (i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getZone(depth) {
+      if (depth >= 9000) return "One in a Krillion!";
+      if (depth >= 6000) return "Hadal Trench";
+      if (depth >= 4000) return "Abyssal Zone";
+      if (depth >= 2200) return "Midnight Zone";
+      if (depth >= 900) return "Twilight Zone";
+      if (depth > 0) return "Sunlight Zone";
+      return "Surface";
+    }
+
+    let mode = 'daily';
+    let zen = false;
+    let deck = [];
+    let idx = 0;
+    let totalDepth = 0;
+    let history = [];
+    let timerLeft = 30;
+    let timerId = null;
+    let resolved = false;
+
+    function loadBest() {
+      return Number(localStorage.getItem('krillion_best_depth') || 0);
+    }
+    function saveBest(d) {
+      const cur = loadBest();
+      if (d > cur) localStorage.setItem('krillion_best_depth', String(d));
+    }
+
+    function updateHud() {
+      document.getElementById('hudDepth').textContent = totalDepth.toLocaleString() + 'm';
+      document.getElementById('hudZone').textContent = getZone(totalDepth);
+      document.getElementById('hudBest').textContent = loadBest().toLocaleString() + 'm';
+      const pct = Math.min(100, (totalDepth / 10000) * 100);
+      document.getElementById('depthFill').style.width = pct + '%';
+    }
+
+    function stopTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (zen || resolved) return;
+      timerLeft = 30;
+      timerId = setInterval(() => {
+        timerLeft--;
+        const pill = document.getElementById('timerPill');
+        if (pill) {
+          pill.textContent = timerLeft + 's';
+          pill.className = 'timer-pill' + (timerLeft <= 8 ? ' low' : '');
+        }
+        if (timerLeft <= 0) {
+          stopTimer();
+          submitAnswer('');
+        }
+      }, 1000);
+    }
+
+    function normalize(s) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9\s+]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function scorePrompt(prompt, rawInput) {
+      const clean = normalize(rawInput);
+      if (!clean) return { hit: false, depth: 0, tier: 'Missed', matched: '' };
+      for (const bucket of prompt.answers) {
+        for (const candidate of bucket.names) {
+          const nc = normalize(candidate);
+          if (clean === nc || (nc.length >= 4 && clean.includes(nc))) {
+            return { hit: true, depth: bucket.depth, tier: bucket.tier, matched: rawInput.trim() };
+          }
+        }
+      }
+      return { hit: false, depth: 0, tier: 'Unlisted / Miss', matched: rawInput.trim() };
+    }
+
+    function submitAnswer(forceVal) {
+      if (resolved) return;
+      resolved = true;
+      stopTimer();
+      const inp = document.getElementById('ansInput');
+      const val = forceVal !== undefined ? forceVal : (inp ? inp.value : '');
+      const prompt = deck[idx];
+      const res = scorePrompt(prompt, val);
+      totalDepth += res.depth;
+      saveBest(totalDepth);
+      history.push({ q: prompt.q, ...res });
+      updateHud();
+      renderStage(res);
+    }
+
+    function nextRound() {
+      idx++;
+      if (mode === 'daily' && idx >= 7) {
+        renderSummary();
+        return;
+      }
+      if (idx >= deck.length) {
+        deck = seededShuffle(PROMPTS, String(Date.now()));
+        idx = 0;
+      }
+      resolved = false;
+      renderStage(null);
+      startTimer();
+    }
+
+    function renderSummary() {
+      stopTimer();
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `
+        <div class="prompt-meta">
+          <span>Dive Complete</span>
+          <span class="tier-badge" style="background:rgba(77,227,255,0.16);color:var(--cyan)">${getZone(totalDepth)}</span>
+        </div>
+        <h2 class="prompt-q">You reached ${totalDepth.toLocaleString()}m!</h2>
+        <p class="prompt-sub">${history.filter(h => h.hit).length} / ${history.length} deep cuts landed.</p>
+        <div class="summary-list">
+          ${history.map((h, i) => `
+            <div class="summary-row">
+              <div>
+                <div style="font-weight:600">${i + 1}. ${h.q}</div>
+                <div style="font-size:12px;color:var(--ink2)">Answer: ${h.matched || '(timed out)'} · ${h.tier}</div>
+              </div>
+              <strong style="color:${h.depth >= 1200 ? 'var(--pink)' : h.hit ? 'var(--cyan)' : 'var(--ink3)'}">+${h.depth}m</strong>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" class="btn-dive pink" id="btnReplay">Dive Again</button>
+      `;
+      document.getElementById('btnReplay').onclick = () => startGame(mode);
+    }
+
+    function renderStage(result) {
+      const stage = document.getElementById('stage');
+      const prompt = deck[idx];
+      const roundLabel = mode === 'daily' ? `Round ${idx + 1} of 7` : `Round ${idx + 1} (Endless)`;
+      const sampleDeep = prompt.answers[prompt.answers.length - 1].names.slice(0, 3).join(', ');
+
+      stage.innerHTML = `
+        <div class="prompt-meta">
+          <span>${roundLabel}</span>
+          ${zen ? '<span class="timer-pill">Zen</span>' : `<span class="timer-pill" id="timerPill">${timerLeft}s</span>`}
+        </div>
+        <h2 class="prompt-q">${prompt.q}</h2>
+        <p class="prompt-sub">${prompt.hint}</p>
+
+        <form class="answer-row" id="diveForm">
+          <input type="text" class="answer-inp" id="ansInput" placeholder="Type the rarest valid answer you know..." autocomplete="off" ${resolved ? 'disabled' : ''} value="${result ? (result.matched || '').replace(/"/g, '&quot;') : ''}" />
+          ${resolved
+            ? `<button type="button" class="btn-dive pink" id="btnNext">${mode === 'daily' && idx === 6 ? 'See Dive Summary' : 'Next Depth →'}</button>`
+            : `<button type="submit" class="btn-dive">Dive</button>`
+          }
+        </form>
+
+        ${result ? `
+          <div class="feedback ${result.depth >= 1200 ? 'rare' : result.hit ? 'good' : 'miss'}">
+            <div>
+              <div style="font-weight:700;font-size:15px">
+                ${result.hit ? `+${result.depth}m (${result.tier})` : 'No match in rarity bank (+0m)'}
+              </div>
+              <div style="font-size:12.5px;color:var(--ink2);margin-top:3px">
+                Deep-cut examples: ${sampleDeep}
+              </div>
+            </div>
+            <span class="tier-badge" style="background:rgba(255,255,255,0.08);color:#fff">${getZone(totalDepth)}</span>
+          </div>
+        ` : ''}
+      `;
+
+      const form = document.getElementById('diveForm');
+      if (!resolved) {
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          submitAnswer();
+        };
+        setTimeout(() => document.getElementById('ansInput')?.focus(), 20);
+      } else {
+        document.getElementById('btnNext').onclick = nextRound;
+        setTimeout(() => document.getElementById('btnNext')?.focus(), 20);
+      }
+    }
+
+    function startGame(nextMode) {
+      mode = nextMode;
+      totalDepth = 0;
+      idx = 0;
+      history = [];
+      resolved = false;
+      deck = mode === 'daily'
+        ? seededShuffle(PROMPTS, todayKey()).slice(0, 7)
+        : seededShuffle(PROMPTS, String(Date.now()));
+      document.getElementById('btnDaily').className = 'pill' + (mode === 'daily' ? ' on' : '');
+      document.getElementById('btnEndless').className = 'pill' + (mode === 'endless' ? ' on' : '');
+      updateHud();
+      renderStage(null);
+      startTimer();
+    }
+
+    document.getElementById('btnDaily').onclick = () => startGame('daily');
+    document.getElementById('btnEndless').onclick = () => startGame('endless');
+    document.getElementById('btnZen').onclick = () => {
+      zen = !zen;
+      const btn = document.getElementById('btnZen');
+      btn.textContent = 'Zen Timer: ' + (zen ? 'ON' : 'OFF');
+      btn.className = 'pill' + (zen ? ' on' : '');
+      if (zen) stopTimer(); else startTimer();
+      renderStage(resolved ? history[history.length - 1] : null);
+    };
+
+    startGame('daily');
+  </script>
+</body>
+</html>

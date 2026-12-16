@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Lock, Megaphone, X } from 'lucide-react';
+import { Cloud, Lock, Megaphone, Sparkles, X } from 'lucide-react';
 import { api } from '../lib/api';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
@@ -23,6 +23,14 @@ function getClientId() {
   }
 }
 
+function getSavedVisitorName() {
+  try {
+    return String(localStorage.getItem('async_visitor_name') || '').trim();
+  } catch {
+    return '';
+  }
+}
+
 function getSeenSet(key) {
   try {
     const raw = localStorage.getItem(key);
@@ -36,6 +44,25 @@ function getSeenSet(key) {
 function saveSeenSet(key, set) {
   try {
     localStorage.setItem(key, JSON.stringify(Array.from(set).slice(-80)));
+  } catch {}
+}
+
+function playPingChime() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.18);
+    gain.gain.setValueAtTime(0.14, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.46);
   } catch {}
 }
 
@@ -72,12 +99,18 @@ export default function LiveBridge() {
   const lastOwnerMsgCountRef = useRef(0);
   const chatScrollRef = useRef(null);
 
+  const [visitorName, setVisitorName] = useState(getSavedVisitorName);
+  const [nameInput, setNameInput] = useState('');
+  const [nameError, setNameError] = useState('');
+
   const [chatMessages, setChatMessages] = useState([]);
   const [chatOpen, setChatOpen] = useState(false);
   const [replyText, setReplyText] = useState('');
   const [sendingReply, setSendingReply] = useState(false);
   const [siteConfig, setSiteConfig] = useState({});
   const [kickedMsg, setKickedMsg] = useState('');
+  const [remoteOverlay, setRemoteOverlay] = useState(null);
+  const [partyMode, setPartyMode] = useState(false);
 
   // Ctrl+Shift+O shortcut for owner
   useEffect(() => {
@@ -99,9 +132,25 @@ export default function LiveBridge() {
       case 'confetti':
         fireConfettiBurst();
         break;
+      case 'ping':
+        playPingChime();
+        pushNotification(p.title || 'Async Ping', p.message || 'Owner pinged your tab.', 'brand');
+        break;
+      case 'party':
+        fireConfettiBurst();
+        playPingChime();
+        setPartyMode(true);
+        setTimeout(() => setPartyMode(false), 9000);
+        break;
       case 'shake':
         document.body.classList.add('async-shake');
         setTimeout(() => document.body.classList.remove('async-shake'), 800);
+        break;
+      case 'overlay':
+        setRemoteOverlay({
+          title: p.title || 'Message from Async',
+          message: p.message || ''
+        });
         break;
       case 'toast':
         pushNotification(p.title || 'Async', p.message || '', 'brand');
@@ -118,26 +167,37 @@ export default function LiveBridge() {
       case 'kick':
         if (!owner) setKickedMsg(p.message || 'Session paused by Async owner.');
         break;
+      case 'unkick':
+        setKickedMsg('');
+        break;
+      case 'reset_name':
+        if (!owner) {
+          try { localStorage.removeItem('async_visitor_name'); } catch {}
+          setVisitorName('');
+          setNameInput('');
+        }
+        break;
       default:
         break;
     }
   }, [owner, navigate, pushNotification]);
 
-  const sendHeartbeat = useCallback(async () => {
+  const sendHeartbeat = useCallback(async (overrideName) => {
     try {
+      const currentName = overrideName !== undefined ? overrideName : visitorName;
       const res = await api('/api/live/heartbeat', {
         method: 'POST',
-        body: JSON.stringify({
+        body: {
           clientId: clientIdRef.current,
           page: view || 'home',
-          viewport: `${window.innerWidth}x${window.innerHeight}`
-        })
+          viewport: `${window.innerWidth}x${window.innerHeight}`,
+          visitorName: currentName || ''
+        }
       });
       if (!res?.ok) return;
 
       if (res.siteConfig) setSiteConfig(res.siteConfig);
 
-      // Process unseen announcements
       const incomingAnns = Array.isArray(res.announcements) ? res.announcements : [];
       let annsChanged = false;
       for (const ann of incomingAnns) {
@@ -149,7 +209,6 @@ export default function LiveBridge() {
       }
       if (annsChanged) saveSeenSet('async_seen_anns', seenAnnsRef.current);
 
-      // Process unseen remote commands
       const incomingCmds = Array.isArray(res.commands) ? res.commands : [];
       let cmdsChanged = false;
       for (const cmd of incomingCmds) {
@@ -161,7 +220,6 @@ export default function LiveBridge() {
       }
       if (cmdsChanged) saveSeenSet('async_seen_cmds', seenCmdsRef.current);
 
-      // Process 1-on-1 chat messages
       const msgs = Array.isArray(res.messages) ? res.messages : [];
       setChatMessages(msgs);
       const ownerMsgsCount = msgs.filter(m => m.sender === 'owner').length;
@@ -170,11 +228,11 @@ export default function LiveBridge() {
         setChatOpen(true);
       }
     } catch {}
-  }, [view, pushNotification, executeRemoteCommand]);
+  }, [view, visitorName, pushNotification, executeRemoteCommand]);
 
   useEffect(() => {
     sendHeartbeat();
-    const id = setInterval(sendHeartbeat, 4500);
+    const id = setInterval(() => sendHeartbeat(), 4000);
     return () => clearInterval(id);
   }, [sendHeartbeat]);
 
@@ -184,6 +242,19 @@ export default function LiveBridge() {
     }
   }, [chatMessages, chatOpen]);
 
+  const handleSaveName = (e) => {
+    e.preventDefault();
+    const clean = nameInput.trim().replace(/\s+/g, ' ').slice(0, 40);
+    if (clean.length < 2) {
+      setNameError('Please enter your real name (at least 2 characters).');
+      return;
+    }
+    try { localStorage.setItem('async_visitor_name', clean); } catch {}
+    setVisitorName(clean);
+    setNameError('');
+    sendHeartbeat(clean);
+  };
+
   const handleVisitorReply = async (e) => {
     e.preventDefault();
     const text = replyText.trim();
@@ -192,7 +263,7 @@ export default function LiveBridge() {
     try {
       const res = await api('/api/live/chat/reply', {
         method: 'POST',
-        body: JSON.stringify({ clientId: clientIdRef.current, body: text })
+        body: { clientId: clientIdRef.current, body: text }
       });
       if (res?.message) {
         setChatMessages(prev => [...prev, res.message]);
@@ -206,15 +277,66 @@ export default function LiveBridge() {
   };
 
   const banner = siteConfig?.banner;
+  const bannerTone = banner?.tone || 'ice';
   const maintenance = siteConfig?.maintenance;
 
   return (
     <>
+      {/* Party Mode Visual Glow */}
+      {partyMode && <div className="live-party-glow" aria-hidden="true" />}
+
+      {/* One-Time Real Name Entry Gate */}
+      {!visitorName && (
+        <div className="name-gate-overlay" role="dialog" aria-modal="true" aria-label="Enter your name">
+          <form className="name-gate-card" onSubmit={handleSaveName}>
+            <div className="name-gate-card__logo">
+              <Cloud size={26} strokeWidth={2} />
+            </div>
+            <h2 className="name-gate-card__title">Welcome to Async</h2>
+            <p className="name-gate-card__sub">
+              Please use your real name to continue. You only need to enter it once on this device.
+            </p>
+            <input
+              type="text"
+              className="input"
+              placeholder="Your real name (e.g. Omar Murad)"
+              value={nameInput}
+              onChange={(e) => {
+                setNameInput(e.target.value);
+                if (nameError) setNameError('');
+              }}
+              maxLength={40}
+              autoFocus
+            />
+            {nameError && <div className="name-gate-card__err">{nameError}</div>}
+            <button type="submit" className="btn btn--primary btn--full" style={{ marginTop: 12, height: 42 }}>
+              Continue
+            </button>
+          </form>
+        </div>
+      )}
+
       {/* Live Global Banner */}
       {banner?.active && banner?.text && (
-        <div className="live-site-banner" role="status">
+        <div className={`live-site-banner live-site-banner--${bannerTone}`} role="status">
           <Megaphone size={14} />
           <span>{banner.text}</span>
+        </div>
+      )}
+
+      {/* Remote Center Overlay Message */}
+      {remoteOverlay && (
+        <div className="modal-backdrop" onClick={() => setRemoteOverlay(null)}>
+          <div className="modal-box" style={{ maxWidth: 440, textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'inline-flex', width: 42, height: 42, borderRadius: 999, alignItems: 'center', justifyContent: 'center', background: 'var(--brand-soft)', color: 'var(--brand)', marginBottom: 12 }}>
+              <Sparkles size={18} />
+            </div>
+            <h3 style={{ margin: '0 0 8px' }}>{remoteOverlay.title}</h3>
+            <p style={{ margin: '0 0 18px', color: 'var(--ink2)', lineHeight: 1.5 }}>{remoteOverlay.message}</p>
+            <button type="button" className="btn btn--primary" onClick={() => setRemoteOverlay(null)}>
+              Got it
+            </button>
+          </div>
         </div>
       )}
 
@@ -222,9 +344,9 @@ export default function LiveBridge() {
       {!owner && (maintenance?.active || kickedMsg) && (
         <div className="live-lock-overlay">
           <div className="live-lock-card">
-            <Lock size={28} style={{ marginBottom: 10, color: '#7dc3ff' }} />
+            <Lock size={28} style={{ marginBottom: 10, color: 'var(--brand)' }} />
             <h2 style={{ margin: '0 0 8px' }}>Async</h2>
-            <p style={{ margin: 0, color: 'var(--text-2)' }}>
+            <p style={{ margin: 0, color: 'var(--ink2)' }}>
               {kickedMsg || maintenance?.message || 'Async is currently locked by the owner.'}
             </p>
           </div>

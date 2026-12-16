@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  Check, Crown, ExternalLink, Lock, Megaphone, MessageSquare, Navigation,
-  Pencil, Radio, RefreshCw, RotateCw, Search, Send, ShieldAlert, Sparkles,
-  Trash2, Users, Zap
+  Bell, Check, Clock, Crown, ExternalLink, Lock, Megaphone, MessageSquare,
+  Navigation, PartyPopper, Pencil, Radio, RefreshCw, RotateCcw, RotateCw,
+  Search, Send, ShieldAlert, Sparkles, Trash2, Unlock, UserCheck, Users, Zap
 } from 'lucide-react';
 import { api } from '../lib/api';
 import { useApp } from '../context/AppContext';
@@ -19,26 +19,37 @@ function formatDuration(seconds) {
   return `${h}h ${m % 60}m`;
 }
 
+function formatAgo(iso) {
+  if (!iso) return '—';
+  const diff = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+  if (diff < 60) return `${diff}s ago`;
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  return `${Math.floor(diff / 3600)}h ago`;
+}
+
 const PAGES = ['home', 'games', 'movies', 'music', 'ai', 'settings'];
+const QUICK_CHATS = ['hey!', 'wyd', 'welcome to async', 'check games tab'];
 
 export default function OwnerPanelView() {
   const { navigate, showToast } = useApp();
   const { user } = useAuth();
   const owner = isOwnerUser(user);
 
-  const [tab, setTab] = useState('visitors'); // visitors | broadcast | users
+  const [tab, setTab] = useState('visitors'); // visitors | history | broadcast | users
   const [visitors, setVisitors] = useState([]);
+  const [recentVisitors, setRecentVisitors] = useState([]);
   const [announcements, setAnnouncements] = useState([]);
-  const [siteConfig, setSiteConfig] = useState({});
   const [stats, setStats] = useState({ totalUsers: 0, totalPlus: 0, totalAnnouncements: 0, totalChats: 0 });
   const [loading, setLoading] = useState(true);
+  const [visitorFilter, setVisitorFilter] = useState('');
 
-  // Broadcast & site config state
+  // Quick Broadcast & Site Config
   const [annTitle, setAnnTitle] = useState('Async');
   const [annMsg, setAnnMsg] = useState('');
   const [postingAnn, setPostingAnn] = useState(false);
 
   const [bannerText, setBannerText] = useState('');
+  const [bannerTone, setBannerTone] = useState('ice');
   const [bannerActive, setBannerActive] = useState(false);
   const [maintMsg, setMaintMsg] = useState('Async is undergoing quick maintenance. Back soon.');
   const [maintActive, setMaintActive] = useState(false);
@@ -46,9 +57,11 @@ export default function OwnerPanelView() {
 
   // Global mass action inputs
   const [massToast, setMassToast] = useState('');
+  const [massOverlayTitle, setMassOverlayTitle] = useState('Announcement');
+  const [massOverlayMsg, setMassOverlayMsg] = useState('');
   const [massPage, setMassPage] = useState('games');
 
-  // Visitor rename & chat & targeted command
+  // Visitor rename, chat & targeted command
   const [editingCid, setEditingCid] = useState('');
   const [editingLabel, setEditingLabel] = useState('');
   const [activeCid, setActiveCid] = useState('');
@@ -56,6 +69,7 @@ export default function OwnerPanelView() {
   const [ownerReply, setOwnerReply] = useState('');
   const [sendingMsg, setSendingMsg] = useState(false);
   const [targetToast, setTargetToast] = useState('');
+  const [targetOverlay, setTargetOverlay] = useState('');
   const [targetPage, setTargetPage] = useState('games');
   const [targetUrl, setTargetUrl] = useState('');
   const chatScrollRef = useRef(null);
@@ -71,11 +85,12 @@ export default function OwnerPanelView() {
       const res = await api('/api/live/owner/state');
       if (res?.ok) {
         setVisitors(Array.isArray(res.visitors) ? res.visitors : []);
+        setRecentVisitors(Array.isArray(res.recentVisitors) ? res.recentVisitors : []);
         setAnnouncements(Array.isArray(res.announcements) ? res.announcements : []);
         const cfg = res.siteConfig || {};
-        setSiteConfig(cfg);
         if (cfg.banner) {
           setBannerActive(Boolean(cfg.banner.active));
+          if (cfg.banner.tone) setBannerTone(cfg.banner.tone);
           if (cfg.banner.text && !bannerText) setBannerText(cfg.banner.text);
         }
         if (cfg.maintenance) {
@@ -136,14 +151,14 @@ export default function OwnerPanelView() {
 
   if (!owner) {
     return (
-      <section className="view-wrap">
-        <div className="glass-card" style={{ maxWidth: 480, margin: '48px auto', padding: 28, textAlign: 'center' }}>
-          <Lock size={28} style={{ marginBottom: 10, opacity: 0.7 }} />
+      <section className="page view-wrap">
+        <div className="card" style={{ maxWidth: 460, margin: '48px auto', padding: 28, textAlign: 'center' }}>
+          <Lock size={28} style={{ marginBottom: 10, color: 'var(--ink3)' }} />
           <h2 style={{ margin: '0 0 8px' }}>Owner Access Required</h2>
-          <p style={{ color: 'var(--text-3)', marginBottom: 18 }}>
+          <p style={{ color: 'var(--ink2)', marginBottom: 18 }}>
             This live command center is restricted to the Async owner account.
           </p>
-          <button type="button" className="btn-prim" onClick={() => navigate('home')}>
+          <button type="button" className="btn btn--primary" onClick={() => navigate('home')}>
             Back to Home
           </button>
         </div>
@@ -155,7 +170,7 @@ export default function OwnerPanelView() {
     try {
       const res = await api('/api/live/owner/command', {
         method: 'POST',
-        body: JSON.stringify({ targetClientId, action, payload })
+        body: { targetClientId, action, payload }
       });
       if (res?.ok) showToast(okMsg);
     } catch (err) {
@@ -171,11 +186,11 @@ export default function OwnerPanelView() {
     try {
       const res = await api('/api/live/owner/announce', {
         method: 'POST',
-        body: JSON.stringify({ title: annTitle.trim() || 'Async', message: msg })
+        body: { title: annTitle.trim() || 'Async', message: msg }
       });
       if (res?.ok) {
         setAnnMsg('');
-        showToast('Broadcast sent to all online users');
+        showToast('Broadcast sent to everyone online');
         loadState();
       }
     } catch (err) {
@@ -191,13 +206,13 @@ export default function OwnerPanelView() {
     try {
       await api('/api/live/owner/config', {
         method: 'POST',
-        body: JSON.stringify({
+        body: {
           key: 'banner',
-          value: { active: nextActive, text: bannerText.trim() || 'Announcement from Async' }
-        })
+          value: { active: nextActive, tone: bannerTone, text: bannerText.trim() || 'Announcement from Async' }
+        }
       });
       setBannerActive(nextActive);
-      showToast(nextActive ? 'Live site banner enabled' : 'Live site banner cleared');
+      showToast(nextActive ? 'Live banner enabled' : 'Live banner cleared');
       loadState();
     } catch (err) {
       showToast('Failed to update banner', err.message);
@@ -212,16 +227,16 @@ export default function OwnerPanelView() {
     try {
       await api('/api/live/owner/config', {
         method: 'POST',
-        body: JSON.stringify({
+        body: {
           key: 'maintenance',
           value: { active: nextActive, message: maintMsg.trim() || 'Async is undergoing maintenance.' }
-        })
+        }
       });
       setMaintActive(nextActive);
-      showToast(nextActive ? 'Site lock / maintenance ON' : 'Site lock / maintenance OFF');
+      showToast(nextActive ? 'Site lock enabled' : 'Site lock disabled');
       loadState();
     } catch (err) {
-      showToast('Failed to update maintenance mode', err.message);
+      showToast('Failed to update maintenance lock', err.message);
     } finally {
       setSavingConfig(false);
     }
@@ -231,7 +246,7 @@ export default function OwnerPanelView() {
     try {
       await api(`/api/live/owner/visitors/${encodeURIComponent(cid)}/rename`, {
         method: 'POST',
-        body: JSON.stringify({ label: editingLabel.trim() })
+        body: { label: editingLabel.trim() }
       });
       setEditingCid('');
       setEditingLabel('');
@@ -241,15 +256,14 @@ export default function OwnerPanelView() {
     }
   };
 
-  const handleSendChat = async (e) => {
-    e.preventDefault();
-    const text = ownerReply.trim();
-    if (!text || !activeCid || sendingMsg) return;
+  const sendOwnerChatText = async (text) => {
+    const clean = String(text || '').trim();
+    if (!clean || !activeCid || sendingMsg) return;
     setSendingMsg(true);
     try {
       const res = await api(`/api/live/owner/chat/${encodeURIComponent(activeCid)}`, {
         method: 'POST',
-        body: JSON.stringify({ body: text })
+        body: { body: clean }
       });
       if (res?.message) {
         setChatMsgs(prev => [...prev, res.message]);
@@ -263,11 +277,23 @@ export default function OwnerPanelView() {
     }
   };
 
+  const handleClearChat = async () => {
+    if (!activeCid) return;
+    try {
+      await api(`/api/live/owner/chat/${encodeURIComponent(activeCid)}`, { method: 'DELETE' });
+      setChatMsgs([]);
+      showToast('Chat cleared');
+      loadState();
+    } catch {
+      showToast('Failed to clear chat');
+    }
+  };
+
   const handleUpdateUser = async (uid, updates) => {
     try {
       const res = await api(`/api/live/owner/users/${encodeURIComponent(uid)}`, {
         method: 'POST',
-        body: JSON.stringify(updates)
+        body: updates
       });
       if (res?.user) {
         setUsersList(prev => prev.map(u => (u.id === uid ? res.user : u)));
@@ -279,7 +305,19 @@ export default function OwnerPanelView() {
     }
   };
 
-  const activeVisitor = visitors.find(v => v.clientId === activeCid);
+  const filteredVisitors = visitors.filter(v => {
+    const q = visitorFilter.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      (v.label || '').toLowerCase().includes(q) ||
+      (v.visitorName || '').toLowerCase().includes(q) ||
+      (v.username || '').toLowerCase().includes(q) ||
+      (v.page || '').toLowerCase().includes(q) ||
+      (v.location || '').toLowerCase().includes(q)
+    );
+  });
+
+  const activeVisitor = visitors.find(v => v.clientId === activeCid) || recentVisitors.find(v => v.clientId === activeCid);
   const pageCounts = visitors.reduce((acc, v) => {
     const p = v.page || 'home';
     acc[p] = (acc[p] || 0) + 1;
@@ -287,29 +325,34 @@ export default function OwnerPanelView() {
   }, {});
 
   return (
-    <section className="view-wrap owner-dash">
-      {/* Header & Stats Bar */}
+    <section className="page page--wide view-wrap owner-dash">
+      {/* Header + Segmented Navigation */}
       <div className="owner-dash__head">
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span className="owner-live__badge"><Radio size={15} /></span>
-            <h1 style={{ margin: 0, fontSize: 24, letterSpacing: '-0.02em' }}>Owner Command Center</h1>
+            <h1 className="serif" style={{ margin: 0, fontSize: 26, letterSpacing: '-0.025em' }}>Owner Command Center</h1>
           </div>
-          <p style={{ margin: '4px 0 0', color: 'var(--text-3)', fontSize: 13 }}>
-            Real-time visitors, 1-on-1 chat, global broadcasts, remote actions, and user management.
+          <p style={{ margin: '4px 0 0', color: 'var(--ink2)', fontSize: 13.5 }}>
+            Live visitors with real names, 1-on-1 chat, broadcasts, remote screen actions, and account control.
           </p>
         </div>
 
         <div className="owner-dash__tabs">
-          <button type="button" className={`pill-btn${tab === 'visitors' ? ' on' : ''}`} onClick={() => setTab('visitors')}>
-            <Users size={14} /> <span>Live Visitors ({visitors.length})</span>
-          </button>
-          <button type="button" className={`pill-btn${tab === 'broadcast' ? ' on' : ''}`} onClick={() => setTab('broadcast')}>
-            <Megaphone size={14} /> <span>Broadcast & Site Control</span>
-          </button>
-          <button type="button" className={`pill-btn${tab === 'users' ? ' on' : ''}`} onClick={() => setTab('users')}>
-            <Crown size={14} /> <span>Users ({stats.totalUsers})</span>
-          </button>
+          <div className="seg">
+            <button type="button" className={tab === 'visitors' ? 'on' : ''} onClick={() => setTab('visitors')}>
+              <Users size={13} /> Live ({visitors.length})
+            </button>
+            <button type="button" className={tab === 'history' ? 'on' : ''} onClick={() => setTab('history')}>
+              <Clock size={13} /> Log ({recentVisitors.length})
+            </button>
+            <button type="button" className={tab === 'broadcast' ? 'on' : ''} onClick={() => setTab('broadcast')}>
+              <Megaphone size={13} /> Broadcast & Control
+            </button>
+            <button type="button" className={tab === 'users' ? 'on' : ''} onClick={() => setTab('users')}>
+              <Crown size={13} /> Users ({stats.totalUsers})
+            </button>
+          </div>
           <button type="button" className="pill-btn pill-btn--icon" onClick={loadState} title="Refresh now">
             <RefreshCw size={14} />
           </button>
@@ -323,12 +366,12 @@ export default function OwnerPanelView() {
           <strong className="owner-stat-val" style={{ color: '#4ade80' }}>{visitors.length}</strong>
         </div>
         <div className="owner-stat-card">
-          <span className="owner-stat-label">Registered Users</span>
-          <strong className="owner-stat-val">{stats.totalUsers}</strong>
+          <span className="owner-stat-label">24h Visitors</span>
+          <strong className="owner-stat-val">{recentVisitors.length}</strong>
         </div>
         <div className="owner-stat-card">
-          <span className="owner-stat-label">Async+ Members</span>
-          <strong className="owner-stat-val" style={{ color: '#7dc3ff' }}>{stats.totalPlus}</strong>
+          <span className="owner-stat-label">Accounts (Async+)</span>
+          <strong className="owner-stat-val" style={{ color: 'var(--brand)' }}>{stats.totalUsers} ({stats.totalPlus})</strong>
         </div>
         <div className="owner-stat-card">
           <span className="owner-stat-label">Broadcasts / Chats</span>
@@ -336,26 +379,26 @@ export default function OwnerPanelView() {
         </div>
       </div>
 
-      {/* Quick Global Announcement Bar */}
+      {/* Instant Global Broadcast Bar */}
       <form className="owner-live__announce" onSubmit={handleBroadcast}>
         <div className="owner-live__announce-row">
           <input
             type="text"
-            className="field-inp"
-            style={{ maxWidth: 150 }}
+            className="input"
+            style={{ maxWidth: 165 }}
             placeholder="Title (Async)"
             value={annTitle}
             onChange={(e) => setAnnTitle(e.target.value)}
           />
           <input
             type="text"
-            className="field-inp"
-            style={{ flex: 1 }}
+            className="input"
+            style={{ flex: 1, minWidth: 220 }}
             placeholder="Send an instant popup announcement to everyone on Async..."
             value={annMsg}
             onChange={(e) => setAnnMsg(e.target.value)}
           />
-          <button type="submit" className="btn-prim" disabled={postingAnn || !annMsg.trim()}>
+          <button type="submit" className="btn btn--primary" style={{ height: 40 }} disabled={postingAnn || !annMsg.trim()}>
             <Send size={14} />
             <span>{postingAnn ? 'Sending...' : 'Broadcast Now'}</span>
           </button>
@@ -367,21 +410,34 @@ export default function OwnerPanelView() {
         <div className="owner-dash__split">
           <div className="owner-panel-box">
             <div className="owner-panel-box__head">
-              <strong>Active Visitors ({visitors.length})</strong>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {Object.entries(pageCounts).map(([pg, cnt]) => (
-                  <span key={pg} className="owner-visitor-tag">{pg}: {cnt}</span>
-                ))}
+              <div>
+                <strong>Active Visitors ({filteredVisitors.length})</strong>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
+                  {Object.entries(pageCounts).map(([pg, cnt]) => (
+                    <span key={pg} className="owner-visitor-tag">{pg}: {cnt}</span>
+                  ))}
+                </div>
+              </div>
+              <div className="search-box" style={{ height: 34, width: 190 }}>
+                <Search size={13} />
+                <input
+                  type="search"
+                  placeholder="Filter visitors..."
+                  value={visitorFilter}
+                  onChange={(e) => setVisitorFilter(e.target.value)}
+                />
               </div>
             </div>
 
             {loading ? (
               <div className="owner-live__empty">Loading live visitors...</div>
-            ) : visitors.length === 0 ? (
-              <div className="owner-live__empty">No active visitors in the last 90 seconds.</div>
+            ) : filteredVisitors.length === 0 ? (
+              <div className="owner-live__empty">
+                No active visitors in the last 90 seconds. Open another tab or wait ~4 seconds for heartbeats to sync.
+              </div>
             ) : (
-              <div className="owner-live__list" style={{ maxHeight: 520 }}>
-                {visitors.map(v => {
+              <div className="owner-live__list" style={{ maxHeight: 540 }}>
+                {filteredVisitors.map(v => {
                   const isEditing = editingCid === v.clientId;
                   const isSelected = activeCid === v.clientId;
                   return (
@@ -397,8 +453,8 @@ export default function OwnerPanelView() {
                           <div className="owner-visitor-edit" onClick={(e) => e.stopPropagation()}>
                             <input
                               type="text"
-                              className="field-inp"
-                              style={{ height: 28, padding: '0 8px', fontSize: 13 }}
+                              className="input"
+                              style={{ height: 28, padding: '0 10px', fontSize: 12.5 }}
                               value={editingLabel}
                               onChange={(e) => setEditingLabel(e.target.value)}
                               onKeyDown={(e) => e.key === 'Enter' && handleRenameSave(v.clientId)}
@@ -431,11 +487,14 @@ export default function OwnerPanelView() {
                           </>
                         )}
                         <span className="owner-visitor-tag">{v.page}</span>
+                        {v.visitorName && v.visitorName !== v.label && (
+                          <span className="owner-visitor-tag">Name: {v.visitorName}</span>
+                        )}
                         {v.username && <span className="owner-visitor-tag">@{v.username}</span>}
                         <button
                           type="button"
-                          className="pill-btn"
-                          style={{ marginLeft: 'auto', height: 28, padding: '0 10px', fontSize: 12 }}
+                          className="btn btn--sm"
+                          style={{ marginLeft: 'auto', height: 28 }}
                           onClick={(e) => {
                             e.stopPropagation();
                             setActiveCid(v.clientId);
@@ -446,10 +505,10 @@ export default function OwnerPanelView() {
                         </button>
                       </div>
                       <div className="owner-visitor-card__sub">
-                        Browsing {v.page} for {formatDuration(v.onlineSeconds)}
+                        Browsing <strong>{v.page}</strong> for {formatDuration(v.onlineSeconds)}
                       </div>
                       <div className="owner-visitor-card__meta">
-                        {v.deviceSummary}{v.viewport ? `, ${v.viewport}` : ''} · {v.clientId.slice(0, 12)}
+                        {v.deviceSummary}{v.viewport ? `, ${v.viewport}` : ''}{v.location ? ` · ${v.location}` : ''}
                       </div>
                     </div>
                   );
@@ -458,16 +517,27 @@ export default function OwnerPanelView() {
             )}
           </div>
 
-          {/* Right Pane: Selected Visitor Chat + Remote Actions */}
+          {/* Right Pane: Selected Visitor Remote Actions + 1-on-1 Chat */}
           <div className="owner-panel-box">
             <div className="owner-panel-box__head">
-              <strong>{activeVisitor ? `Controlling: ${activeVisitor.label}` : 'Select a Visitor'}</strong>
-              {activeVisitor && <span className="owner-visitor-tag">{activeVisitor.page}</span>}
+              <div>
+                <strong>{activeVisitor ? `Controlling: ${activeVisitor.label}` : 'Select a Visitor'}</strong>
+                {activeVisitor?.location && (
+                  <div style={{ fontSize: 11.5, color: 'var(--ink3)', marginTop: 2 }}>
+                    {activeVisitor.location} · {activeVisitor.deviceSummary}
+                  </div>
+                )}
+              </div>
+              {activeVisitor && (
+                <span className="owner-visitor-tag">
+                  {activeVisitor.isOnline ? 'Online' : `Seen ${formatAgo(activeVisitor.lastSeen)}`}
+                </span>
+              )}
             </div>
 
             {!activeVisitor ? (
               <div className="owner-live__empty">
-                Click any visitor on the left to chat with them 1-on-1 or run live remote actions on their screen.
+                Click any visitor on the left to chat 1-on-1, open popups, send sounds/effects, redirect them, reset their name gate, or lock their screen.
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
@@ -475,34 +545,29 @@ export default function OwnerPanelView() {
                 <div className="owner-actions-box">
                   <div className="owner-live__section-title"><Zap size={13} /> Remote Actions on {activeVisitor.label}</div>
                   <div className="owner-actions-row">
-                    <button
-                      type="button"
-                      className="pill-btn"
-                      onClick={() => sendCommand(activeVisitor.clientId, 'confetti', {}, `Confetti sent to ${activeVisitor.label}`)}
-                    >
-                      <Sparkles size={13} /> Confetti
+                    <button type="button" className="btn btn--sm" onClick={() => sendCommand(activeVisitor.clientId, 'confetti', {}, `Confetti sent to ${activeVisitor.label}`)}>
+                      <Sparkles size={12} /> Confetti
                     </button>
-                    <button
-                      type="button"
-                      className="pill-btn"
-                      onClick={() => sendCommand(activeVisitor.clientId, 'shake', {}, `Screen shake sent to ${activeVisitor.label}`)}
-                    >
-                      <Zap size={13} /> Shake Screen
+                    <button type="button" className="btn btn--sm" onClick={() => sendCommand(activeVisitor.clientId, 'ping', { title: 'Async', message: 'Hey! Check your screen.' }, `Pinged ${activeVisitor.label}`)}>
+                      <Bell size={12} /> Ping Sound
                     </button>
-                    <button
-                      type="button"
-                      className="pill-btn"
-                      onClick={() => sendCommand(activeVisitor.clientId, 'reload', {}, `Reload queued for ${activeVisitor.label}`)}
-                    >
-                      <RotateCw size={13} /> Force Reload
+                    <button type="button" className="btn btn--sm" onClick={() => sendCommand(activeVisitor.clientId, 'party', {}, `Party mode sent to ${activeVisitor.label}`)}>
+                      <PartyPopper size={12} /> Party Mode
                     </button>
-                    <button
-                      type="button"
-                      className="pill-btn"
-                      style={{ borderColor: 'rgba(239, 68, 68, 0.4)', color: '#fca5a5' }}
-                      onClick={() => sendCommand(activeVisitor.clientId, 'kick', { message: 'Session paused by Async owner.' }, `Locked ${activeVisitor.label}`)}
-                    >
-                      <ShieldAlert size={13} /> Lock / Kick
+                    <button type="button" className="btn btn--sm" onClick={() => sendCommand(activeVisitor.clientId, 'shake', {}, `Shake sent to ${activeVisitor.label}`)}>
+                      <Zap size={12} /> Shake
+                    </button>
+                    <button type="button" className="btn btn--sm" onClick={() => sendCommand(activeVisitor.clientId, 'reload', {}, `Reload sent to ${activeVisitor.label}`)}>
+                      <RotateCw size={12} /> Reload
+                    </button>
+                    <button type="button" className="btn btn--sm" onClick={() => sendCommand(activeVisitor.clientId, 'reset_name', {}, `Name prompt reset for ${activeVisitor.label}`)}>
+                      <RotateCcw size={12} /> Reset Name
+                    </button>
+                    <button type="button" className="btn btn--sm btn--danger" onClick={() => sendCommand(activeVisitor.clientId, 'kick', { message: 'Session paused by Async owner.' }, `Locked ${activeVisitor.label}`)}>
+                      <ShieldAlert size={12} /> Lock
+                    </button>
+                    <button type="button" className="btn btn--sm" onClick={() => sendCommand(activeVisitor.clientId, 'unkick', {}, `Unlocked ${activeVisitor.label}`)}>
+                      <Unlock size={12} /> Unlock
                     </button>
                   </div>
 
@@ -510,15 +575,16 @@ export default function OwnerPanelView() {
                     <div style={{ display: 'flex', gap: 6 }}>
                       <input
                         type="text"
-                        className="field-inp"
+                        className="input"
                         style={{ height: 34, fontSize: 12.5 }}
-                        placeholder="Send private alert popup..."
+                        placeholder="Send private notification popup..."
                         value={targetToast}
                         onChange={(e) => setTargetToast(e.target.value)}
                       />
                       <button
                         type="button"
-                        className="pill-btn"
+                        className="btn btn--sm"
+                        style={{ height: 34 }}
                         onClick={() => {
                           if (!targetToast.trim()) return;
                           sendCommand(activeVisitor.clientId, 'toast', { title: 'Async', message: targetToast.trim() }, 'Private alert sent');
@@ -530,17 +596,41 @@ export default function OwnerPanelView() {
                     </div>
 
                     <div style={{ display: 'flex', gap: 6 }}>
-                      <select
-                        className="field-inp"
+                      <input
+                        type="text"
+                        className="input"
                         style={{ height: 34, fontSize: 12.5 }}
+                        placeholder="Send big center screen modal message..."
+                        value={targetOverlay}
+                        onChange={(e) => setTargetOverlay(e.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className="btn btn--sm"
+                        style={{ height: 34 }}
+                        onClick={() => {
+                          if (!targetOverlay.trim()) return;
+                          sendCommand(activeVisitor.clientId, 'overlay', { title: 'Message from Async', message: targetOverlay.trim() }, 'Modal sent');
+                          setTargetOverlay('');
+                        }}
+                      >
+                        Modal
+                      </button>
+                    </div>
+
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <select
+                        className="select select--sm"
+                        style={{ height: 34, flex: 1 }}
                         value={targetPage}
                         onChange={(e) => setTargetPage(e.target.value)}
                       >
-                        {PAGES.map(p => <option key={p} value={p}>Send to: {p}</option>)}
+                        {PAGES.map(p => <option key={p} value={p}>Send to page: {p}</option>)}
                       </select>
                       <button
                         type="button"
-                        className="pill-btn"
+                        className="btn btn--sm"
+                        style={{ height: 34 }}
                         onClick={() => sendCommand(activeVisitor.clientId, 'navigate', { page: targetPage }, `Redirected to ${targetPage}`)}
                       >
                         <Navigation size={12} /> Go
@@ -550,7 +640,7 @@ export default function OwnerPanelView() {
                     <div style={{ display: 'flex', gap: 6 }}>
                       <input
                         type="text"
-                        className="field-inp"
+                        className="input"
                         style={{ height: 34, fontSize: 12.5 }}
                         placeholder="Open URL in their tab (https://...)"
                         value={targetUrl}
@@ -558,10 +648,11 @@ export default function OwnerPanelView() {
                       />
                       <button
                         type="button"
-                        className="pill-btn"
+                        className="btn btn--sm"
+                        style={{ height: 34 }}
                         onClick={() => {
                           if (!targetUrl.trim()) return;
-                          sendCommand(activeVisitor.clientId, 'open_url', { url: targetUrl.trim() }, 'URL command sent');
+                          sendCommand(activeVisitor.clientId, 'open_url', { url: targetUrl.trim() }, 'URL sent');
                           setTargetUrl('');
                         }}
                       >
@@ -572,12 +663,28 @@ export default function OwnerPanelView() {
                 </div>
 
                 {/* 1-on-1 Live Chat */}
-                <div className="owner-live__section-title" style={{ marginBottom: 0 }}>
-                  <MessageSquare size={13} /> 1-on-1 Chat (opens &ldquo;Chat with Async&rdquo; on their screen)
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div className="owner-live__section-title" style={{ marginBottom: 0 }}>
+                    <MessageSquare size={13} /> 1-on-1 Chat (pops up &ldquo;Chat with Async&rdquo;)
+                  </div>
+                  {chatMsgs.length > 0 && (
+                    <button type="button" className="btn btn--sm" style={{ height: 26, fontSize: 11 }} onClick={handleClearChat}>
+                      Clear Chat
+                    </button>
+                  )}
                 </div>
-                <div className="owner-live__chat-msgs" style={{ minHeight: 170, maxHeight: 240 }} ref={chatScrollRef}>
+
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  {QUICK_CHATS.map(q => (
+                    <button key={q} type="button" className="pill-btn" style={{ height: 24, fontSize: 11 }} onClick={() => sendOwnerChatText(q)}>
+                      {q}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="owner-live__chat-msgs" style={{ minHeight: 150, maxHeight: 220 }} ref={chatScrollRef}>
                   {chatMsgs.length === 0 ? (
-                    <div className="owner-live__empty">No messages yet. Send one below to pop up the chat on their screen.</div>
+                    <div className="owner-live__empty">No messages yet. Send one below to open the popup on their screen.</div>
                   ) : (
                     chatMsgs.map(m => (
                       <div
@@ -589,15 +696,17 @@ export default function OwnerPanelView() {
                     ))
                   )}
                 </div>
-                <form className="live-chat-pop__form" onSubmit={handleSendChat}>
+
+                <form className="live-chat-pop__form" onSubmit={(e) => { e.preventDefault(); sendOwnerChatText(ownerReply); }}>
                   <input
                     type="text"
-                    className="live-chat-pop__input"
+                    className="input"
+                    style={{ height: 38 }}
                     placeholder={`Message ${activeVisitor.label}...`}
                     value={ownerReply}
                     onChange={(e) => setOwnerReply(e.target.value)}
                   />
-                  <button type="submit" className="live-chat-pop__send" disabled={sendingMsg || !ownerReply.trim()}>
+                  <button type="submit" className="btn btn--primary btn--sm" style={{ height: 38 }} disabled={sendingMsg || !ownerReply.trim()}>
                     Send
                   </button>
                 </form>
@@ -607,50 +716,98 @@ export default function OwnerPanelView() {
         </div>
       )}
 
-      {/* TAB 2: BROADCASTS & SITE-WIDE CONTROLS */}
+      {/* TAB 2: 24H VISITOR LOG */}
+      {tab === 'history' && (
+        <div className="owner-panel-box">
+          <div className="owner-panel-box__head">
+            <strong>24-Hour Visitor Log ({recentVisitors.length})</strong>
+            <span style={{ fontSize: 12, color: 'var(--ink3)' }}>Everyone who entered their real name or browsed in the last 24h</span>
+          </div>
+          {recentVisitors.length === 0 ? (
+            <div className="owner-live__empty">No visitors recorded in the last 24 hours yet.</div>
+          ) : (
+            <div className="owner-live__list" style={{ maxHeight: 540 }}>
+              {recentVisitors.map(v => (
+                <div key={v.clientId} className="owner-visitor-card">
+                  <div className="owner-visitor-card__top">
+                    <span
+                      className="owner-visitor-dot"
+                      style={v.isOnline ? undefined : { background: '#64748b', boxShadow: 'none' }}
+                    />
+                    <strong style={{ fontSize: 14 }}>{v.label}</strong>
+                    {v.visitorName && <span className="owner-visitor-tag"><UserCheck size={11} /> {v.visitorName}</span>}
+                    <span className="owner-visitor-tag">{v.page}</span>
+                    <span className="owner-visitor-tag">{v.isOnline ? 'Online' : formatAgo(v.lastSeen)}</span>
+                    <button
+                      type="button"
+                      className="btn btn--sm"
+                      style={{ marginLeft: 'auto', height: 28 }}
+                      onClick={() => { setActiveCid(v.clientId); setTab('visitors'); }}
+                    >
+                      <MessageSquare size={12} /> Open Control / Chat
+                    </button>
+                  </div>
+                  <div className="owner-visitor-card__meta">
+                    {v.deviceSummary}{v.viewport ? `, ${v.viewport}` : ''}{v.location ? ` · ${v.location}` : ''} · Active {formatDuration(v.onlineSeconds)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 3: BROADCASTS & SITE-WIDE CONTROLS */}
       {tab === 'broadcast' && (
         <div className="owner-dash__split">
           <div className="owner-panel-box">
             <div className="owner-panel-box__head">
-              <strong>Pinned Global Banner & Site Lock</strong>
+              <strong>Pinned Global Banner, Site Lock & Mass Actions</strong>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div>
                 <div className="owner-live__section-title">Top Site-Wide Banner (visible to everyone)</div>
-                <input
-                  type="text"
-                  className="field-inp"
-                  placeholder="e.g. New games & movies just dropped!"
-                  value={bannerText}
-                  onChange={(e) => setBannerText(e.target.value)}
-                  style={{ marginBottom: 8 }}
-                />
+                <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
+                  <input
+                    type="text"
+                    className="input"
+                    style={{ flex: 1 }}
+                    placeholder="e.g. Krillion is now playable in Games!"
+                    value={bannerText}
+                    onChange={(e) => setBannerText(e.target.value)}
+                  />
+                  <select className="select" style={{ width: 130 }} value={bannerTone} onChange={(e) => setBannerTone(e.target.value)}>
+                    <option value="ice">Ice Blue</option>
+                    <option value="emerald">Emerald</option>
+                    <option value="amber">Gold Alert</option>
+                    <option value="crimson">Crimson</option>
+                  </select>
+                </div>
                 <div style={{ display: 'flex', gap: 8 }}>
-                  <button type="button" className="btn-prim" disabled={savingConfig} onClick={() => handleSaveBanner(true)}>
+                  <button type="button" className="btn btn--primary btn--sm" disabled={savingConfig} onClick={() => handleSaveBanner(true)}>
                     {bannerActive ? 'Update Live Banner' : 'Enable Live Banner'}
                   </button>
                   {bannerActive && (
-                    <button type="button" className="pill-btn" disabled={savingConfig} onClick={() => handleSaveBanner(false)}>
+                    <button type="button" className="btn btn--sm" disabled={savingConfig} onClick={() => handleSaveBanner(false)}>
                       Clear Banner
                     </button>
                   )}
                 </div>
               </div>
 
-              <div style={{ borderTop: '1px solid var(--border)', paddingTop: 12 }}>
+              <div style={{ borderTop: '1px solid var(--line)', paddingTop: 12 }}>
                 <div className="owner-live__section-title">Maintenance / Site Lock (Owner stays unlocked)</div>
                 <input
                   type="text"
-                  className="field-inp"
+                  className="input"
                   value={maintMsg}
                   onChange={(e) => setMaintMsg(e.target.value)}
                   style={{ marginBottom: 8 }}
                 />
                 <button
                   type="button"
-                  className="pill-btn"
-                  style={maintActive ? { borderColor: '#ef4444', background: 'rgba(239,68,68,0.16)', color: '#fecaca' } : {}}
+                  className={`btn btn--sm${maintActive ? ' btn--danger' : ''}`}
                   disabled={savingConfig}
                   onClick={() => handleSaveMaintenance(!maintActive)}
                 >
@@ -658,46 +815,89 @@ export default function OwnerPanelView() {
                 </button>
               </div>
 
-              <div style={{ borderTop: '1px solid var(--border)', paddingTop: 12 }}>
+              <div style={{ borderTop: '1px solid var(--line)', paddingTop: 12 }}>
                 <div className="owner-live__section-title">Mass Actions (Affects ALL Online Visitors)</div>
-                <div className="owner-actions-row" style={{ marginBottom: 8 }}>
-                  <button type="button" className="pill-btn" onClick={() => sendCommand('ALL', 'confetti', {}, 'Confetti sent to everyone!')}>
-                    <Sparkles size={13} /> Confetti Everyone
+                <div className="owner-actions-row" style={{ marginBottom: 10 }}>
+                  <button type="button" className="btn btn--sm" onClick={() => sendCommand('ALL', 'confetti', {}, 'Confetti sent to everyone!')}>
+                    <Sparkles size={13} /> Confetti All
                   </button>
-                  <button type="button" className="pill-btn" onClick={() => sendCommand('ALL', 'shake', {}, 'Screen shake sent to everyone!')}>
-                    <Zap size={13} /> Shake Everyone
+                  <button type="button" className="btn btn--sm" onClick={() => sendCommand('ALL', 'ping', { title: 'Async', message: 'Check Async!' }, 'Pinged everyone!')}>
+                    <Bell size={13} /> Ping All
                   </button>
-                  <button type="button" className="pill-btn" onClick={() => sendCommand('ALL', 'reload', {}, 'Reload sent to everyone!')}>
-                    <RotateCw size={13} /> Reload Everyone
+                  <button type="button" className="btn btn--sm" onClick={() => sendCommand('ALL', 'party', {}, 'Party mode sent to everyone!')}>
+                    <PartyPopper size={13} /> Party All
+                  </button>
+                  <button type="button" className="btn btn--sm" onClick={() => sendCommand('ALL', 'shake', {}, 'Screen shake sent to everyone!')}>
+                    <Zap size={13} /> Shake All
+                  </button>
+                  <button type="button" className="btn btn--sm" onClick={() => sendCommand('ALL', 'reload', {}, 'Reload sent to everyone!')}>
+                    <RotateCw size={13} /> Reload All
+                  </button>
+                  <button type="button" className="btn btn--sm" onClick={() => sendCommand('ALL', 'reset_name', {}, 'Name gate reset for everyone!')}>
+                    <RotateCcw size={13} /> Reset Names
                   </button>
                 </div>
+
                 <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
                   <input
                     type="text"
-                    className="field-inp"
-                    placeholder="Quick toast to everyone..."
+                    className="input"
+                    placeholder="Quick toast popup to everyone..."
                     value={massToast}
                     onChange={(e) => setMassToast(e.target.value)}
                   />
                   <button
                     type="button"
-                    className="pill-btn"
+                    className="btn btn--sm"
+                    style={{ height: 40 }}
                     onClick={() => {
                       if (!massToast.trim()) return;
                       sendCommand('ALL', 'toast', { title: 'Async', message: massToast.trim() }, 'Mass toast sent');
                       setMassToast('');
                     }}
                   >
-                    Send All
+                    Toast All
                   </button>
                 </div>
+
+                <div style={{ display: 'flex', gap: 6, marginBottom: 8 }}>
+                  <input
+                    type="text"
+                    className="input"
+                    style={{ maxWidth: 145 }}
+                    placeholder="Modal title"
+                    value={massOverlayTitle}
+                    onChange={(e) => setMassOverlayTitle(e.target.value)}
+                  />
+                  <input
+                    type="text"
+                    className="input"
+                    placeholder="Big center screen modal for everyone..."
+                    value={massOverlayMsg}
+                    onChange={(e) => setMassOverlayMsg(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="btn btn--sm"
+                    style={{ height: 40 }}
+                    onClick={() => {
+                      if (!massOverlayMsg.trim()) return;
+                      sendCommand('ALL', 'overlay', { title: massOverlayTitle.trim() || 'Async', message: massOverlayMsg.trim() }, 'Center modal sent to everyone');
+                      setMassOverlayMsg('');
+                    }}
+                  >
+                    Modal All
+                  </button>
+                </div>
+
                 <div style={{ display: 'flex', gap: 6 }}>
-                  <select className="field-inp" value={massPage} onChange={(e) => setMassPage(e.target.value)}>
+                  <select className="select" value={massPage} onChange={(e) => setMassPage(e.target.value)}>
                     {PAGES.map(p => <option key={p} value={p}>Move everyone to: {p}</option>)}
                   </select>
                   <button
                     type="button"
-                    className="pill-btn"
+                    className="btn btn--sm"
+                    style={{ height: 40 }}
                     onClick={() => sendCommand('ALL', 'navigate', { page: massPage }, `Moved everyone to ${massPage}`)}
                   >
                     <Navigation size={13} /> Move All
@@ -714,12 +914,13 @@ export default function OwnerPanelView() {
             {announcements.length === 0 ? (
               <div className="owner-live__empty">No announcements sent recently.</div>
             ) : (
-              <div className="owner-live__list" style={{ maxHeight: 440 }}>
+              <div className="owner-live__list" style={{ maxHeight: 500 }}>
                 {announcements.map(a => (
                   <div key={a.id} className="owner-visitor-card">
                     <div className="owner-visitor-card__top">
                       <strong>{a.title}</strong>
                       <span className="owner-visitor-tag">{a.createdBy || 'owner'}</span>
+                      <span className="owner-visitor-tag">{formatAgo(a.createdAt)}</span>
                       <button
                         type="button"
                         className="owner-visitor-pencil"
@@ -742,17 +943,15 @@ export default function OwnerPanelView() {
         </div>
       )}
 
-      {/* TAB 3: REGISTERED USERS */}
+      {/* TAB 4: REGISTERED USERS */}
       {tab === 'users' && (
         <div className="owner-panel-box">
           <div className="owner-panel-box__head" style={{ gap: 10 }}>
             <strong>Registered Async Accounts</strong>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 'auto' }}>
-              <Search size={14} style={{ opacity: 0.6 }} />
+            <div className="search-box" style={{ width: 240, height: 36, marginLeft: 'auto' }}>
+              <Search size={14} />
               <input
-                type="text"
-                className="field-inp"
-                style={{ width: 220, height: 32 }}
+                type="search"
                 placeholder="Search username or email..."
                 value={userSearch}
                 onChange={(e) => setUserSearch(e.target.value)}
@@ -763,7 +962,7 @@ export default function OwnerPanelView() {
           {loadingUsers && usersList.length === 0 ? (
             <div className="owner-live__empty">Loading users...</div>
           ) : (
-            <div className="owner-live__list" style={{ maxHeight: 500 }}>
+            <div className="owner-live__list" style={{ maxHeight: 520 }}>
               {usersList.map(u => (
                 <div key={u.id} className="owner-visitor-card">
                   <div className="owner-visitor-card__top">
@@ -774,16 +973,16 @@ export default function OwnerPanelView() {
                     <div style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
                       <button
                         type="button"
-                        className="pill-btn"
-                        style={{ height: 28, fontSize: 12 }}
+                        className={`btn btn--sm${u.plan === 'plus' ? '' : ' btn--brand'}`}
+                        style={{ height: 28 }}
                         onClick={() => handleUpdateUser(u.id, { plan: u.plan === 'plus' ? 'free' : 'plus' })}
                       >
                         {u.plan === 'plus' ? 'Revoke Plus' : 'Grant Plus'}
                       </button>
                       <button
                         type="button"
-                        className="pill-btn"
-                        style={{ height: 28, fontSize: 12 }}
+                        className="btn btn--sm"
+                        style={{ height: 28 }}
                         onClick={() => handleUpdateUser(u.id, { role: u.role === 'owner' ? 'user' : 'owner' })}
                       >
                         {u.role === 'owner' ? 'Demote' : 'Make Owner'}

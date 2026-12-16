@@ -1,7 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, ChevronDown, Cloud, Search } from 'lucide-react';
+import { Check, ChevronDown, Cloud, Play, Search } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import GameCard from '../components/GameCard';
+
+const KRILLION_GAME = {
+  id: 'async-krillion',
+  name: 'Krillion',
+  group: 'Async Originals',
+  provider: 'Async Originals',
+  image: '/games/krillion/icon.svg',
+  launch_url: '/games/krillion/index.html'
+};
 
 export default function GamesView() {
   const { games, gameProviders, cloudGames, favorites, toggleFavoriteGame, setActiveGame } = useApp();
@@ -33,14 +42,19 @@ export default function GamesView() {
     return () => document.removeEventListener('mousedown', onDocDown);
   }, []);
 
+  const allGames = useMemo(() => {
+    const base = Array.isArray(games) ? games : [];
+    return base.some(g => g.id === KRILLION_GAME.id) ? base : [KRILLION_GAME, ...base];
+  }, [games]);
+
   const libraryOptions = useMemo(() => {
     const counts = new Map();
-    for (const g of games || []) {
+    for (const g of allGames) {
       const lbl = g.group || g.provider || 'Other';
       counts.set(lbl, (counts.get(lbl) || 0) + 1);
     }
     const ordered = [
-      { id: 'All', label: `All libraries (${games.length})` },
+      { id: 'All', label: `All libraries (${allGames.length})` },
       { id: 'Favorites', label: `Favorites (${favorites.length})` }
     ];
     for (const p of gameProviders || []) {
@@ -54,13 +68,13 @@ export default function GamesView() {
       }
     }
     return ordered;
-  }, [games, gameProviders, favorites.length]);
+  }, [allGames, gameProviders, favorites.length]);
 
-  const activeLabel = libraryOptions.find(o => o.id.toLowerCase() === group.toLowerCase())?.label || `All libraries (${games.length})`;
+  const activeLabel = libraryOptions.find(o => o.id.toLowerCase() === group.toLowerCase())?.label || `All libraries (${allGames.length})`;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    let list = (games || []).filter(g => {
+    let list = allGames.filter(g => {
       const lbl = g.group || g.provider || '';
       if (q && !(g.name || '').toLowerCase().includes(q) && !lbl.toLowerCase().includes(q)) return false;
       if (group === 'Favorites') return favorites.includes(String(g.id || g.name));
@@ -71,7 +85,7 @@ export default function GamesView() {
       list = [...list].sort((a, b) => (a.name || '').localeCompare(b.name || ''));
     }
     return list;
-  }, [games, query, group, sort, favorites]);
+  }, [allGames, query, group, sort, favorites]);
 
   const cloudFiltered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -85,7 +99,7 @@ export default function GamesView() {
     <div className="page page--wide view-wrap">
       <div className="page-head" style={{ marginBottom: 16 }}>
         <div>
-          <h1 className="serif">Books</h1>
+          <h1 className="serif">Games</h1>
           <p>
             {tab === 'cloud'
               ? `${cloudFiltered.length} Astra games ready`
@@ -103,6 +117,26 @@ export default function GamesView() {
             </button>
           </div>
         </div>
+      </div>
+
+      {/* Krillion Ocean-Themed Launch Banner */}
+      <div className="krillion-banner">
+        <div className="krillion-banner__left">
+          <img className="krillion-banner__icon" src="/games/krillion/icon.svg" alt="Krillion" />
+          <div className="krillion-banner__copy">
+            <div className="krillion-banner__badge">Async Original · Deep Dive Trivia</div>
+            <div className="krillion-banner__title">Krillion is now on Async</div>
+            <div className="krillion-banner__sub">Pick the rarest valid answer to dive deeper into the abyss.</div>
+          </div>
+        </div>
+        <button
+          type="button"
+          className="krillion-banner__play"
+          onClick={() => setActiveGame(KRILLION_GAME)}
+        >
+          <Play size={14} fill="currentColor" />
+          <span>Play</span>
+        </button>
       </div>
 
       <div className="games-toolbar">
