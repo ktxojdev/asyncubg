@@ -1,9 +1,10 @@
 import {
   Home, Cloud, Gamepad2, Music, Film, Sparkles, Settings,
-  Search, Sun, Moon, User
+  Search, Sun, Moon, User, Radio
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
+import { isOwnerUser } from './LiveBridge';
 
 const NAV_ITEMS = [
   { id: 'games', label: 'Games', Icon: Gamepad2 },
@@ -58,6 +59,18 @@ export default function Header() {
         </nav>
 
         <div className="sidebar__foot">
+          {isOwnerUser(user) && (
+            <button
+              type="button"
+              className="pill-btn"
+              style={{ width: '100%', justifyContent: 'flex-start', gap: 8 }}
+              onClick={() => window.dispatchEvent(new CustomEvent('async-open-owner-panel'))}
+              title="Owner Live Control Panel (Ctrl+Shift+O)"
+            >
+              <Radio size={14} strokeWidth={1.6} />
+              <span>Live Panel</span>
+            </button>
+          )}
           <button
             type="button"
             className="pill-btn"
@@ -107,6 +120,17 @@ export default function Header() {
         </nav>
 
         <div className="topbar__right">
+          {isOwnerUser(user) && (
+            <button
+              className="pill-btn pill-btn--icon"
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('async-open-owner-panel'))}
+              title="Owner Live Control Panel (Ctrl+Shift+O)"
+              aria-label="Owner Live Control Panel"
+            >
+              <Radio size={14} strokeWidth={1.6} />
+            </button>
+          )}
           <button className="pill-btn pill-btn--icon" type="button" onClick={() => setPaletteOpen(true)} title="Search (Ctrl/Cmd + K)">
             <Search size={14} strokeWidth={1.6} />
           </button>

@@ -7,6 +7,7 @@ import GamePlayerModal from './components/GamePlayerModal';
 import MusicMiniDock from './components/MusicMiniDock';
 import InstallPromptModal from './components/InstallPromptModal';
 import Toast from './components/Toast';
+import LiveBridge from './components/LiveBridge';
 import Aurora from './components/Aurora';
 import ThemeEffectOverlay from './components/ThemeEffectOverlay';
 import { getThemeVariant } from './lib/themes';
@@ -71,6 +72,7 @@ function Shell() {
         <MusicMiniDock />
         <InstallPromptModal />
         <Toast />
+        <LiveBridge />
       </div>
     </>
   );

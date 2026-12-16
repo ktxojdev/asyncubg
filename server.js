@@ -7902,6 +7902,142 @@ function rewriteVanillaUrl(rawRef, baseUrl, vpn, region) {
   }
 }
 
+async function requireOwnerUser(req) {
+  const token = extractBearerToken(req);
+  if (!token || !pgDb?.isDbConfigured?.()) return null;
+  try {
+    const u = await pgDb.findSessionUser(token);
+    if (!u) return null;
+    const uname = String(u.username || '').toLowerCase();
+    const envOwner = process.env.MIDNIGHT_OWNER ? String(process.env.MIDNIGHT_OWNER).toLowerCase() : '';
+    const isOwner = u.role === 'owner' || uname === 'ktxoj' || uname === 'ktxojdev' || (envOwner && uname === envOwner);
+    return isOwner ? u : null;
+  } catch {
+    return null;
+  }
+}
+
+app.post('/api/live/heartbeat', async (req, res) => {
+  try {
+    const { clientId, page, viewport } = req.body || {};
+    const cid = String(clientId || '').trim().slice(0, 80);
+    if (!cid) return res.status(400).json({ error: 'clientId required' });
+
+    let username = '';
+    const token = extractBearerToken(req);
+    if (token && pgDb?.isDbConfigured?.()) {
+      try {
+        const u = await pgDb.findSessionUser(token);
+        if (u?.username) username = u.username;
+      } catch {}
+    }
+
+    if (!pgDb?.isDbConfigured?.()) {
+      return res.json({ ok: true, announcements: [], messages: [] });
+    }
+
+    await pgDb.upsertLiveVisitor({
+      clientId: cid,
+      page: String(page || 'home'),
+      userAgent: req.headers['user-agent'] || '',
+      viewport: String(viewport || ''),
+      username
+    });
+    const [announcements, messages] = await Promise.all([
+      pgDb.listRecentLiveAnnouncements({ minutes: 15, limit: 10 }),
+      pgDb.getLiveChatMessages(cid)
+    ]);
+    res.json({ ok: true, announcements, messages });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Heartbeat failed' });
+  }
+});
+
+app.post('/api/live/chat/reply', async (req, res) => {
+  try {
+    const { clientId, body } = req.body || {};
+    const cid = String(clientId || '').trim().slice(0, 80);
+    const cleanBody = String(body || '').trim();
+    if (!cid || !cleanBody) return res.status(400).json({ error: 'clientId and body required' });
+    if (!pgDb?.isDbConfigured?.()) return res.status(503).json({ error: 'Database unavailable' });
+    const message = await pgDb.addLiveChatMessage({ clientId: cid, sender: 'visitor', body: cleanBody });
+    res.json({ ok: true, message });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Reply failed' });
+  }
+});
+
+app.get('/api/live/owner/state', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    const [visitors, announcements] = await Promise.all([
+      pgDb.listActiveLiveVisitors(),
+      pgDb.listRecentLiveAnnouncements({ minutes: 720, limit: 25 })
+    ]);
+    res.json({ ok: true, visitors, announcements });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to load live state' });
+  }
+});
+
+app.post('/api/live/owner/announce', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    const { title, message } = req.body || {};
+    const cleanMessage = String(message || '').trim();
+    if (!cleanMessage) return res.status(400).json({ error: 'Announcement message is required' });
+    const announcement = await pgDb.createLiveAnnouncement({
+      title: String(title || 'Async').trim() || 'Async',
+      message: cleanMessage,
+      createdBy: owner.username
+    });
+    res.json({ ok: true, announcement });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to post announcement' });
+  }
+});
+
+app.post('/api/live/owner/visitors/:clientId/rename', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    const cid = String(req.params.clientId || '').trim();
+    const label = String((req.body && req.body.label) || '').trim();
+    const updated = await pgDb.renameLiveVisitor(cid, label);
+    res.json({ ok: true, visitor: updated });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to rename visitor' });
+  }
+});
+
+app.get('/api/live/owner/chat/:clientId', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    const cid = String(req.params.clientId || '').trim();
+    const messages = await pgDb.getLiveChatMessages(cid);
+    res.json({ ok: true, messages });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to load chat' });
+  }
+});
+
+app.post('/api/live/owner/chat/:clientId', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    const cid = String(req.params.clientId || '').trim();
+    const body = String((req.body && req.body.body) || '').trim();
+    if (!cid || !body) return res.status(400).json({ error: 'Message body is required' });
+    const message = await pgDb.addLiveChatMessage({ clientId: cid, sender: 'owner', body });
+    res.json({ ok: true, message });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to send chat message' });
+  }
+});
+
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
