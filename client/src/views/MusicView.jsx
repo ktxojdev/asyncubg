@@ -184,9 +184,9 @@ export default function MusicView() {
         </aside>
 
         <div className="mus-main">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 20 }}>
             <h1 className="serif" style={{ fontSize: 28, margin: 0 }}>
-              {tab === 'soundcloud' ? 'SoundCloud' : 'Quizzes'}
+              {tab === 'soundcloud' ? 'SoundCloud' : 'Music'}
             </h1>
             <form className="search-box" style={{ width: 'min(320px, 100%)' }} onSubmit={handleSearch}>
               <Search size={15} />
@@ -197,25 +197,6 @@ export default function MusicView() {
                 onChange={e => setQuery(e.target.value)}
               />
             </form>
-          </div>
-
-          <div className="seg seg--sm" style={{ marginBottom: 18, flexWrap: 'wrap' }}>
-            {[
-              { id: 'home', label: 'For You' },
-              { id: 'soundcloud', label: 'SoundCloud' },
-              { id: 'hot', label: 'Hot Now' },
-              { id: 'aoty', label: 'Albums of Year' },
-              { id: 'liked', label: `Liked (${likedTracks.length})` }
-            ].map(t => (
-              <button
-                key={t.id}
-                type="button"
-                className={tab === t.id ? 'on' : ''}
-                onClick={() => setTab(t.id)}
-              >
-                {t.label}
-              </button>
-            ))}
           </div>
 
           {tab === 'soundcloud' && activeScTrack && (
