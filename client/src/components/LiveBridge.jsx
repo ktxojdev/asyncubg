@@ -278,8 +278,43 @@ export default function LiveBridge() {
 
   useEffect(() => {
     sendHeartbeat();
-    const id = setInterval(() => sendHeartbeat(), 2500);
-    return () => clearInterval(id);
+    const id = setInterval(() => {
+      if (document.visibilityState !== 'hidden') {
+        sendHeartbeat();
+      }
+    }, 2500);
+
+    const markOffline = () => {
+      try {
+        const blob = new Blob([JSON.stringify({ clientId: clientIdRef.current })], { type: 'application/json' });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/api/live/offline', blob);
+        } else {
+          fetch('/api/live/offline', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ clientId: clientIdRef.current }),
+            keepalive: true
+          }).catch(() => {});
+        }
+      } catch {}
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') markOffline();
+      else sendHeartbeat();
+    };
+
+    window.addEventListener('pagehide', markOffline);
+    window.addEventListener('beforeunload', markOffline);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      clearInterval(id);
+      window.removeEventListener('pagehide', markOffline);
+      window.removeEventListener('beforeunload', markOffline);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [sendHeartbeat]);
 
   useEffect(() => {

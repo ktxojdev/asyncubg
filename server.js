@@ -8010,6 +8010,23 @@ app.post('/api/live/heartbeat', async (req, res) => {
   }
 });
 
+app.post('/api/live/offline', async (req, res) => {
+  try {
+    let body = req.body;
+    if (typeof body === 'string') {
+      try { body = JSON.parse(body); } catch { body = {}; }
+    }
+    const cid = String((body && body.clientId) || '').trim().slice(0, 80);
+    if (!cid) return res.status(400).json({ error: 'clientId required' });
+    if (pgDb?.isDbConfigured?.()) {
+      await pgDb.markLiveVisitorOffline(cid);
+    }
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Offline update failed' });
+  }
+});
+
 app.post('/api/live/chat/reply', async (req, res) => {
   try {
     const { clientId, body, imageUrl } = req.body || {};

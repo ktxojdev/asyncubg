@@ -105,16 +105,6 @@ export default function GamesView() {
         </div>
       </div>
 
-      <a
-        className="krillion-banner-img"
-        href="https://krillion.io"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Play Krillion"
-      >
-        <img src="/games/krillion/banner.png" alt="Krillion is now on Async" />
-      </a>
-
       <div className="games-toolbar">
         {tab === 'all' && (
           <div className="dd-wrap" ref={ddRef} style={{ width: 220 }}>

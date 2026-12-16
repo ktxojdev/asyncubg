@@ -504,7 +504,7 @@ export default function OwnerPanelView() {
               <div className="owner-live__empty">Loading live visitors...</div>
             ) : filteredVisitors.length === 0 ? (
               <div className="owner-live__empty">
-                No active visitors in the last 90 seconds. Open another tab or wait ~2.5s for heartbeats to sync.
+                No active visitors right now. Open another tab or wait ~2.5s for heartbeats to sync.
               </div>
             ) : (
               <div className="owner-live__list" style={{ maxHeight: 540 }}>
