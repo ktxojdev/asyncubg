@@ -1,0 +1,60 @@
+{
+  "colours": [
+    { "id": "color-lavender", "name": "Lavender", "desc": "A colour for your name in chat.", "price": 100, "category": "Colours", "color": "#c084fc", "css": "color: #c084fc;" },
+    { "id": "color-sky", "name": "Sky", "desc": "A colour for your name in chat.", "price": 100, "category": "Colours", "color": "#38bdf8", "css": "color: #38bdf8;" },
+    { "id": "color-mint", "name": "Mint", "desc": "A colour for your name in chat.", "price": 100, "category": "Colours", "color": "#34d399", "css": "color: #34d399;" },
+    { "id": "color-rose", "name": "Rose", "desc": "A colour for your name in chat.", "price": 100, "category": "Colours", "color": "#fb7185", "css": "color: #fb7185;" },
+    { "id": "color-gold", "name": "Gold", "desc": "A colour for your name in chat.", "price": 100, "category": "Colours", "color": "#facc15", "css": "color: #facc15;" },
+    { "id": "color-ember", "name": "Ember", "desc": "A colour for your name in chat.", "price": 100, "category": "Colours", "color": "#fb923c", "css": "color: #fb923c;" }
+  ],
+  "effects": [
+    { "id": "grad-sunset", "name": "Sunset", "desc": "A gradient for your name in chat.", "price": 400, "category": "Effects", "css": "background: linear-gradient(90deg, #f43f5e, #fb923c); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" },
+    { "id": "grad-ocean", "name": "Ocean", "desc": "A gradient for your name in chat.", "price": 400, "category": "Effects", "css": "background: linear-gradient(90deg, #06b6d4, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" },
+    { "id": "grad-candy", "name": "Candy", "desc": "A gradient for your name in chat.", "price": 400, "category": "Effects", "css": "background: linear-gradient(90deg, #ec4899, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" },
+    { "id": "grad-chrome", "name": "Chrome", "desc": "A gradient for your name in chat.", "price": 400, "category": "Effects", "css": "background: linear-gradient(90deg, #94a3b8, #f8fafc, #64748b); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" },
+    { "id": "grad-aurora", "name": "Aurora", "desc": "A gradient for your name in chat.", "price": 750, "category": "Effects", "css": "background: linear-gradient(90deg, #10b981, #06b6d4, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" },
+    { "id": "fx-glow", "name": "Glow", "desc": "A soft glow around your name.", "price": 1200, "category": "Effects", "css": "text-shadow: 0 0 10px rgba(56, 189, 248, 0.9), 0 0 20px rgba(56, 189, 248, 0.4); color: #fff;" },
+    { "id": "fx-shine", "name": "Shine", "desc": "A shine that sweeps across your name.", "price": 1500, "category": "Effects", "css": "background: linear-gradient(110deg, #fff 30%, #38bdf8 50%, #fff 70%); background-size: 200% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shineSweep 2.5s infinite linear;" },
+    { "id": "fx-radiant", "name": "Radiant", "desc": "Glow and shine together.", "price": 3000, "category": "Effects", "css": "text-shadow: 0 0 12px rgba(236, 72, 153, 0.8); background: linear-gradient(90deg, #ec4899, #f59e0b, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;" }
+  ],
+  "titles": [
+    { "id": "title-broke", "name": "Broke", "desc": "A title next to your name.", "price": 25, "category": "Titles", "titleText": "Broke" },
+    { "id": "title-67", "name": "67", "desc": "A title next to your name.", "price": 67, "category": "Titles", "titleText": "67" },
+    { "id": "title-rookie", "name": "Rookie", "desc": "A title next to your name.", "price": 75, "category": "Titles", "titleText": "Rookie" },
+    { "id": "title-gamer", "name": "Gamer", "desc": "A title next to your name.", "price": 100, "category": "Titles", "titleText": "Gamer" },
+    { "id": "title-chill", "name": "Chill", "desc": "A title next to your name.", "price": 100, "category": "Titles", "titleText": "Chill" },
+    { "id": "title-twin", "name": "Twin", "desc": "A title next to your name.", "price": 150, "category": "Titles", "titleText": "Twin" },
+    { "id": "title-cooked", "name": "Cooked", "desc": "A title next to your name.", "price": 150, "category": "Titles", "titleText": "Cooked" },
+    { "id": "title-unc", "name": "Unc", "desc": "A title next to your name.", "price": 150, "category": "Titles", "titleText": "Unc" },
+    { "id": "title-rizz", "name": "Rizz", "desc": "A title next to your name.", "price": 200, "category": "Titles", "titleText": "Rizz" },
+    { "id": "title-aura", "name": "Aura", "desc": "A title next to your name.", "price": 250, "category": "Titles", "titleText": "Aura" },
+    { "id": "title-legend", "name": "Legend", "desc": "A title next to your name.", "price": 500, "category": "Titles", "titleText": "Legend" },
+    { "id": "title-touch-grass", "name": "Touch Grass", "desc": "A title next to your name.", "price": 1000, "category": "Titles", "titleText": "Touch Grass" }
+  ],
+  "titleColours": [
+    { "id": "tc-lavender", "name": "Lavender", "desc": "A colour for your title.", "price": 250, "category": "Title colours", "color": "#c084fc", "css": "color: #c084fc; border-color: #c084fc;" },
+    { "id": "tc-sky", "name": "Sky", "desc": "A colour for your title.", "price": 250, "category": "Title colours", "color": "#38bdf8", "css": "color: #38bdf8; border-color: #38bdf8;" },
+    { "id": "tc-mint", "name": "Mint", "desc": "A colour for your title.", "price": 250, "category": "Title colours", "color": "#34d399", "css": "color: #34d399; border-color: #34d399;" },
+    { "id": "tc-rose", "name": "Rose", "desc": "A colour for your title.", "price": 250, "category": "Title colours", "color": "#fb7185", "css": "color: #fb7185; border-color: #fb7185;" },
+    { "id": "tc-gold", "name": "Gold", "desc": "A colour for your title.", "price": 250, "category": "Title colours", "color": "#facc15", "css": "color: #facc15; border-color: #facc15;" },
+    { "id": "tc-ember", "name": "Ember", "desc": "A colour for your title.", "price": 250, "category": "Title colours", "color": "#fb923c", "css": "color: #fb923c; border-color: #fb923c;" },
+    { "id": "tc-ruby", "name": "Ruby", "desc": "A colour for your title.", "price": 250, "category": "Title colours", "color": "#f43f5e", "css": "color: #f43f5e; border-color: #f43f5e;" },
+    { "id": "tc-violet", "name": "Violet", "desc": "A colour for your title.", "price": 250, "category": "Title colours", "color": "#8b5cf6", "css": "color: #8b5cf6; border-color: #8b5cf6;" }
+  ],
+  "backgrounds": [
+    { "id": "bg-aurora", "name": "Aurora", "desc": "Ethereal shifting northern lights canvas.", "price": 500, "category": "Backgrounds", "bgScene": "aurora" },
+    { "id": "bg-plasma", "name": "Plasma", "desc": "Deep pulsing plasma electromagnetic waves.", "price": 600, "category": "Backgrounds", "bgScene": "plasma" },
+    { "id": "bg-silk", "name": "Silk", "desc": "Smooth undulating liquid velvet silk.", "price": 700, "category": "Backgrounds", "bgScene": "silk" },
+    { "id": "bg-threads", "name": "Threads", "desc": "Minimalist geometric glowing lattice.", "price": 800, "category": "Backgrounds", "bgScene": "threads" },
+    { "id": "bg-beams", "name": "Beams", "desc": "Dynamic light shafts piercing deep space.", "price": 900, "category": "Backgrounds", "bgScene": "beams" },
+    { "id": "bg-particles", "name": "Particles", "desc": "Interactive floating stardust constellation.", "price": 1000, "category": "Backgrounds", "bgScene": "particles" },
+    { "id": "bg-flux", "name": "Flux Lines", "desc": "Curved high-voltage magnetic field lines.", "price": 1200, "category": "Backgrounds", "bgScene": "flux" },
+    { "id": "bg-galaxy", "name": "Galaxy", "desc": "Rotating spiral nebular galaxy.", "price": 1400, "category": "Backgrounds", "bgScene": "galaxy" },
+    { "id": "bg-prism", "name": "Prism", "desc": "Refractive chromatic glass dispersion.", "price": 1500, "category": "Backgrounds", "bgScene": "prism" }
+  ],
+  "boosts": [
+    { "id": "freeze-saved", "name": "Streak Freeze", "desc": "Save your streak if you miss a day.", "price": 50, "category": "Boosts", "type": "freeze" },
+    { "id": "boost-2x-coins", "name": "2x Coins (1h)", "desc": "Earn double coins on messages, games & movies for 1 hour.", "price": 150, "category": "Boosts", "type": "multiplier" },
+    { "id": "boost-triple-streak", "name": "Triple Streak Bonus", "desc": "Triples your 7-day bonus reward coins.", "price": 200, "category": "Boosts", "type": "bonus" }
+  ]
+}

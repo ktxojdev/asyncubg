@@ -1,0 +1,5026 @@
+[
+  {
+    "id": "truffled-0",
+    "name": "1",
+    "image": "https://truffled.lol/png/games/1.webp",
+    "launch_url": "https://truffled.lol/games/1/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-1",
+    "name": "1 on 1 Soccer",
+    "image": "https://truffled.lol//png/games/12.webp",
+    "launch_url": "https://truffled.lol/games/1on1soccer/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-2",
+    "name": "1v1.lol",
+    "image": "https://truffled.lol/png/games/1v1.webp",
+    "launch_url": "https://truffled.lol/gamefile/1v1.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-3",
+    "name": "-3",
+    "image": "https://truffled.lol//png/games/minus3.webp",
+    "launch_url": "https://truffled.lol/games/minus3/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-4",
+    "name": "10 Minutes Till Dawn",
+    "image": "https://truffled.lol//png/games/10.webp",
+    "launch_url": "https://truffled.lol/games/10minutestilldawn/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-5",
+    "name": "20 Minutes Till Dawn",
+    "image": "https://truffled.lol//png/games/20mtd.webp",
+    "launch_url": "https://truffled.lol/games/20minutesbog/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-6",
+    "name": "30",
+    "image": "https://truffled.lol//png/games/30.webp",
+    "launch_url": "https://truffled.lol/games/30dolar/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-7",
+    "name": "60 Seconds, Webport",
+    "image": "https://truffled.lol//png/games/60.webp",
+    "launch_url": "https://truffled.lol/games/60/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-8",
+    "name": "2048",
+    "image": "https://truffled.lol/png/games/2048.webp",
+    "launch_url": "https://truffled.lol/games/2048/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-9",
+    "name": "Academytale, Webport",
+    "image": "https://truffled.lol//png/games/academytale.webp",
+    "launch_url": "https://truffled.lol/games/academytale/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-10",
+    "name": "Achievement Unlocked",
+    "image": "https://truffled.lol//png/games/achieve.webp",
+    "launch_url": "https://truffled.lol/games/achieveunlocked/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-11",
+    "name": "Achievement Unlocked 2",
+    "image": "https://truffled.lol//png/games/au2.webp",
+    "launch_url": "https://truffled.lol/games/achivement2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-12",
+    "name": "Achievement Unlocked 3",
+    "image": "https://truffled.lol//png/games/au3.webp",
+    "launch_url": "https://truffled.lol/games/achivement3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-13",
+    "name": "A Difficult Game About Climbing, Webport",
+    "image": "https://truffled.lol/png/games/adgac.webp",
+    "launch_url": "https://truffled.lol/gamefile/adgac.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-14",
+    "name": "ADOFAI",
+    "image": "https://truffled.lol/png/games/adofai.webp",
+    "launch_url": "https://truffled.lol/games/a-dance-of-fire-and-ice/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-15",
+    "name": "Adventure Capitalist",
+    "image": "https://truffled.lol//png/games/adventure.webp",
+    "launch_url": "https://truffled.lol/games/adventure/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-16",
+    "name": "A Game About Feeding A Blackhole",
+    "image": "https://truffled.lol//png/games/blackhole.webp",
+    "launch_url": "https://truffled.lol/gamefile/blackhole.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-17",
+    "name": "Ages Of Conflict, Webport",
+    "image": "https://truffled.lol//png/games/aoc.webp",
+    "launch_url": "https://truffled.lol/games/agesofconflict/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-18",
+    "name": "Alien Hominid",
+    "image": "https://truffled.lol//png/games/alien.webp",
+    "launch_url": "https://truffled.lol/games/alien/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-19",
+    "name": "Amanda the adventurer, Webport",
+    "image": "https://truffled.lol//png/games/aman.webp",
+    "launch_url": "https://truffled.lol/games/amanda-the-adventurer/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-20",
+    "name": "Amaze",
+    "image": "https://truffled.lol//png/games/amaze.webp",
+    "launch_url": "https://truffled.lol/games/amaze/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-21",
+    "name": "Among us",
+    "image": "https://truffled.lol//png/games/among.webp",
+    "launch_url": "https://truffled.lol/games/sussy/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-22",
+    "name": "Angry Birds",
+    "image": "https://truffled.lol//png/games/angry.webp",
+    "launch_url": "https://truffled.lol/gamefile/Angrybirds.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-23",
+    "name": "Angry Birds 2",
+    "image": "https://truffled.lol//png/games/ab2.webp",
+    "launch_url": "https://truffled.lol/games/angrybirds2/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-24",
+    "name": "Angry Birds Epic, Webport",
+    "image": "https://truffled.lol//png/games/epic.webp",
+    "launch_url": "https://truffled.lol/games/Epic/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-25",
+    "name": "Angry Birds Online",
+    "image": "https://truffled.lol//png/games/angrybirdsonline.webp",
+    "launch_url": "https://truffled.lol/gamefile/angrybirdsonline.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-26",
+    "name": "Animal Crossing Population: Growing!, Webport",
+    "image": "https://truffled.lol//png/games/acpg.webp",
+    "launch_url": "https://truffled.lol/games/slider/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-27",
+    "name": "Animal Crossing Wild World",
+    "image": "https://truffled.lol//png/games/acww.webp",
+    "launch_url": "https://truffled.lol/gamefile/acww.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-28",
+    "name": "Antonblast",
+    "image": "https://truffled.lol//png/games/anton.webp",
+    "launch_url": "https://truffled.lol/games/antonblast/runner.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-29",
+    "name": "Antonblast 64, Webport",
+    "image": "https://truffled.lol//png/games/an64.webp",
+    "launch_url": "https://truffled.lol/games/antonblast64/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-30",
+    "name": "Apes Vs Helium, Webport",
+    "image": "https://truffled.lol//png/games/avh.webp",
+    "launch_url": "https://truffled.lol/games/AVHPort/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-31",
+    "name": "Apotheon, Webport",
+    "image": "https://truffled.lol//png/games/apotheon.webp",
+    "launch_url": "https://truffled.lol/games/Apotheon/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-32",
+    "name": "Arthur's Nightmare, Webport",
+    "image": "https://truffled.lol//png/games/arthursnight.webp",
+    "launch_url": "https://truffled.lol/gamefile/arthur.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-33",
+    "name": "A Small World Cup",
+    "image": "https://truffled.lol/png/games/worldcup.webp",
+    "launch_url": "https://truffled.lol/gamefile/aswc.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-34",
+    "name": "-b",
+    "image": "https://truffled.lol//png/games/qq.webp",
+    "launch_url": "https://truffled.lol/games/minusbog/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-35",
+    "name": "Bad Icecream 1",
+    "image": "https://truffled.lol//png/games/badice1.webp",
+    "launch_url": "https://truffled.lol/gamefile/badice1.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-36",
+    "name": "Bad Icecream 2",
+    "image": "https://truffled.lol//png/games/badice2.webp",
+    "launch_url": "https://truffled.lol/gamefile/badice2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-37",
+    "name": "Bad Icecream 3",
+    "image": "https://truffled.lol//png/games/badice3.webp",
+    "launch_url": "https://truffled.lol/gamefile/badice3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-38",
+    "name": "Bad Parenting, Webport",
+    "image": "https://truffled.lol/png/games/bad.webp",
+    "launch_url": "https://truffled.lol/games/bad/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-39",
+    "name": "Bad Piggies",
+    "image": "https://truffled.lol//png/games/badp.webp",
+    "launch_url": "https://truffled.lol/gamefile/piggies.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-40",
+    "name": "Bad time Simulator",
+    "image": "https://truffled.lol//png/games/badt.webp",
+    "launch_url": "https://truffled.lol/games/bts/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-41",
+    "name": "Balatro Modded, Webport",
+    "image": "https://truffled.lol/png/games/balatromodded.webp",
+    "launch_url": "https://truffled.lol/games/balatromodded/",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-42",
+    "name": "Balatro, Webport",
+    "image": "https://truffled.lol/png/games/bal.webp",
+    "launch_url": "https://truffled.lol/games/balatro/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-43",
+    "name": "Baldi's Basics",
+    "image": "https://truffled.lol//png/games/baldi.webp",
+    "launch_url": "https://truffled.lol/games/baldis-basics/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-44",
+    "name": "Baldi's Basics Birthday Bash, Webport",
+    "image": "https://truffled.lol//png/games/bday.webp",
+    "launch_url": "https://truffled.lol/games/bday/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-45",
+    "name": "Baldi's Basics Classic Remastered, Webport",
+    "image": "https://truffled.lol//png/games/baldire.webp",
+    "launch_url": "https://truffled.lol/games/BBCR/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-46",
+    "name": "Baldi's Basics Plus, Webport",
+    "image": "https://truffled.lol//png/games/baldiplus.webp",
+    "launch_url": "https://truffled.lol/gamefile/bbp.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-47",
+    "name": "Baldi's Basics Ultra Decompile",
+    "image": "https://truffled.lol//png/games/bbudc.webp",
+    "launch_url": "https://truffled.lol/gamefile/baldidecomp.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-48",
+    "name": "Baldi's Fun New School Plus Ultimate Edition",
+    "image": "https://truffled.lol//png/games/bfs.webp",
+    "launch_url": "https://truffled.lol/games/bfs/",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-49",
+    "name": "Baldurs Gate 2, Webport",
+    "image": "https://truffled.lol//png/games/gate2.webp",
+    "launch_url": "https://truffled.lol/games/baldurs-gate-2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-50",
+    "name": "Banjo Kazooie",
+    "image": "https://truffled.lol//png/games/banjokazooie.webp",
+    "launch_url": "https://truffled.lol/gamefile/banjokazooie.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-51",
+    "name": "Bart Bash",
+    "image": "https://truffled.lol//png/games/bartbash.webp",
+    "launch_url": "https://truffled.lol/gamefile/bartbash.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-52",
+    "name": "Bart Blast",
+    "image": "https://truffled.lol//png/games/bart.webp",
+    "launch_url": "https://truffled.lol/gamefile/bart.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-53",
+    "name": "Baseball Bros",
+    "image": "https://truffled.lol/png/games/basebros.webp",
+    "launch_url": "https://truffled.lol/games/baseballbros/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-54",
+    "name": "Basketball stars",
+    "image": "https://truffled.lol//png/games/basketstars.webp",
+    "launch_url": "https://truffled.lol/games/basketballstars/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-55",
+    "name": "Basket Bros",
+    "image": "https://truffled.lol//png/games/basketbro.webp",
+    "launch_url": "https://truffled.lol/gamefile/basket.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-56",
+    "name": "Basket Random",
+    "image": "https://truffled.lol/png/games/basket.webp",
+    "launch_url": "https://truffled.lol/games/basket-random/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-57",
+    "name": "Beatblock, Webport",
+    "image": "https://truffled.lol/png/games/beatblock.webp",
+    "launch_url": "https://truffled.lol/games/beatblock/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-58",
+    "name": "Bee Movie Game",
+    "image": "https://truffled.lol/png/games/bee.webp",
+    "launch_url": "https://truffled.lol/games/beemovie/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-59",
+    "name": "Bendy And The Ink Machine, Webport",
+    "image": "https://truffled.lol/png/games/bendy.webp",
+    "launch_url": "https://truffled.lol/games/bendy/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-60",
+    "name": "Bergentruck, Webport",
+    "image": "https://truffled.lol//png/games/ber.webp",
+    "launch_url": "https://truffled.lol/games/bergentruck/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-61",
+    "name": "Bfdia 5b",
+    "image": "https://truffled.lol//png/games/bfdia5b.webp",
+    "launch_url": "https://truffled.lol/games/bfdia 5b/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-62",
+    "name": "Big Tower Tiny Square",
+    "image": "https://truffled.lol/png/games/btt.webp",
+    "launch_url": "https://truffled.lol/games/btts/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-63",
+    "name": "Bitlife",
+    "image": "https://truffled.lol/png/games/bit.webp",
+    "launch_url": "https://truffled.lol/games/bitlife/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-64",
+    "name": "Black Hole Fishing",
+    "image": "https://truffled.lol//png/games/bhf.webp",
+    "launch_url": "https://truffled.lol/games/bhf/single.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-65",
+    "name": "Black Jack",
+    "image": "https://truffled.lol//png/games/blackjack.webp",
+    "launch_url": "https://truffled.lol/gamefile/BlackJack.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-66",
+    "name": "Block Blast",
+    "image": "https://truffled.lol/png/games/unnamed.webp",
+    "launch_url": "https://truffled.lol/games/block-blast/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-67",
+    "name": "Bloodmoney, Webport",
+    "image": "https://truffled.lol//png/games/blood.webp",
+    "launch_url": "https://truffled.lol/games/bloodmoney/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-68",
+    "name": "Bloons TD5",
+    "image": "https://truffled.lol//png/games/blo5.webp",
+    "launch_url": "https://truffled.lol/games/btd5/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-69",
+    "name": "Bloons TD6",
+    "image": "https://truffled.lol//png/games/blo6.webp",
+    "launch_url": "https://truffled.lol/games/btd6/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-70",
+    "name": "Bloons TD Battles 2",
+    "image": "https://truffled.lol/png/games/bloonstdb2.webp",
+    "launch_url": "https://nowgg.fun/apps/ninja-kiwi/1403/bloons-td-battles-2.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-71",
+    "name": "Bloon TD1",
+    "image": "https://truffled.lol/png/games/bloons.webp",
+    "launch_url": "https://truffled.lol/games/bloonstd/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-72",
+    "name": "Bloon TD2",
+    "image": "https://truffled.lol//png/games/blo2.webp",
+    "launch_url": "https://truffled.lol/games/bloonstd2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-73",
+    "name": "Bloon TD3",
+    "image": "https://truffled.lol//png/games/blo3.webp",
+    "launch_url": "https://truffled.lol/games/btd3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-74",
+    "name": "Bloon TD4",
+    "image": "https://truffled.lol//png/games/btd4.webp",
+    "launch_url": "https://truffled.lol/gamefile/bloonstd4.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-75",
+    "name": "Bloxors",
+    "image": "https://truffled.lol//png/games/bloxorz.webp",
+    "launch_url": "https://truffled.lol/games/bloxors/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-76",
+    "name": "Bombmerman",
+    "image": "https://truffled.lol/png/games/bomberman.webp",
+    "launch_url": "https://truffled.lol/gamefile/bomberman.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-77",
+    "name": "Bombmerman 2",
+    "image": "https://truffled.lol/png/games/bomberman2.webp",
+    "launch_url": "https://truffled.lol/gamefile/bomberman2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-78",
+    "name": "Bonk.io",
+    "image": "https://truffled.lol/png/games/bonkio.webp",
+    "launch_url": "https://bonk.io/",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-79",
+    "name": "Boxing Random",
+    "image": "https://truffled.lol/png/games/boxing.webp",
+    "launch_url": "https://truffled.lol/gamefile/boxing.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-80",
+    "name": "Brawlhalla, Webport",
+    "image": "https://truffled.lol/png/games/brawlhalla.webp",
+    "launch_url": "https://truffled.lol/games/brawlhalla/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-81",
+    "name": "Brotato Paws And Claws, Webport",
+    "image": "https://truffled.lol/png/games/paws.webp",
+    "launch_url": "https://truffled.lol/games/brotato/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-82",
+    "name": "Buckshot Roulette, Webport",
+    "image": "https://truffled.lol/png/games/buck.webp",
+    "launch_url": "https://truffled.lol/games/buckshot/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-83",
+    "name": "Burrito Bison",
+    "image": "https://truffled.lol/png/games/burrito.webp",
+    "launch_url": "https://truffled.lol/games/burrito/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-84",
+    "name": "Burrito Bison Revenge",
+    "image": "https://truffled.lol/png/games/bbe.webp",
+    "launch_url": "https://truffled.lol/gamefile/bbe.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-85",
+    "name": "Call of Duty 4 Modern Warfare",
+    "image": "https://truffled.lol/png/games/cod4mw.webp",
+    "launch_url": "https://truffled.lol/games/cod4mw/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-86",
+    "name": "Call of Duty Mobile",
+    "image": "https://truffled.lol/png/games/codmobile.webp",
+    "launch_url": "https://nowgg.fun/apps/a/10008/b.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-87",
+    "name": "Capuchin, Webport",
+    "image": "https://truffled.lol//png/games/capuchin.webp",
+    "launch_url": "https://truffled.lol/games/CapuchinBog/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-88",
+    "name": "CaseOhs Basics in Eating and Fast Food, Webport",
+    "image": "https://truffled.lol//png/games/caseoh.webp",
+    "launch_url": "https://truffled.lol/gamefile/caseoh.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-89",
+    "name": "Castle Crashers, Webport",
+    "image": "https://truffled.lol//png/games/castlecrash.webp",
+    "launch_url": "https://truffled.lol/games/castle/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-90",
+    "name": "Cat Goes Fishing",
+    "image": "https://truffled.lol/png/games/catgoesfishing.webp",
+    "launch_url": "https://truffled.lol/games/catfish/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-91",
+    "name": "Celeste 3D, Webport",
+    "image": "https://truffled.lol//png/games/celeste3d.webp",
+    "launch_url": "https://truffled.lol/games/celeste3d/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-92",
+    "name": "Celeste 64, Webport",
+    "image": "https://truffled.lol//png/games/celeste64.webp",
+    "launch_url": "https://truffled.lol/games/celeste64/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-93",
+    "name": "Celeste, Webport",
+    "image": "https://truffled.lol//png/games/celeste.webp",
+    "launch_url": "https://truffled.lol/games/celeste/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-94",
+    "name": "Cheese Rolling, Webport",
+    "image": "https://truffled.lol//png/games/cheeser.webp",
+    "launch_url": "https://truffled.lol/gamefile/cheese.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-95",
+    "name": "Chess.com",
+    "image": "https://truffled.lol//png/games/chess.webp",
+    "launch_url": "https://chess.com",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-96",
+    "name": "Christmas Massacre, Webport",
+    "image": "https://truffled.lol//png/games/christmas.webp",
+    "launch_url": "https://truffled.lol/gamefile/christmas.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-97",
+    "name": "Class Of 09 Flipside, Webport",
+    "image": "https://truffled.lol/png/games/flip.webp",
+    "launch_url": "https://truffled.lol/games/C09FS/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-98",
+    "name": "Class Of 09 Re-Up, Webport",
+    "image": "https://truffled.lol/png/games/reup.webp",
+    "launch_url": "https://truffled.lol/games/C09RU/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-99",
+    "name": "Class Of 09, Webport",
+    "image": "https://truffled.lol/png/games/class.webp",
+    "launch_url": "https://truffled.lol/games/C09/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-100",
+    "name": "Clover Pit",
+    "image": "https://truffled.lol//png/games/clover.webp",
+    "launch_url": "https://truffled.lol/gamefile/cloverpit.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-101",
+    "name": "Cluster Truck, Webport",
+    "image": "https://truffled.lol//png/games/cluster.webp",
+    "launch_url": "https://truffled.lol/games/clustertruck/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-102",
+    "name": "Coffee Talk",
+    "image": "https://truffled.lol/png/games/coffee.webp",
+    "launch_url": "https://truffled.lol/games/coffee/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-103",
+    "name": "Cookie Clicker",
+    "image": "https://truffled.lol/png/games/cookie.webp",
+    "launch_url": "https://truffled.lol/games/cookie-clicker/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-104",
+    "name": "Cookie Run Kingdom",
+    "image": "https://truffled.lol/png/games/crk.webp",
+    "launch_url": "https://nowgg.fun/apps/a/10019/b.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-105",
+    "name": "Cooking Mama",
+    "image": "https://truffled.lol/png/games/cookingmama.webp",
+    "launch_url": "https://truffled.lol/gamefile/cookingmama.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-106",
+    "name": "Cooking Mama 2",
+    "image": "https://truffled.lol/png/games/cookingmama2.webp",
+    "launch_url": "https://truffled.lol/gamefile/cookingmama2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-107",
+    "name": "Cooking Mama 3",
+    "image": "https://truffled.lol/png/games/cookingmama3.webp",
+    "launch_url": "https://truffled.lol/gamefile/cookingmama3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-108",
+    "name": "Counter Stike 0.8",
+    "image": "https://truffled.lol//png/games/cs08.webp",
+    "launch_url": "https://truffled.lol/games/psp/cs/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-109",
+    "name": "Crash Bandicoot 1",
+    "image": "https://truffled.lol//png/games/crash1.webp",
+    "launch_url": "https://truffled.lol/gamefile/crash1.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-110",
+    "name": "Crash Bandicoot 2",
+    "image": "https://truffled.lol//png/games/crash2.webp",
+    "launch_url": "https://truffled.lol/gamefile/crash2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-111",
+    "name": "Crash Bandicoot 3",
+    "image": "https://truffled.lol//png/games/crash3.webp",
+    "launch_url": "https://truffled.lol/gamefile/crash3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-112",
+    "name": "Crashout Crew, Webport",
+    "image": "https://truffled.lol//png/games/crash.webp",
+    "launch_url": "https://truffled.lol/games/crashout/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-113",
+    "name": "Crazy Balls",
+    "image": "https://truffled.lol//png/games/balls.webp",
+    "launch_url": "https://truffled.lol/gamefile/balls.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-114",
+    "name": "CrazyCattle3D, Webport",
+    "image": "https://truffled.lol//png/games/crazyca.webp",
+    "launch_url": "https://truffled.lol/games/cattle3d/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-115",
+    "name": "Crossy Roads",
+    "image": "https://truffled.lol//png/games/crossy.webp",
+    "launch_url": "https://truffled.lol/gamefile/crossy.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-116",
+    "name": "Cruelty Squad, Webport",
+    "image": "https://truffled.lol//png/games/cruelty.webp",
+    "launch_url": "https://truffled.lol/games/cruelty/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-117",
+    "name": "Csgo Clicker",
+    "image": "https://truffled.lol/png/games/csbox.webp",
+    "launch_url": "https://truffled.lol/games/csgo-clicker/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-118",
+    "name": "Cuphead, Webport",
+    "image": "https://truffled.lol//png/games/cup.webp",
+    "launch_url": "https://truffled.lol/games/Cuphead/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-119",
+    "name": "Customer Support, Webport",
+    "image": "https://truffled.lol//png/games/cus.webp",
+    "launch_url": "https://truffled.lol/games/CustomerSupport/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-120",
+    "name": "Cut The Rope",
+    "image": "https://truffled.lol/png/games/cut1.webp",
+    "launch_url": "https://truffled.lol/gamefile/cut.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-121",
+    "name": "Cut The Rope Holiday",
+    "image": "https://truffled.lol//png/games/cut2.webp",
+    "launch_url": "https://truffled.lol/gamefile/hol.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-122",
+    "name": "Cut The Rope : Time Travel",
+    "image": "https://truffled.lol/png/games/time.webp",
+    "launch_url": "https://truffled.lol/gamefile/time.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-123",
+    "name": "Dadish",
+    "image": "https://truffled.lol//png/games/dadish.webp",
+    "launch_url": "https://truffled.lol/gamefile/dadish.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-124",
+    "name": "Dadish 2",
+    "image": "https://truffled.lol//png/games/dadish2.webp",
+    "launch_url": "https://truffled.lol/gamefile/dadish2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-125",
+    "name": "Dadish 3",
+    "image": "https://truffled.lol//png/games/dadish3.webp",
+    "launch_url": "https://truffled.lol/gamefile/dadish3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-126",
+    "name": "Dadish 3d",
+    "image": "https://truffled.lol//png/games/dadish3d.webp",
+    "launch_url": "https://truffled.lol/gamefile/dadish3d.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-127",
+    "name": "Dadish Daily",
+    "image": "https://truffled.lol//png/games/daily.webp",
+    "launch_url": "https://truffled.lol/gamefile/daily.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-128",
+    "name": "Danganronpa",
+    "image": "https://truffled.lol//png/games/dan.webp",
+    "launch_url": "https://truffled.lol/games/danganronpa/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-129",
+    "name": "DEAD PLATE, Webport",
+    "image": "https://truffled.lol//png/games/deadp.webp",
+    "launch_url": "https://truffled.lol/gamefile/dead.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-130",
+    "name": "Deadseat, Webport",
+    "image": "https://truffled.lol//png/games/deadseat.webp",
+    "launch_url": "https://truffled.lol/games/deadseat/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-131",
+    "name": "Dead Tapes",
+    "image": "https://truffled.lol//png/games/deadta.webp",
+    "launch_url": "https://truffled.lol/games/deadtapesfinal/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-132",
+    "name": "Death Run 3D",
+    "image": "https://truffled.lol/png/games/death.webp",
+    "launch_url": "https://truffled.lol/games/death-run-3d/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-133",
+    "name": "Deltarune, Webport",
+    "image": "https://truffled.lol//png/games/deltarune.webp",
+    "launch_url": "https://truffled.lol/games/deltarune/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-134",
+    "name": "Deltatraveler, Webport",
+    "image": "https://truffled.lol//png/games/deltatr.webp",
+    "launch_url": "https://truffled.lol/gamefile/deltatr.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-135",
+    "name": "Dewdrop Dynasty, Webport",
+    "image": "https://truffled.lol//png/games/dewrop.webp",
+    "launch_url": "https://truffled.lol/games/dewdrop/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-136",
+    "name": "Diablo",
+    "image": "https://truffled.lol//png/games/diablo.webp",
+    "launch_url": "https://truffled.lol/games/diablo/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-137",
+    "name": "Dice A Million, Webport",
+    "image": "https://truffled.lol//png/games/diceamillion.webp",
+    "launch_url": "https://truffled.lol/gamefile/diceamillion.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-138",
+    "name": "Dinosaur",
+    "image": "https://truffled.lol//png/games/dino.webp",
+    "launch_url": "https://truffled.lol/games/dinosaur/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-139",
+    "name": "Doge Miner",
+    "image": "https://truffled.lol//png/games/doge.webp",
+    "launch_url": "https://truffled.lol/gamefile/Doge Miner.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-140",
+    "name": "Doge Miner 2",
+    "image": "https://truffled.lol//png/games/dogeminer2.webp",
+    "launch_url": "https://truffled.lol/gamefile/dm2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-141",
+    "name": "Dome Keeper, Webport",
+    "image": "https://truffled.lol//png/games/domekeeper.webp",
+    "launch_url": "https://truffled.lol/games/domekeeper/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-142",
+    "name": "Do Not Take This Cat Home, Webport",
+    "image": "https://truffled.lol/png/games/dont.webp",
+    "launch_url": "https://truffled.lol/games/donottakethiscathome/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-143",
+    "name": "Dont Bite Me Bro!, Webport",
+    "image": "https://truffled.lol/png/games/dbmb.webp",
+    "launch_url": "https://truffled.lol/games/dbmb/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-144",
+    "name": "Doodle Jump",
+    "image": "https://truffled.lol/png/games/doodle.webp",
+    "launch_url": "https://truffled.lol/gamefile/Doodle Jump.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-145",
+    "name": "Doom",
+    "image": "https://truffled.lol//png/games/doom.webp",
+    "launch_url": "https://truffled.lol/games/doom/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-146",
+    "name": "Doom 2",
+    "image": "https://truffled.lol//png/games/doom2.webp",
+    "launch_url": "https://truffled.lol/gamefile/doom2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-147",
+    "name": "Doom 3",
+    "image": "https://truffled.lol//png/games/doom3.webp",
+    "launch_url": "https://truffled.lol/games/doom3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-148",
+    "name": "Doom 64",
+    "image": "https://truffled.lol//png/games/doom64.webp",
+    "launch_url": "https://truffled.lol/gamefile/doom64.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-149",
+    "name": "Dreadhead Parkour",
+    "image": "https://truffled.lol/png/games/dread.webp",
+    "launch_url": "https://truffled.lol/gamefile/dread.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-150",
+    "name": "Drift Boss",
+    "image": "https://truffled.lol/png/games/driftboss.webp",
+    "launch_url": "https://truffled.lol/games/drift-boss/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-151",
+    "name": "Drift Hunter",
+    "image": "https://truffled.lol/png/games/hunt.webp",
+    "launch_url": "https://truffled.lol/gamefile/drift.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-152",
+    "name": "Drive Mad",
+    "image": "https://truffled.lol/png/games/drive.webp",
+    "launch_url": "https://truffled.lol/games/drive-mad/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-153",
+    "name": "Dr. Mario",
+    "image": "https://truffled.lol/png/games/drmario.webp",
+    "launch_url": "https://truffled.lol/gamefile/drmario.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-154",
+    "name": "Duck Life 1",
+    "image": "https://truffled.lol/png/games/duck1.webp",
+    "launch_url": "https://truffled.lol/games/ducklife1/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-155",
+    "name": "Duck Life 2",
+    "image": "https://truffled.lol//png/games/duck2.webp",
+    "launch_url": "https://truffled.lol/games/ducklife2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-156",
+    "name": "Duck Life 3",
+    "image": "https://truffled.lol//png/games/duck3.webp",
+    "launch_url": "https://truffled.lol/games/ducklife3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-157",
+    "name": "Duck Life 4",
+    "image": "https://truffled.lol//png/games/duck4.webp",
+    "launch_url": "https://truffled.lol/games/ducklife4/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-158",
+    "name": "Duck Life 5",
+    "image": "https://truffled.lol//png/games/duck5.webp",
+    "launch_url": "https://truffled.lol/games/ducklife5/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-159",
+    "name": "Duck Life 6",
+    "image": "https://truffled.lol//png/games/ducklife6.webp",
+    "launch_url": "https://truffled.lol/games/ducklife6/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-160",
+    "name": "Duck Life 7",
+    "image": "https://truffled.lol//png/games/ducklife7.webp",
+    "launch_url": "https://truffled.lol/games/ducklife7/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-161",
+    "name": "Duck Life 8, Webport",
+    "image": "https://truffled.lol//png/games/ducklifeadc.webp",
+    "launch_url": "https://truffled.lol/games/ducklifeadv/",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-162",
+    "name": "Dumb Ways To Die",
+    "image": "https://truffled.lol//png/games/dumb.webp",
+    "launch_url": "https://truffled.lol/games/dumb/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-163",
+    "name": "Dune",
+    "image": "https://truffled.lol/png/games/dune.webp",
+    "launch_url": "https://truffled.lol/games/dune/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-164",
+    "name": "EA SPORTS FC MOBILE 24 SOCCER",
+    "image": "https://truffled.lol/png/games/easportsmobile.webp",
+    "launch_url": "https://nowgg.fun/apps/electronic-arts/1353/ea-sports-fc-mobile-24-soccer.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-165",
+    "name": "Eggy Car",
+    "image": "https://truffled.lol//png/games/eggycar.webp",
+    "launch_url": "https://truffled.lol/gamefile/eggycar.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-166",
+    "name": "Emily Is Away",
+    "image": "https://truffled.lol//png/games/emily.webp",
+    "launch_url": "https://truffled.lol/games/emily/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-167",
+    "name": "Endacopia, Webport",
+    "image": "https://truffled.lol//png/games/endacopia.webp",
+    "launch_url": "https://truffled.lol/games/endacopia/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-168",
+    "name": "Endoparasitic",
+    "image": "https://truffled.lol//png/games/endo1.webp",
+    "launch_url": "https://truffled.lol/games/endoparasitic/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-169",
+    "name": "Endoparasitic 2",
+    "image": "https://truffled.lol//png/games/endo2.webp",
+    "launch_url": "https://truffled.lol/games/endoparasitic2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-170",
+    "name": "Escape Road",
+    "image": "https://truffled.lol//png/games/road.webp",
+    "launch_url": "https://truffled.lol/gamefile/escape.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-171",
+    "name": "Escape Road 2",
+    "image": "https://truffled.lol//png/games/escape2.webp",
+    "launch_url": "https://truffled.lol/gamefile/road2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-172",
+    "name": "Escape Road 3",
+    "image": "https://truffled.lol//png/games/escape3.webp",
+    "launch_url": "https://truffled.lol/gamefile/escape3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-173",
+    "name": "Escape Road City 2",
+    "image": "https://truffled.lol//png/games/roadcity.webp",
+    "launch_url": "https://truffled.lol/gamefile/roadcity2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-174",
+    "name": "Falling Fred",
+    "image": "https://truffled.lol//png/games/super-falling-fred.webp",
+    "launch_url": "https://truffled.lol/games/falling/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-175",
+    "name": "Fallout",
+    "image": "https://truffled.lol//png/games/fallout.webp",
+    "launch_url": "https://truffled.lol/gamefile/falloutt.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-176",
+    "name": "Fallout 2, Webport",
+    "image": "https://truffled.lol//png/games/fallout2.webp",
+    "launch_url": "https://truffled.lol/games/fo2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-177",
+    "name": "Fancy Pants Adventures",
+    "image": "https://truffled.lol//png/games/fpa1.webp",
+    "launch_url": "https://truffled.lol/games/fancypantsadventures/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-178",
+    "name": "Fancy Pants Adventures 2",
+    "image": "https://truffled.lol//png/games/fancy2.webp",
+    "launch_url": "https://truffled.lol/games/fancypantsadventures2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-179",
+    "name": "Fancy Pants Adventures 3",
+    "image": "https://truffled.lol//png/games/fpa3.webp",
+    "launch_url": "https://truffled.lol/gamefile/fpa3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-180",
+    "name": "Fears To Fathom: Home Alone, Webport",
+    "image": "https://truffled.lol//png/games/fear.webp",
+    "launch_url": "https://truffled.lol/games/ftf/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-181",
+    "name": "FEZ, Webport",
+    "image": "https://truffled.lol//png/games/fez.webp",
+    "launch_url": "https://truffled.lol/games/FEZ/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-182",
+    "name": "Final Fantasy VII",
+    "image": "https://truffled.lol//png/games/ffvii.webp",
+    "launch_url": "https://truffled.lol/gamefile/ffvii.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-183",
+    "name": "Fireboy and Watergirl",
+    "image": "https://truffled.lol//png/games/fire1.webp",
+    "launch_url": "https://truffled.lol/games/watergirl-1/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-184",
+    "name": "Fireboy and Watergirl 2",
+    "image": "https://truffled.lol//png/games/fire2.webp",
+    "launch_url": "https://truffled.lol/games/watergirl-2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-185",
+    "name": "Fireboy and Watergirl 3",
+    "image": "https://truffled.lol//png/games/fire3.webp",
+    "launch_url": "https://truffled.lol/games/watergirl-3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-186",
+    "name": "Fireboy and Watergirl 4",
+    "image": "https://truffled.lol//png/games/fire4.webp",
+    "launch_url": "https://truffled.lol/games/watergirl-4/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-187",
+    "name": "FISH, Webport",
+    "image": "https://truffled.lol//png/games/fish.webp",
+    "launch_url": "https://truffled.lol/gamefile/fish.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-188",
+    "name": "Fister",
+    "image": "https://truffled.lol//png/games/fister.webp",
+    "launch_url": "https://fister.fun",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-189",
+    "name": "Five Nights At Candys",
+    "image": "https://truffled.lol//png/games/fnac.webp",
+    "launch_url": "https://truffled.lol/gamefile/fnac.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-190",
+    "name": "Five Nights At Candys 2",
+    "image": "https://truffled.lol//png/games/fnac2.webp",
+    "launch_url": "https://truffled.lol/gamefile/fnac2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-191",
+    "name": "Five Nights At Epsteins, Webport",
+    "image": "https://truffled.lol//png/games/fnae.webp",
+    "launch_url": "https://truffled.lol/gamefile/fnae.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-192",
+    "name": "Five Nights At Frickbears 3, Webport",
+    "image": "https://truffled.lol//png/games/fnafb3.webp",
+    "launch_url": "https://truffled.lol/games/fb3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-193",
+    "name": "Five Nights At Last Breath, Webport",
+    "image": "https://truffled.lol//png/games/breath.webp",
+    "launch_url": "https://truffled.lol/gamefile/breath.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-194",
+    "name": "Flappy bird",
+    "image": "https://truffled.lol//png/games/flapp.webp",
+    "launch_url": "https://truffled.lol/games/flappybird/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-195",
+    "name": "Flying Gorilla, Webport",
+    "image": "https://truffled.lol//png/games/flying.webp",
+    "launch_url": "https://truffled.lol/gamefile/gorilla.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-196",
+    "name": "FNAF",
+    "image": "https://truffled.lol/png/games/splash.webp",
+    "launch_url": "https://truffled.lol/games/fnaf/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-197",
+    "name": "FNAF2",
+    "image": "https://truffled.lol//png/games/fnaf2.webp",
+    "launch_url": "https://truffled.lol/games/2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-198",
+    "name": "FNAF3",
+    "image": "https://truffled.lol//png/games/3f.webp",
+    "launch_url": "https://truffled.lol/games/3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-199",
+    "name": "FNAF4",
+    "image": "https://truffled.lol//png/games/fnaf4.webp",
+    "launch_url": "https://truffled.lol/games/fnaf4/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-200",
+    "name": "FNAF4 Halloween",
+    "image": "https://truffled.lol//png/games/hollowween.webp",
+    "launch_url": "https://truffled.lol/gamefile/ween.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-201",
+    "name": "FNAF Sisters Location",
+    "image": "https://truffled.lol//png/games/sister.webp",
+    "launch_url": "https://truffled.lol/gamefile/fnafs.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-202",
+    "name": "FNAF Ultimate Custom Night",
+    "image": "https://truffled.lol//png/games/custom.webp",
+    "launch_url": "https://truffled.lol/gamefile/fnafu.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-203",
+    "name": "FNAF World",
+    "image": "https://truffled.lol//png/games/fnafworld.webp",
+    "launch_url": "https://truffled.lol/gamefile/fnafw.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-204",
+    "name": "FNAF World Refreshed",
+    "image": "https://truffled.lol//png/games/fne.webp",
+    "launch_url": "https://truffled.lol/games/fnw/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-205",
+    "name": "FNAW",
+    "image": "https://truffled.lol//png/games/fnaw.webp",
+    "launch_url": "https://truffled.lol/gamefile/fnaw.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-206",
+    "name": "FNF, Friday Night Funkin",
+    "image": "https://truffled.lol/png/games/fnf.webp",
+    "launch_url": "https://truffled.lol/games/fnf/fnfog.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-207",
+    "name": "Football Bros",
+    "image": "https://truffled.lol/png/games/footbros.webp",
+    "launch_url": "https://truffled.lol/games/footballbros/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-208",
+    "name": "Fortnite",
+    "image": "https://truffled.lol/png/games/fortnite.webp",
+    "launch_url": "https://nowgg.fun/apps/aptoide/5874/aptoide.html?deep_link=aptoidesearch://com.epicgames.fortnite",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-209",
+    "name": "Friday Night Funkin Aethos",
+    "image": "https://truffled.lol/png/games/aethos.webp",
+    "launch_url": "https://truffled.lol/games/fnf/aethos.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-210",
+    "name": "Friday Night Funkin Atrocity",
+    "image": "https://truffled.lol/png/games/atrocity.webp",
+    "launch_url": "https://truffled.lol/games/fnf/atrocity.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-211",
+    "name": "Friday Night Funkin BFDI 26",
+    "image": "https://truffled.lol/png/games/bfdi26.webp",
+    "launch_url": "https://truffled.lol/games/fnf/bfdi26.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-212",
+    "name": "Friday Night Funkin Bop City",
+    "image": "https://truffled.lol/png/games/bopcity.webp",
+    "launch_url": "https://truffled.lol/games/fnf/bopcity.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-213",
+    "name": "Friday Night Funkin For A BFDI",
+    "image": "https://truffled.lol/png/games/ffabfdi.webp",
+    "launch_url": "https://truffled.lol/games/fnf/ffabfdi.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-214",
+    "name": "Friday Night Funkin Garcello",
+    "image": "https://truffled.lol/png/games/garcello.webp",
+    "launch_url": "https://truffled.lol/games/fnf/garcello.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-215",
+    "name": "Friday Night Funkin Get Digging",
+    "image": "https://truffled.lol/png/games/getdigging.webp",
+    "launch_url": "https://truffled.lol/games/fnf/getdigging.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-216",
+    "name": "Friday Night Funkin Hatsune Miku",
+    "image": "https://truffled.lol/png/games/miku.webp",
+    "launch_url": "https://truffled.lol/games/fnf/miku.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-217",
+    "name": "Friday Night Funkin Hex",
+    "image": "https://truffled.lol/png/games/hex.webp",
+    "launch_url": "https://truffled.lol/games/fnf/hex.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-218",
+    "name": "Friday Night Funkin Horkglorpgloop",
+    "image": "https://truffled.lol/png/games/infinite.webp",
+    "launch_url": "https://truffled.lol/games/fnf/horkglorpgloop.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-219",
+    "name": "Friday Night Funkin Infinite Irida",
+    "image": "https://truffled.lol/png/games/hork.webp",
+    "launch_url": "https://truffled.lol/games/fnf/infiniteiridra.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-220",
+    "name": "Friday Night Funkin Kapi",
+    "image": "https://truffled.lol/png/games/kapi.webp",
+    "launch_url": "https://truffled.lol/games/fnf/kapi.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-221",
+    "name": "Friday Night Funkin Mario Madness",
+    "image": "https://truffled.lol/png/games/mario.webp",
+    "launch_url": "https://truffled.lol/games/fnf/mariomadness.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-222",
+    "name": "Friday Night Funkin Nonsense",
+    "image": "https://truffled.lol/png/games/nonsense.webp",
+    "launch_url": "https://truffled.lol/games/fnf/nonsense.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-223",
+    "name": "Friday Night Funkin Rewrite",
+    "image": "https://truffled.lol/png/games/rewrite.webp",
+    "launch_url": "https://truffled.lol/games/fnf/rewrite.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-224",
+    "name": "Friday Night Funkin Rewrite 2",
+    "image": "https://truffled.lol/png/games/rewrite2.webp",
+    "launch_url": "https://truffled.lol/games/fnf/rewrite2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-225",
+    "name": "Friday Night Funkin Ron",
+    "image": "https://truffled.lol/png/games/ron.webp",
+    "launch_url": "https://truffled.lol/games/fnf/ron.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-226",
+    "name": "Friday Night Funkin Shaggy",
+    "image": "https://truffled.lol/png/games/shaggy.webp",
+    "launch_url": "https://truffled.lol/games/fnf/shaggy.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-227",
+    "name": "Friday Night Funkin Shaggy X Matt",
+    "image": "https://truffled.lol/png/games/sxm.webp",
+    "launch_url": "https://truffled.lol/games/fnf/shaggyxmatt.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-228",
+    "name": "Friday Night Funkin Shucks V2",
+    "image": "https://truffled.lol/png/games/shucksv2.webp",
+    "launch_url": "https://truffled.lol/games/fnf/shucksv2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-229",
+    "name": "Friday Night Funkin Tricky",
+    "image": "https://truffled.lol/png/games/tricky.webp",
+    "launch_url": "https://truffled.lol/games/fnf/tricky.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-230",
+    "name": "Friday Night Funkin TWIDDLEFINGER",
+    "image": "https://truffled.lol/png/games/twiddle.webp",
+    "launch_url": "https://truffled.lol/games/fnf/TWIDDLEFINGER.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-231",
+    "name": "Friday Night Funkin Vs. Tord",
+    "image": "https://truffled.lol/png/games/tord.webp",
+    "launch_url": "https://truffled.lol/games/fnf/tord.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-232",
+    "name": "Friday Night Funkin Whitty",
+    "image": "https://truffled.lol/png/games/whitty.webp",
+    "launch_url": "https://truffled.lol/games/fnf/whitty.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-233",
+    "name": "Friday Night Funkin Zardy",
+    "image": "https://truffled.lol/png/games/zardy.webp",
+    "launch_url": "https://truffled.lol/games/fnf/zardy.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-234",
+    "name": "Fruit Ninja",
+    "image": "https://truffled.lol//png/games/ninja.webp",
+    "launch_url": "https://truffled.lol/games/fruitninja/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-235",
+    "name": "Fused240",
+    "image": "https://truffled.lol/png/games/fused240.webp",
+    "launch_url": "https://truffled.lol/games/fused240/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-236",
+    "name": "Gabriel's Awesome Schoolhouse, Webport",
+    "image": "https://truffled.lol//png/games/gabriel.webp",
+    "launch_url": "https://truffled.lol/gamefile/gash.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-237",
+    "name": "Gacha Life",
+    "image": "https://truffled.lol//png/games/gachalife.webp",
+    "launch_url": "https://truffled.lol/gamefile/life.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-238",
+    "name": "Gacha Verse",
+    "image": "https://truffled.lol//png/games/gachaverse.webp",
+    "launch_url": "https://truffled.lol/gamefile/verse.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-239",
+    "name": "Gamble With Your Friends, Webport",
+    "image": "https://truffled.lol//png/games/gamble.webp",
+    "launch_url": "https://truffled.lol/games/gamble/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-240",
+    "name": "Gang Beasts, Webport",
+    "image": "https://truffled.lol//png/games/gangbeats.webp",
+    "launch_url": "https://truffled.lol/games/gangbeasts/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-241",
+    "name": "Genshin Impact",
+    "image": "https://truffled.lol//png/games/genshin.webp",
+    "launch_url": "https://nowgg.fun/apps/cognosphere-pte-ltd-/1773/genshin-impact.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-242",
+    "name": "Geoguessr",
+    "image": "https://truffled.lol//png/games/geoguess.webp",
+    "launch_url": "https://www.geoguessr.com/",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-243",
+    "name": "Geometry Dash, Webport",
+    "image": "https://truffled.lol//png/games/gd.webp",
+    "launch_url": "https://truffled.lol/games/geo/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-244",
+    "name": "Getaway Shootout",
+    "image": "https://truffled.lol//png/games/getaway.webp",
+    "launch_url": "https://truffled.lol/games/getaway-shootout/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-245",
+    "name": "Getting Over It, Webport",
+    "image": "https://truffled.lol//png/games/gettin.webp",
+    "launch_url": "https://truffled.lol/gamefile/goi.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-246",
+    "name": "Gladihoppers",
+    "image": "https://truffled.lol//png/games/glad.webp",
+    "launch_url": "https://truffled.lol/gamefile/Gladihoppers.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-247",
+    "name": "Goober Dash",
+    "image": "https://truffled.lol//png/games/goober.webp",
+    "launch_url": "https://gooberdash.winterpixel.io/",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-248",
+    "name": "Google Baseball",
+    "image": "https://truffled.lol//png/games/google.webp",
+    "launch_url": "https://truffled.lol/gamefile/gbase.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-249",
+    "name": "Gorilla Tag, Webport",
+    "image": "https://truffled.lol//png/games/gtag.webp",
+    "launch_url": "https://truffled.lol/games/gtag/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-250",
+    "name": "Go to bed, Webport",
+    "image": "https://truffled.lol//png/games/gotobed.webp",
+    "launch_url": "https://truffled.lol/games/GTB/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-251",
+    "name": "Granny",
+    "image": "https://truffled.lol//png/games/granny.webp",
+    "launch_url": "https://truffled.lol/gamefile/granny.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-252",
+    "name": "Granny 2",
+    "image": "https://truffled.lol//png/games/gran2.webp",
+    "launch_url": "https://truffled.lol/gamefile/Granny 2.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-253",
+    "name": "Granny 3",
+    "image": "https://truffled.lol//png/games/gran3.webp",
+    "launch_url": "https://truffled.lol/games/granny3/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-254",
+    "name": "Gravity run",
+    "image": "https://truffled.lol//png/games/gravity.webp",
+    "launch_url": "https://truffled.lol/games/gravity-run/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-255",
+    "name": "Greybox",
+    "image": "https://truffled.lol//png/games/grey.webp",
+    "launch_url": "https://truffled.lol/games/graybox/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-256",
+    "name": "GTA I",
+    "image": "https://truffled.lol//png/games/gta.webp",
+    "launch_url": "https://truffled.lol/games/gta/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-257",
+    "name": "GTA II",
+    "image": "https://truffled.lol//png/games/gta2.webp",
+    "launch_url": "https://truffled.lol/games/gta2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-258",
+    "name": "GTA III",
+    "image": "https://truffled.lol//png/games/gta3.webp",
+    "launch_url": "https://truffled.lol/gamefile/gta3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-259",
+    "name": "GTA San Andreas",
+    "image": "https://truffled.lol//png/games/gtasan.webp",
+    "launch_url": "https://truffled.lol/games/gtasan/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-260",
+    "name": "GTA Vice City, Webport",
+    "image": "https://truffled.lol//png/games/vice.webp",
+    "launch_url": "https://truffled.lol/games/vicecity/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-261",
+    "name": "Gun Mayhem",
+    "image": "https://truffled.lol//png/games/gun.webp",
+    "launch_url": "https://truffled.lol/games/funmayhem/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-262",
+    "name": "Gun Mayhem 2",
+    "image": "https://truffled.lol/png/games/gun2.webp",
+    "launch_url": "https://truffled.lol/games/funmayhem2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-263",
+    "name": "Gun Mayhem Redux",
+    "image": "https://truffled.lol//png/games/gun3.webp",
+    "launch_url": "https://truffled.lol/games/funmayhemredux/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-264",
+    "name": "Gunspin",
+    "image": "https://truffled.lol//png/games/guns.webp",
+    "launch_url": "https://truffled.lol/games/gunspin/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-265",
+    "name": "Half life",
+    "image": "https://truffled.lol//png/games/halflife.webp",
+    "launch_url": "https://truffled.lol/games/hl-main/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-266",
+    "name": "Half life: Opposing Force",
+    "image": "https://truffled.lol//png/games/hlof.webp",
+    "launch_url": "https://truffled.lol/gamefile/hlof.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-267",
+    "name": "Happy Wheels",
+    "image": "https://truffled.lol//png/games/happy.webp",
+    "launch_url": "https://truffled.lol/games/happywheels/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-268",
+    "name": "Helltaker, Webport",
+    "image": "https://truffled.lol//png/games/helltaker.webp",
+    "launch_url": "https://truffled.lol/gamefile/helltaker.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-269",
+    "name": "Hill Climb Racing, Webport",
+    "image": "https://truffled.lol/png/games/hill.webp",
+    "launch_url": "https://truffled.lol/games/hcr/",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-270",
+    "name": "Hobo 1",
+    "image": "https://truffled.lol/png/games/hobo.webp",
+    "launch_url": "https://truffled.lol/gamefile/hobo1.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-271",
+    "name": "Hobo 2",
+    "image": "https://truffled.lol/png/games/hobo2.webp",
+    "launch_url": "https://truffled.lol/gamefile/hobo2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-272",
+    "name": "Hobo 3",
+    "image": "https://truffled.lol/png/games/hobo3.webp",
+    "launch_url": "https://truffled.lol/gamefile/hobo3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-273",
+    "name": "Hobo 4",
+    "image": "https://truffled.lol/png/games/hobo4.webp",
+    "launch_url": "https://truffled.lol/gamefile/hobo4.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-274",
+    "name": "Hobo 5",
+    "image": "https://truffled.lol/png/games/hobo5.webp",
+    "launch_url": "https://truffled.lol/gamefile/hobo5.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-275",
+    "name": "Hobo 6",
+    "image": "https://truffled.lol/png/games/hobo6.webp",
+    "launch_url": "https://truffled.lol/gamefile/hobo6.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-276",
+    "name": "Hobo 7",
+    "image": "https://truffled.lol/png/games/hobo7.webp",
+    "launch_url": "https://truffled.lol/gamefile/hobo7.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-277",
+    "name": "Hollow Knight, Webport",
+    "image": "https://truffled.lol/png/games/hollow.webp",
+    "launch_url": "https://truffled.lol/games/newesthk/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-278",
+    "name": "Honkai: Star Rail",
+    "image": "https://truffled.lol//png/games/honkai.webp",
+    "launch_url": "https://nowgg.fun/apps/cognosphere-pte-ltd/1591/honkai-star-rail.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-279",
+    "name": "Horsey Game, Webport",
+    "image": "https://truffled.lol/png/games/horesygame.webp",
+    "launch_url": "https://truffled.lol/games/HorseyGameWeb/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-280",
+    "name": "Hotline Miami 2, Webport",
+    "image": "https://truffled.lol/png/games/hlm2.webp",
+    "launch_url": "https://truffled.lol/games/hlm2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-281",
+    "name": "Hotline Miami, Webport",
+    "image": "https://truffled.lol/png/games/hot.webp",
+    "launch_url": "https://truffled.lol/games/whores/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-282",
+    "name": "House Of Hazards",
+    "image": "https://truffled.lol//png/games/house.webp",
+    "launch_url": "https://truffled.lol/games/houseofhazards/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-283",
+    "name": "How To Fish, Webport",
+    "image": "https://truffled.lol/png/games/htf.webp",
+    "launch_url": "https://truffled.lol/games/htf/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-284",
+    "name": "HUMAN EXPENDITURE PROGRAM, Webport",
+    "image": "https://truffled.lol/png/games/human.webp",
+    "launch_url": "https://truffled.lol/gamefile/human.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-285",
+    "name": "Ice Baby Quest 2",
+    "image": "https://truffled.lol/png/games/icebaby2.webp",
+    "launch_url": "https://truffled.lol/games/icebaby2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-286",
+    "name": "Idle Breakout",
+    "image": "https://truffled.lol/png/games/idle.webp",
+    "launch_url": "https://truffled.lol/games/idle-breakout/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-287",
+    "name": "Into Space 1",
+    "image": "https://truffled.lol/png/games/intospace1.webp",
+    "launch_url": "https://truffled.lol/games/is1/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-288",
+    "name": "Into Space 2",
+    "image": "https://truffled.lol/png/games/intospace2.webp",
+    "launch_url": "https://truffled.lol/games/is2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-289",
+    "name": "Into Space 3",
+    "image": "https://truffled.lol/png/games/intospace3.webp",
+    "launch_url": "https://truffled.lol/games/is3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-290",
+    "name": "Iron Lung, Webport",
+    "image": "https://truffled.lol/png/games/iroonlung.webp",
+    "launch_url": "https://truffled.lol/games/ironlung/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-291",
+    "name": "I Wanna Be The Guy, Webport",
+    "image": "https://truffled.lol/png/games/iwbtg.webp",
+    "launch_url": "https://truffled.lol/games/iwbtg/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-292",
+    "name": "Jeffrey Epstein Basics In Education And Kidnapping, Webport",
+    "image": "https://truffled.lol//png/games/jeb.webp",
+    "launch_url": "https://truffled.lol/gamefile/jeb.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-293",
+    "name": "Jeffys Basics, Webport",
+    "image": "https://truffled.lol//png/games/jeffys.webp",
+    "launch_url": "https://truffled.lol/games/JeffysBasicsBog/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-294",
+    "name": "Jelly Drift",
+    "image": "https://truffled.lol//png/games/jelly.webp",
+    "launch_url": "https://truffled.lol/gamefile/jelly.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-295",
+    "name": "Jetpack Joyride",
+    "image": "https://truffled.lol//png/games/jet.webp",
+    "launch_url": "https://truffled.lol/games/jetpackjoyride/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-296",
+    "name": "Jumbo Mario",
+    "image": "https://truffled.lol//png/games/jumbo.webp",
+    "launch_url": "https://truffled.lol/games/JumboMario/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-297",
+    "name": "Karlson2D, Webport",
+    "image": "https://truffled.lol//png/games/karlson2d.webp",
+    "launch_url": "https://truffled.lol/games/karlson2d/truffledkarlson2d/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-298",
+    "name": "Karlson, Webport",
+    "image": "https://truffled.lol//png/games/karlson.webp",
+    "launch_url": "https://truffled.lol/gamefile/Karlson.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-299",
+    "name": "Kerbal Space Program, Webport",
+    "image": "https://truffled.lol//png/games/ksp.webp",
+    "launch_url": "https://truffled.lol/games/ksp/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-300",
+    "name": "Kick The Buddy, Webport",
+    "image": "https://truffled.lol//png/games/ktb.webp",
+    "launch_url": "https://truffled.lol/games/kickthebuddy/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-301",
+    "name": "Kindergarten 1, Webport",
+    "image": "https://truffled.lol//png/games/kind1.webp",
+    "launch_url": "https://truffled.lol/games/kindergarten/1/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-302",
+    "name": "Kindergarten 2, Webport",
+    "image": "https://truffled.lol//png/games/kind2.webp",
+    "launch_url": "https://truffled.lol/games/kindergarten/2/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-303",
+    "name": "Kindergarten 3, Webport",
+    "image": "https://truffled.lol//png/games/kind3.webp",
+    "launch_url": "https://truffled.lol/games/Kindergarten3/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-304",
+    "name": "Kinito Pet, Webport",
+    "image": "https://truffled.lol//png/games/kinto.webp",
+    "launch_url": "https://truffled.lol/games/kinitopet/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-305",
+    "name": "Kirby Soft And Wet, Webport",
+    "image": "https://truffled.lol//png/games/kirbysoftandwet.webp",
+    "launch_url": "https://truffled.lol/gamefile/kirbysoftandwet.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-306",
+    "name": "Klifur",
+    "image": "https://truffled.lol//png/games/kil.webp",
+    "launch_url": "https://truffled.lol/games/kilfur/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-307",
+    "name": "Knife Hit",
+    "image": "https://truffled.lol//png/games/knife.webp",
+    "launch_url": "https://truffled.lol/games/knifehit/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-308",
+    "name": "Krunker",
+    "image": "https://truffled.lol//png/games/krunker.webp",
+    "launch_url": "https://truffled.lol/games/krunker/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-309",
+    "name": "Lacey's Flash Games, Webport",
+    "image": "https://truffled.lol/png/games/lacey.webp",
+    "launch_url": "https://truffled.lol/gamefile/lacy.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-310",
+    "name": "La Madriguera",
+    "image": "https://truffled.lol//png/games/labear.webp",
+    "launch_url": "https://truffled.lol/games/lamadriguera/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-311",
+    "name": "Learn To Fly",
+    "image": "https://truffled.lol/png/games/learn1.webp",
+    "launch_url": "https://truffled.lol/games/learntofly/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-312",
+    "name": "Learn To Fly 2",
+    "image": "https://truffled.lol//png/games/learn2.webp",
+    "launch_url": "https://truffled.lol/games/learntofly2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-313",
+    "name": "Learn To Fly 3",
+    "image": "https://truffled.lol//png/games/learn3.webp",
+    "launch_url": "https://truffled.lol/games/ltf3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-314",
+    "name": "Learn To Fly Idle",
+    "image": "https://truffled.lol//png/games/learni.webp",
+    "launch_url": "https://truffled.lol/games/learntoflyidle/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-315",
+    "name": "Lego Star Wars",
+    "image": "https://truffled.lol//png/games/legostarwars.webp",
+    "launch_url": "https://truffled.lol/gamefile/legostarwars.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-316",
+    "name": "Lethal Ape, Webport",
+    "image": "https://truffled.lol//png/games/lethalape.webp",
+    "launch_url": "https://truffled.lol/games/lethalape/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-317",
+    "name": "Lethal Company, Webport",
+    "image": "https://truffled.lol//png/games/lethal.webp",
+    "launch_url": "https://truffled.lol/games/lethal/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-318",
+    "name": "Level Devil",
+    "image": "https://truffled.lol//png/games/level.webp",
+    "launch_url": "https://truffled.lol/games/lvldevil/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-319",
+    "name": "Limbo",
+    "image": "https://truffled.lol//png/games/limbo.webp",
+    "launch_url": "https://truffled.lol/games/limbo/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-320",
+    "name": "Line Rider",
+    "image": "https://truffled.lol//png/games/line.webp",
+    "launch_url": "https://truffled.lol/games/linerider/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-321",
+    "name": "Little Alchemy",
+    "image": "https://truffled.lol//png/games/lil.webp",
+    "launch_url": "https://truffled.lol/games/littlealchemy/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-322",
+    "name": "Little Alchemy 2",
+    "image": "https://truffled.lol//png/games/little2.webp",
+    "launch_url": "https://truffled.lol/gamefile/little2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-323",
+    "name": "Little Big Planet",
+    "image": "https://truffled.lol//png/games/lbp.webp",
+    "launch_url": "https://truffled.lol/games/lbp/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-324",
+    "name": "Lobotomy Corporation, Webport",
+    "image": "https://truffled.lol//png/games/lobotomycorp.webp",
+    "launch_url": "https://truffled.lol/games/lobcorp/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-325",
+    "name": "Lolbeans.io",
+    "image": "https://truffled.lol//png/games/lolbeans.webp",
+    "launch_url": "https://lolbeans.io/",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-326",
+    "name": "Machine Party",
+    "image": "https://truffled.lol//png/games/machineparty.webp",
+    "launch_url": "https://truffled.lol/games/mp/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-327",
+    "name": "Madden NFL 24 Mobile Football",
+    "image": "https://truffled.lol/png/games/madden24.webp",
+    "launch_url": "https://nowgg.fun/apps/electronic-arts/1731/madden-nfl-24-mobile-football.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-328",
+    "name": "Madness Accelerant",
+    "image": "https://truffled.lol//png/games/madnessaccelerant.webp",
+    "launch_url": "https://truffled.lol/gamefile/madnessaccelerant.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-329",
+    "name": "Madness Ambulation",
+    "image": "https://truffled.lol//png/games/madnessambulation.webp",
+    "launch_url": "https://truffled.lol/games/madnessambulation/madnessambulation.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-330",
+    "name": "Madness Combat Defense",
+    "image": "https://truffled.lol//png/games/madnesscombatdefense.webp",
+    "launch_url": "https://truffled.lol/gamefile/madnesscombatdefense.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-331",
+    "name": "Madness Combat FPS Fueled by Hot Dogs",
+    "image": "https://truffled.lol//png/games/madnesscfpsfbhd.webp",
+    "launch_url": "https://truffled.lol/gamefile/madnesscfpsfbhd.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-332",
+    "name": "Madness Gemini",
+    "image": "https://truffled.lol//png/games/madnessgemini.webp",
+    "launch_url": "https://truffled.lol/gamefile/madnessgemini.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-333",
+    "name": "Madness Hydraulic",
+    "image": "https://truffled.lol//png/games/madnesshydraulic.webp",
+    "launch_url": "https://truffled.lol/gamefile/madnesshydraulic.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-334",
+    "name": "Madness Interactive",
+    "image": "https://truffled.lol//png/games/madnessinteractive.webp",
+    "launch_url": "https://truffled.lol/gamefile/madnessinteractive.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-335",
+    "name": "Madness Melee",
+    "image": "https://truffled.lol//png/games/madness.webp",
+    "launch_url": "https://truffled.lol/games/bogtruffled/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-336",
+    "name": "Madness Off Color",
+    "image": "https://truffled.lol//png/games/madnessoffcolor.webp",
+    "launch_url": "https://truffled.lol/gamefile/madnessoffcolor.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-337",
+    "name": "Madness Premediation",
+    "image": "https://truffled.lol//png/games/madnesspremediation.webp",
+    "launch_url": "https://truffled.lol/gamefile/madnesspremediation.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-338",
+    "name": "Madness Project Nexus",
+    "image": "https://truffled.lol//png/games/madnesscombatnexus.webp",
+    "launch_url": "https://truffled.lol/gamefile/madnesscombatnexus.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-339",
+    "name": "Madness Retaliation",
+    "image": "https://truffled.lol//png/games/madnessretaliation.webp",
+    "launch_url": "https://truffled.lol/gamefile/madnessretaliation.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-340",
+    "name": "Mario Kart 7",
+    "image": "https://truffled.lol//png/games/mk7.webp",
+    "launch_url": "https://truffled.lol/games/mk7/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-341",
+    "name": "Mario Kart 64",
+    "image": "https://truffled.lol//png/games/mk64.webp",
+    "launch_url": "https://truffled.lol/games/mk64/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-342",
+    "name": "Mario Kart DS",
+    "image": "https://truffled.lol//png/games/mkds.webp",
+    "launch_url": "https://truffled.lol/games/mkds/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-343",
+    "name": "Mario Party 1",
+    "image": "https://truffled.lol//png/games/marioparty1.webp",
+    "launch_url": "https://truffled.lol/gamefile/marioparty.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-344",
+    "name": "Mario Party 2",
+    "image": "https://truffled.lol//png/games/marioparty2.webp",
+    "launch_url": "https://truffled.lol/gamefile/marioparty2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-345",
+    "name": "Mario Party 3",
+    "image": "https://truffled.lol//png/games/marioparty3.webp",
+    "launch_url": "https://truffled.lol/gamefile/marioparty3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-346",
+    "name": "Megaman",
+    "image": "https://truffled.lol//png/games/megaman.webp",
+    "launch_url": "https://truffled.lol/gamefile/megaman.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-347",
+    "name": "Melon Playground",
+    "image": "https://truffled.lol//png/games/melon.webp",
+    "launch_url": "https://truffled.lol/games/melon-playground/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-348",
+    "name": "Melon Sandbox",
+    "image": "https://truffled.lol//png/games/melonsandbox.webp",
+    "launch_url": "https://truffled.lol/games/melon-playground/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-349",
+    "name": "Merge Rot",
+    "image": "https://truffled.lol//png/games/rot.webp",
+    "launch_url": "https://truffled.lol/games/mergerot/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-350",
+    "name": "Meowdoku, Webport",
+    "image": "https://truffled.lol//png/games/mewodoku.webp",
+    "launch_url": "https://truffled.lol/games/md/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-351",
+    "name": "Milkman karlson, Webport",
+    "image": "https://truffled.lol/png/games/milk.webp",
+    "launch_url": "https://truffled.lol/games/milk/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-352",
+    "name": "Mindustry, Webport",
+    "image": "https://truffled.lol/png/games/mindustry.webp",
+    "launch_url": "https://truffled.lol/gamefile/mindustry.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-353",
+    "name": "Minecraft",
+    "image": "https://truffled.lol//png/games/mc.webp",
+    "launch_url": "https://truffled.lol/games/minecraft/",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-354",
+    "name": "Minecraft Legacy Console Edition, Webport",
+    "image": "https://truffled.lol/png/games/mclce.webp",
+    "launch_url": "https://truffled.lol/games/mclce/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-355",
+    "name": "Minecraft Pocket Edition, Webport",
+    "image": "https://truffled.lol//png/games/mcpe.webp",
+    "launch_url": "https://truffled.lol/games/mcpe/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-356",
+    "name": "Minecraft: Story Mode, Webport",
+    "image": "https://truffled.lol//png/games/mcsm.webp",
+    "launch_url": "https://truffled.lol/games/mcsm/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-357",
+    "name": "Minesweeper Mania",
+    "image": "https://truffled.lol//png/games/minese.webp",
+    "launch_url": "https://truffled.lol/gamefile/minesweepermania.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-358",
+    "name": "Minesweeper Plus, Webport",
+    "image": "https://truffled.lol//png/games/mineseplu.webp",
+    "launch_url": "https://truffled.lol/gamefile/mineplus.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-359",
+    "name": "Miside, Webport",
+    "image": "https://truffled.lol//png/games/miside.webp",
+    "launch_url": "https://truffled.lol/gamefile/miside.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-360",
+    "name": "Monkey Mart",
+    "image": "https://truffled.lol/png/games/monkey.webp",
+    "launch_url": "https://truffled.lol/games/MonkeyMart/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-361",
+    "name": "Monster Tracks",
+    "image": "https://truffled.lol//png/games/monster.webp",
+    "launch_url": "https://truffled.lol/games/monster-tracks/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-362",
+    "name": "Moto X3M",
+    "image": "https://truffled.lol//png/games/moto.webp",
+    "launch_url": "https://truffled.lol/games/motox3m/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-363",
+    "name": "My Singing Monsters",
+    "image": "https://truffled.lol/png/games/msm.webp",
+    "launch_url": "https://nowgg.fun/apps/big-blue/8811/singing-monsters.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-364",
+    "name": "My Talking Baby Hippo, Webport",
+    "image": "https://truffled.lol/png/games/hippo.webp",
+    "launch_url": "https://truffled.lol/games/mtbh/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-365",
+    "name": "My teardrop, daniel",
+    "image": "https://truffled.lol//png/games/mytear.webp",
+    "launch_url": "https://truffled.lol/gamefile/mytear.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-366",
+    "name": "Nazi Zombies: Portable",
+    "image": "https://truffled.lol/png/games/nazi.webp",
+    "launch_url": "https://truffled.lol/gamefile/nzp.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-367",
+    "name": "Needy Streamer Overload, Webport",
+    "image": "https://truffled.lol//png/games/nso.webp",
+    "launch_url": "https://truffled.lol/games/nso/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-368",
+    "name": "New Super Mario Bros",
+    "image": "https://truffled.lol//png/games/nsmb.webp",
+    "launch_url": "https://truffled.lol/games/nsmb/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-369",
+    "name": "n-gon",
+    "image": "https://truffled.lol//png/games/ngon.webp",
+    "launch_url": "https://truffled.lol/games/n-gon/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-370",
+    "name": "Node Buster, Webport",
+    "image": "https://truffled.lol//png/games/nodebuster.webp",
+    "launch_url": "https://truffled.lol/games/nodebuster/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-371",
+    "name": "Noomiclone",
+    "image": "https://truffled.lol/png/games/noomiclone.webp",
+    "launch_url": "https://truffled.lol/games/noomi/",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-372",
+    "name": "Nubbys Number Factory, Webport",
+    "image": "https://truffled.lol//png/games/nubby.webp",
+    "launch_url": "https://truffled.lol/gamefile/nubby.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-373",
+    "name": "Om Nom Run",
+    "image": "https://truffled.lol/png/games/omnomrun.webp",
+    "launch_url": "https://truffled.lol/gamefile/omnomrun.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-374",
+    "name": "OMORI, Webport",
+    "image": "https://truffled.lol/png/games/omori.webp",
+    "launch_url": "https://truffled.lol/gamefile/OMORI.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-375",
+    "name": "Oneshot, Webport",
+    "image": "https://truffled.lol/png/games/oneshot.webp",
+    "launch_url": "https://truffled.lol/gamefile/oneshot.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-376",
+    "name": "Oneshot World Machine Edition, Webport",
+    "image": "https://truffled.lol/png/games/oneshotwm.webp",
+    "launch_url": "https://truffled.lol/games/worldmachine/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-377",
+    "name": "Orange Roulette",
+    "image": "https://truffled.lol//png/games/orange.webp",
+    "launch_url": "https://truffled.lol/gamefile/orange.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-378",
+    "name": "Oshi Oshi Punch",
+    "image": "https://truffled.lol//png/games/oshi.webp",
+    "launch_url": "https://truffled.lol/gamefile/onshi.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-379",
+    "name": "Osu!",
+    "image": "https://truffled.lol//png/games/osu.webp",
+    "launch_url": "https://truffled.lol/games/osu/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-380",
+    "name": "Overburden, Webport",
+    "image": "https://truffled.lol//png/games/overburden.webp",
+    "launch_url": "https://truffled.lol/gamefile/overburden.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-381",
+    "name": "OvO",
+    "image": "https://truffled.lol/png/games/ovo.webp",
+    "launch_url": "https://truffled.lol/games/ovo/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-382",
+    "name": "OvO 2",
+    "image": "https://truffled.lol//png/games/ovo2.webp",
+    "launch_url": "https://truffled.lol/games/OvO2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-383",
+    "name": "OvO Dimensions",
+    "image": "https://truffled.lol//png/games/ovodi.webp",
+    "launch_url": "https://truffled.lol/games/OvoDimensions/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-384",
+    "name": "Pacman",
+    "image": "https://truffled.lol//png/games/pacman.webp",
+    "launch_url": "https://truffled.lol/games/pacman/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-385",
+    "name": "Pacman World",
+    "image": "https://truffled.lol//png/games/pacmanworld.webp",
+    "launch_url": "https://truffled.lol/gamefile/pacmanw.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-386",
+    "name": "Pacman World 2",
+    "image": "https://truffled.lol//png/games/pacmanworld2.webp",
+    "launch_url": "https://truffled.lol/gamefile/pacmanw2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-387",
+    "name": "Paint Gal Adventures",
+    "image": "https://truffled.lol//png/games/paintgal.webp",
+    "launch_url": "https://truffled.lol/games/paintbog/Paint Gal Adventures.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-388",
+    "name": "Papas Bakeria",
+    "image": "https://truffled.lol//png/games/bake.webp",
+    "launch_url": "https://truffled.lol/games/papasbakeria/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-389",
+    "name": "Papas Burgeria",
+    "image": "https://truffled.lol//png/games/burger.webp",
+    "launch_url": "https://truffled.lol/games/papasburgeria/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-390",
+    "name": "Papas Cheeseria",
+    "image": "https://truffled.lol//png/games/cheese.webp",
+    "launch_url": "https://truffled.lol/games/papascheeseria/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-391",
+    "name": "Papas Donuteria",
+    "image": "https://truffled.lol//png/games/donut.webp",
+    "launch_url": "https://truffled.lol/games/papasdonuteria/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-392",
+    "name": "Papas Freezeria",
+    "image": "https://truffled.lol//png/games/freeze.webp",
+    "launch_url": "https://truffled.lol/games/papasfreezeria/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-393",
+    "name": "Papas Pizzaeria",
+    "image": "https://truffled.lol//png/games/pizza.webp",
+    "launch_url": "https://truffled.lol/games/papaspizza/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-394",
+    "name": "Paperio 2",
+    "image": "https://truffled.lol//png/games/paperio2.webp",
+    "launch_url": "https://truffled.lol/games/paperio2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-395",
+    "name": "Paper Mario",
+    "image": "https://truffled.lol//png/games/papermario.webp",
+    "launch_url": "https://truffled.lol/gamefile/papermario.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-396",
+    "name": "Papers, Please",
+    "image": "https://truffled.lol//png/games/papers.webp",
+    "launch_url": "https://truffled.lol/gamefile/papers.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-397",
+    "name": "Parappa The Rapper",
+    "image": "https://truffled.lol//png/games/rapper.webp",
+    "launch_url": "https://truffled.lol/games/paps/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-398",
+    "name": "Parappa The Rapper 2",
+    "image": "https://truffled.lol//png/games/parappa2.webp",
+    "launch_url": "https://truffled.lol/games/parappa2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-399",
+    "name": "Patrick's Parabox, Webport",
+    "image": "https://truffled.lol//png/games/parabox.webp",
+    "launch_url": "https://truffled.lol/games/bogparabox/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-400",
+    "name": "Peaks of Yore, Webport",
+    "image": "https://truffled.lol/png/games/peaksofyore.webp",
+    "launch_url": "https://truffled.lol/gamefile/peaksofyore.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-401",
+    "name": "Peak, Webport",
+    "image": "https://truffled.lol/png/games/peak.webp",
+    "launch_url": "https://truffled.lol/games/peak/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-402",
+    "name": "Peggle",
+    "image": "https://truffled.lol/png/games/peggle.webp",
+    "launch_url": "https://truffled.lol/gamefile/Peggle.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-403",
+    "name": "Peggle Deluxe",
+    "image": "https://truffled.lol/png/games/pegdeluxe.webp",
+    "launch_url": "https://truffled.lol/games/pegg/deluxe/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-404",
+    "name": "Peggle Extreme",
+    "image": "https://truffled.lol/png/games/pegextreme.webp",
+    "launch_url": "https://truffled.lol/games/pegg/extreme/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-405",
+    "name": "Peggle Nights",
+    "image": "https://truffled.lol/png/games/pegnights.webp",
+    "launch_url": "https://truffled.lol/games/pegg/nights/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-406",
+    "name": "Peggle WoW Edition",
+    "image": "https://truffled.lol/png/games/pegwow.webp",
+    "launch_url": "https://truffled.lol/games/pegg/wow/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-407",
+    "name": "Pego (Prototype)",
+    "image": "https://truffled.lol/png/games/pegoo.webp",
+    "launch_url": "https://truffled.lol/games/pegg/pego/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-408",
+    "name": "People Playground, Webport",
+    "image": "https://truffled.lol/png/games/peoplepg.webp",
+    "launch_url": "https://truffled.lol/games/ppg/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-409",
+    "name": "Phineas and Ferb: Transport-inators of Doom, Webport",
+    "image": "https://truffled.lol//png/games/dooom.webp",
+    "launch_url": "https://truffled.lol/games/dooom/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-410",
+    "name": "Pikmin, Webport",
+    "image": "https://truffled.lol//png/games/pikmin.webp",
+    "launch_url": "https://truffled.lol/games/pikmin/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-411",
+    "name": "Pikuniku, Webport",
+    "image": "https://truffled.lol//png/games/piku.webp",
+    "launch_url": "https://truffled.lol/games/pikubog/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-412",
+    "name": "Pixel Gun 3D",
+    "image": "https://truffled.lol//png/games/pixelgun.webp",
+    "launch_url": "https://truffled.lol/games/pixl/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-413",
+    "name": "Pizza Tower: Scoutdigo",
+    "image": "https://truffled.lol//png/games/pts.webp",
+    "launch_url": "https://truffled.lol/gamefile/pts.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-414",
+    "name": "Pizza Tower, Webport",
+    "image": "https://truffled.lol//png/games/pizzatower.webp",
+    "launch_url": "https://truffled.lol/games/NoiseUpdate/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-415",
+    "name": "Pizzatron 3000",
+    "image": "https://truffled.lol//png/games/pizza3.webp",
+    "launch_url": "https://truffled.lol/games/pizza/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-416",
+    "name": "Plague Inc.",
+    "image": "https://truffled.lol//png/games/plagueinc.webp",
+    "launch_url": "https://truffled.lol/games/PlagueInc/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-417",
+    "name": "Plants VS Zombies",
+    "image": "https://truffled.lol//png/games/pvz.webp",
+    "launch_url": "https://truffled.lol/gamefile/pvs.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-418",
+    "name": "Plants VS Zombies Garden Endless",
+    "image": "https://truffled.lol//png/games/pvz2.webp",
+    "launch_url": "https://truffled.lol/games/pvzge/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-419",
+    "name": "Plauge Inc, Webport",
+    "image": "https://truffled.lol//png/games/plaugeinc.webp",
+    "launch_url": "https://truffled.lol/games/PlagueInc/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-420",
+    "name": "Pokemon Academy Life Forever",
+    "image": "https://truffled.lol//png/games/pokemonacademy.webp",
+    "launch_url": "https://truffled.lol/gamefile/pokemonacademy.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-421",
+    "name": "Pokemon Blue",
+    "image": "https://truffled.lol//png/games/blue.webp",
+    "launch_url": "https://truffled.lol/gamefile/blue.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-422",
+    "name": "Pokemon Crystal",
+    "image": "https://truffled.lol//png/games/crystal.webp",
+    "launch_url": "https://truffled.lol/gamefile/blob.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-423",
+    "name": "Pokemon Emerald",
+    "image": "https://truffled.lol//png/games/em.webp",
+    "launch_url": "https://truffled.lol/gamefile/em.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-424",
+    "name": "Pokemon Gold",
+    "image": "https://truffled.lol//png/games/gold.webp",
+    "launch_url": "https://truffled.lol/gamefile/gold.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-425",
+    "name": "Pokemon Red",
+    "image": "https://truffled.lol//png/games/pokemonfirered.webp",
+    "launch_url": "https://truffled.lol/gamefile/red.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-426",
+    "name": "Pokemon Stadium",
+    "image": "https://truffled.lol//png/games/pokestad.webp",
+    "launch_url": "https://truffled.lol/gamefile/pokestad.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-427",
+    "name": "Pokemon Stadium 2",
+    "image": "https://truffled.lol//png/games/pokestad2.webp",
+    "launch_url": "https://truffled.lol/gamefile/pokestad2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-428",
+    "name": "Polytrack",
+    "image": "https://truffled.lol/png/games/poly.webp",
+    "launch_url": "https://truffled.lol/games/polytrack/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-429",
+    "name": "Portal",
+    "image": "https://truffled.lol/png/games/portal.webp",
+    "launch_url": "https://truffled.lol/games/portal/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-430",
+    "name": "Portal 2",
+    "image": "https://truffled.lol/png/games/p2.webp",
+    "launch_url": "https://truffled.lol/games/portal2/portal2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-431",
+    "name": "Postal, Webport",
+    "image": "https://truffled.lol//png/games/postal.webp",
+    "launch_url": "https://truffled.lol/gamefile/postal.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-432",
+    "name": "Potion Craft Alchemy Simulator, Webport",
+    "image": "https://truffled.lol//png/games/pcraft.webp",
+    "launch_url": "https://truffled.lol/games/pcraft/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-433",
+    "name": "Pretend its not there, Webport",
+    "image": "https://truffled.lol//png/games/pre.webp",
+    "launch_url": "https://truffled.lol/games/pretenditsnotthere/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-434",
+    "name": "Prodigy",
+    "image": "https://truffled.lol//png/games/prodigy.webp",
+    "launch_url": "https://truffled.lol/games/prodigy/select/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-435",
+    "name": "PUBG Mobile: Aftermath",
+    "image": "https://truffled.lol/png/games/pubgmobile.webp",
+    "launch_url": "https://nowgg.fun/apps/proxima-beta/2609/pubg-mobile-resistance.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-436",
+    "name": "Quake",
+    "image": "https://truffled.lol/png/games/quake.webp",
+    "launch_url": "https://truffled.lol/games/quake/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-437",
+    "name": "Quake II",
+    "image": "https://truffled.lol/png/games/quakeii.webp",
+    "launch_url": "https://truffled.lol/games/quakeii/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-438",
+    "name": "Quake III",
+    "image": "https://truffled.lol/png/games/quakeiii.webp",
+    "launch_url": "https://truffled.lol/games/quakeiii/Quake3.htm",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-439",
+    "name": "Rabbids Alive And Kicking",
+    "image": "https://truffled.lol//png/games/rabbidalive.webp",
+    "launch_url": "https://truffled.lol/games/rabbidsa/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-440",
+    "name": "Rabbids Travel In Time",
+    "image": "https://truffled.lol//png/games/rabbidstravel.webp",
+    "launch_url": "https://truffled.lol/games/rabbidst/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-441",
+    "name": "Raft Wars",
+    "image": "https://truffled.lol//png/games/raft1.webp",
+    "launch_url": "https://truffled.lol/games/raft-wars/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-442",
+    "name": "Raft Wars 2",
+    "image": "https://truffled.lol//png/games/raft2.webp",
+    "launch_url": "https://truffled.lol/games/raft-wars-2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-443",
+    "name": "RAFT, Webport",
+    "image": "https://truffled.lol//png/games/raft.webp",
+    "launch_url": "https://truffled.lol/games/raft/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-444",
+    "name": "Ragdoll Archers",
+    "image": "https://truffled.lol//png/games/archer.webp",
+    "launch_url": "https://truffled.lol/games/ragdoll-archers/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-445",
+    "name": "Ragdoll Hit",
+    "image": "https://truffled.lol//png/games/hit.webp",
+    "launch_url": "https://truffled.lol/games/ragdoll/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-446",
+    "name": "Rain World, Webport",
+    "image": "https://truffled.lol//png/games/rainworld.webp",
+    "launch_url": "https://truffled.lol/games/RainWorld/index.html",
+    "provider": "truffled",
+    "frameType": "untiy"
+  },
+  {
+    "id": "truffled-447",
+    "name": "Raldi's Crack House",
+    "image": "https://truffled.lol//png/games/raldi.webp",
+    "launch_url": "https://truffled.lol/games/raldi/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-448",
+    "name": "Rayman",
+    "image": "https://truffled.lol//png/games/rayman.webp",
+    "launch_url": "https://truffled.lol/gamefile/rayman.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-449",
+    "name": "REPO, Webport",
+    "image": "https://truffled.lol//png/games/repo.webp",
+    "launch_url": "https://truffled.lol/games/repo/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-450",
+    "name": "RE:RUN, Webport",
+    "image": "https://truffled.lol/png/games/rerun.webp",
+    "launch_url": "https://truffled.lol/games/rerun/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-451",
+    "name": "Resident Evil 1",
+    "image": "https://truffled.lol/png/games/res1.webp",
+    "launch_url": "https://truffled.lol/gamefile/res1.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-452",
+    "name": "Resident Evil 2",
+    "image": "https://truffled.lol/png/games/res2.webp",
+    "launch_url": "https://truffled.lol/gamefile/res2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-453",
+    "name": "Retro Bowl",
+    "image": "https://truffled.lol/png/games/retro.webp",
+    "launch_url": "https://truffled.lol/games/retro-bowl/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-454",
+    "name": "Retro Bowl College",
+    "image": "https://truffled.lol/png/games/retroc.webp",
+    "launch_url": "https://truffled.lol/games/rbcollege/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-455",
+    "name": "Rhythm Heaven",
+    "image": "https://truffled.lol/png/games/rhythm.webp",
+    "launch_url": "https://truffled.lol/gamefile/rhythm.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-456",
+    "name": "Rhythm Hell",
+    "image": "https://truffled.lol/png/games/rhythmhell.webp",
+    "launch_url": "https://truffled.lol/games/rhythm-hell/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-457",
+    "name": "Riddle School",
+    "image": "https://truffled.lol/png/games/riddle1.webp",
+    "launch_url": "https://truffled.lol/games/riddleschool/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-458",
+    "name": "Riddle School 2",
+    "image": "https://truffled.lol//png/games/riddle2.webp",
+    "launch_url": "https://truffled.lol/games/sriddleschool2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-459",
+    "name": "Riddle School 3",
+    "image": "https://truffled.lol//png/games/riddle3.webp",
+    "launch_url": "https://truffled.lol/games/riddleschool3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-460",
+    "name": "Riddle School 4",
+    "image": "https://truffled.lol//png/games/riddle4.webp",
+    "launch_url": "https://truffled.lol/games/riddleschool4/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-461",
+    "name": "Riddle School 5",
+    "image": "https://truffled.lol//png/games/riddle5.webp",
+    "launch_url": "https://truffled.lol/games/riddleschool5/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-462",
+    "name": "Riddle School Transfer",
+    "image": "https://truffled.lol//png/games/riddletr.webp",
+    "launch_url": "https://truffled.lol/games/riddleschooltransfer/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-463",
+    "name": "Riddle School Transfer 2",
+    "image": "https://truffled.lol//png/games/riddletr2.webp",
+    "launch_url": "https://truffled.lol/games/riddleschooltransfer2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-464",
+    "name": "Rimworld, Webport",
+    "image": "https://truffled.lol//png/games/rimword.webp",
+    "launch_url": "https://truffled.lol/games/rimworld/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-465",
+    "name": "Roblox",
+    "image": "https://truffled.lol//png/games/roblox.webp",
+    "launch_url": "https://nowgg.fun/apps/a/19900/b.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-466",
+    "name": "Rocket League Sideswipe",
+    "image": "https://truffled.lol//png/games/rrs.webp",
+    "launch_url": "https://nowgg.fun/apps/psyonix-studios/4656/rocket-league.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-467",
+    "name": "Rooftop Snipers",
+    "image": "https://truffled.lol//png/games/roof2.webp",
+    "launch_url": "https://truffled.lol/games/rooftop-snipers/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-468",
+    "name": "Rooftop Snipers 2",
+    "image": "https://truffled.lol//png/games/roof1.webp",
+    "launch_url": "https://truffled.lol/games/rooftop-snipers-2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-469",
+    "name": "ROUNDS, Webport",
+    "image": "https://truffled.lol//png/games/rounds.webp",
+    "launch_url": "https://truffled.lol/games/rounds/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-470",
+    "name": "Run",
+    "image": "https://truffled.lol/png/games/run1.webp",
+    "launch_url": "https://truffled.lol/gamefile/run.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-471",
+    "name": "Run 2",
+    "image": "https://truffled.lol/png/games/run2.webp",
+    "launch_url": "https://truffled.lol/gamefile/run2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-472",
+    "name": "Run 3",
+    "image": "https://truffled.lol/png/games/run3.webp",
+    "launch_url": "https://truffled.lol/gamefile/run3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-473",
+    "name": "Running Fred, Webport",
+    "image": "https://truffled.lol/png/games/fred.webp",
+    "launch_url": "https://truffled.lol/games/fred/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-474",
+    "name": "Saihate Station, Webport",
+    "image": "https://truffled.lol/png/games/saihatestation.webp",
+    "launch_url": "https://truffled.lol/gamefile/saihatestation.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-475",
+    "name": "Sandboxels",
+    "image": "https://truffled.lol/png/games/sand.webp",
+    "launch_url": "https://truffled.lol/gamefile/Sandboxels.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-476",
+    "name": "Sanic Ball, Webport",
+    "image": "https://truffled.lol/png/games/sanicball.webp",
+    "launch_url": "https://truffled.lol/games/ball/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-477",
+    "name": "Scary Path",
+    "image": "https://truffled.lol/png/games/path.webp",
+    "launch_url": "https://truffled.lol/games/scary-path/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-478",
+    "name": "Scary Teacher 3D",
+    "image": "https://truffled.lol/png/games/scary.webp",
+    "launch_url": "https://truffled.lol/gamefile/scary.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-479",
+    "name": "Schoolboy Runaway, Webport",
+    "image": "https://truffled.lol//png/games/runaway.webp",
+    "launch_url": "https://truffled.lol/gamefile/runaway.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-480",
+    "name": "SCP: Secret Laboratory, Webport",
+    "image": "https://truffled.lol/png/games/scp.webp",
+    "launch_url": "https://truffled.lol/games/scp/scp.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-481",
+    "name": "Shift At Midnight, Webport",
+    "image": "https://truffled.lol//png/games/shift.webp",
+    "launch_url": "https://truffled.lol/gamefile/shift.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-482",
+    "name": "Shrimp.io, Webport",
+    "image": "https://truffled.lol/png/games/shrimpio.webp",
+    "launch_url": "https://truffled.lol/games/shrimpio/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-483",
+    "name": "Silksong, Webport",
+    "image": "https://truffled.lol/png/games/silk.webp",
+    "launch_url": "https://truffled.lol/games/silk/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-484",
+    "name": "Skibidi Shooter",
+    "image": "https://truffled.lol//png/games/ski.webp",
+    "launch_url": "https://truffled.lol/games/skibidi-shooter/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-485",
+    "name": "Skiing Fred",
+    "image": "https://truffled.lol//png/games/skiing.webp",
+    "launch_url": "https://truffled.lol/games/skiing/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-486",
+    "name": "Skribbl.io",
+    "image": "https://truffled.lol//png/games/skribblio.webp",
+    "launch_url": "https://skribbl.io/",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-487",
+    "name": "Slay The Spire, Webport",
+    "image": "https://truffled.lol//png/games/sts.webp",
+    "launch_url": "https://truffled.lol/games/sts/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-488",
+    "name": "Slender: The 8 Pages, Webport",
+    "image": "https://truffled.lol//png/games/slender.webp",
+    "launch_url": "https://truffled.lol/games/slender/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-489",
+    "name": "Slendytubbies II 2D, Webport",
+    "image": "https://truffled.lol//png/games/slendy2d.webp",
+    "launch_url": "https://truffled.lol/games/slendy2d/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-490",
+    "name": "Slendytubbies II, Webport",
+    "image": "https://truffled.lol//png/games/slendy.webp",
+    "launch_url": "https://truffled.lol/games/slendy/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-491",
+    "name": "Slendytubbies I, Webport",
+    "image": "https://truffled.lol//png/games/slendy1.webp",
+    "launch_url": "https://truffled.lol/gamefile/slendy1.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-492",
+    "name": "Slient Hill",
+    "image": "https://truffled.lol//png/games/slienthill.webp",
+    "launch_url": "https://truffled.lol/gamefile/slienthill.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-493",
+    "name": "Slime Ranchers, Webport",
+    "image": "https://truffled.lol/png/games/slime.webp",
+    "launch_url": "https://truffled.lol/gamefile/slimeranchers.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-494",
+    "name": "Slither.io, Webport",
+    "image": "https://truffled.lol/png/games/sli.webp",
+    "launch_url": "https://truffled.lol/gamefile/sfge.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-495",
+    "name": "Slope",
+    "image": "https://truffled.lol/png/games/slope.webp",
+    "launch_url": "https://truffled.lol/games/slope/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-496",
+    "name": "Slowroads",
+    "image": "https://truffled.lol//png/games/slow.webp",
+    "launch_url": "https://truffled.lol/games/slowroads/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-497",
+    "name": "Smash Karts",
+    "image": "https://truffled.lol/png/games/smashkarts.webp",
+    "launch_url": "https://truffled.lol/games/smashkarts/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-498",
+    "name": "Snow Battle",
+    "image": "https://truffled.lol/png/games/snowio.webp",
+    "launch_url": "https://truffled.lol/gamefile/snow.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-499",
+    "name": "Snow Rider 3D",
+    "image": "https://truffled.lol/png/games/snow.webp",
+    "launch_url": "https://truffled.lol/games/snowrider3D-main/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-500",
+    "name": "Soccer Bros",
+    "image": "https://truffled.lol/png/games/soccer.webp",
+    "launch_url": "https://truffled.lol/games/soccerbros/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-501",
+    "name": "Soccer Random",
+    "image": "https://truffled.lol/png/games/soccerra.webp",
+    "launch_url": "https://truffled.lol/games/soccer-random/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-502",
+    "name": "Solar Smash",
+    "image": "https://truffled.lol//png/games/solar.webp",
+    "launch_url": "https://truffled.lol/gamefile/solar.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-503",
+    "name": "Solitaire",
+    "image": "https://truffled.lol//png/games/soli.webp",
+    "launch_url": "https://truffled.lol/games/solitaire/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-504",
+    "name": "Sonic 1",
+    "image": "https://truffled.lol/png/games/sonic1.webp",
+    "launch_url": "https://truffled.lol/games/sonic/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-505",
+    "name": "Sonic 2",
+    "image": "https://truffled.lol/png/games/sonic2.webp",
+    "launch_url": "https://truffled.lol/games/sonic2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-506",
+    "name": "Sonic 3",
+    "image": "https://truffled.lol/png/games/sonic3.webp",
+    "launch_url": "https://truffled.lol/games/sonic3/sonic3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-507",
+    "name": "Sonic 3D Blast",
+    "image": "https://truffled.lol/png/games/sonic3dblast.webp",
+    "launch_url": "https://truffled.lol/gamefile/sonic3dblast.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-508",
+    "name": "Sonic 4",
+    "image": "https://truffled.lol/png/games/sonic4.webp",
+    "launch_url": "https://truffled.lol/games/sonic4/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-509",
+    "name": "Sonic CD",
+    "image": "https://truffled.lol/png/games/soniccd.webp",
+    "launch_url": "https://truffled.lol/games/soniccd/soniccd.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-510",
+    "name": "Sonic EXE",
+    "image": "https://truffled.lol/png/games/sonicexe.webp",
+    "launch_url": "https://truffled.lol/gamefile/sonicexe.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-511",
+    "name": "Sonic Jam",
+    "image": "https://truffled.lol/png/games/sonicjam.webp",
+    "launch_url": "https://truffled.lol/gamefile/sonicjam.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-512",
+    "name": "Sonic Mania, Webport",
+    "image": "https://truffled.lol/png/games/mania.webp",
+    "launch_url": "https://truffled.lol/gamefile/sonic.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-513",
+    "name": "Sonic R",
+    "image": "https://truffled.lol/png/games/sonicr.webp",
+    "launch_url": "https://truffled.lol/gamefile/sonicr.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-514",
+    "name": "Sonic Robo Blast 2",
+    "image": "https://truffled.lol//png/games/robo.webp",
+    "launch_url": "https://truffled.lol/games/srb2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-515",
+    "name": "Sonic Robo Blast 2 KART",
+    "image": "https://truffled.lol//png/games/kart.webp",
+    "launch_url": "https://truffled.lol/games/kart/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-516",
+    "name": "Sonic World Next",
+    "image": "https://truffled.lol//png/games/swn.webp",
+    "launch_url": "https://truffled.lol/games/swn/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-517",
+    "name": "Spaceflight Simulator, Webport",
+    "image": "https://truffled.lol/png/games/ssim.webp",
+    "launch_url": "https://truffled.lol/games/spaceflightsim/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-518",
+    "name": "Space Waves",
+    "image": "https://truffled.lol/png/games/space.webp",
+    "launch_url": "https://truffled.lol/gamefile/spacewaves.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-519",
+    "name": "Spank the monkey, bogs favorites",
+    "image": "https://truffled.lol//png/games/monk.webp",
+    "launch_url": "https://truffled.lol/gamefile/monkey.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-520",
+    "name": "Speed Stars",
+    "image": "https://truffled.lol/png/games/speed.webp",
+    "launch_url": "https://truffled.lol/games/speed-stars/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-521",
+    "name": "Spelunky Classic HD",
+    "image": "https://truffled.lol/png/games/spelunkyclassic.webp",
+    "launch_url": "https://truffled.lol/gamefile/spelunky.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-522",
+    "name": "Starbound, Webport",
+    "image": "https://truffled.lol/png/games/starbound.webp",
+    "launch_url": "https://truffled.lol/games/Starbound/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-523",
+    "name": "Stardew Valley, Webport",
+    "image": "https://truffled.lol/png/games/stardew.webp",
+    "launch_url": "https://truffled.lol/games/stardew/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-524",
+    "name": "Stickman Hook",
+    "image": "https://truffled.lol/png/games/stickman.webp",
+    "launch_url": "https://truffled.lol/games/stickman-hook/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-525",
+    "name": "Stick War: Legacy",
+    "image": "https://truffled.lol/png/games/stickwar.webp",
+    "launch_url": "https://truffled.lol/gamefile/stickwar.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-526",
+    "name": "Stick With It, Webport",
+    "image": "https://truffled.lol/png/games/stick.webp",
+    "launch_url": "https://truffled.lol/games/stick/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-527",
+    "name": "Stumble Guys",
+    "image": "https://truffled.lol/png/games/stumbleguys.webp",
+    "launch_url": "https://nowgg.fun/apps/a/10011/b.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-528",
+    "name": "Subway Surfers",
+    "image": "https://truffled.lol/png/games/sub.webp",
+    "launch_url": "https://truffled.lol/games/subway-surfers/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-529",
+    "name": "Super Flight, Webport",
+    "image": "https://truffled.lol//png/games/superflight.webp",
+    "launch_url": "https://truffled.lol/games/superflight/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-530",
+    "name": "Super Hot",
+    "image": "https://truffled.lol//png/games/superhot.webp",
+    "launch_url": "https://truffled.lol/games/superhot/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-531",
+    "name": "Super Mario 64, SM64",
+    "image": "https://truffled.lol/png/games/sm64.webp",
+    "launch_url": "https://truffled.lol/games/sm64/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-532",
+    "name": "Super Mario 64 Coop DX",
+    "image": "https://truffled.lol/png/games/sm64coop.avif",
+    "launch_url": "https://truffled.lol/games/sm64coop/sm64coopdx.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-533",
+    "name": "Super Mario Bros",
+    "image": "https://truffled.lol/png/games/smb.webp",
+    "launch_url": "https://truffled.lol/gamefile/smb.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-534",
+    "name": "Super Mario Galaxy",
+    "image": "https://truffled.lol/png/games/smg.webp",
+    "launch_url": "https://truffled.lol/games/smg/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-535",
+    "name": "Super Mario Galaxy DS",
+    "image": "https://truffled.lol/png/games/smgds.webp",
+    "launch_url": "https://truffled.lol/gamefile/smgds.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-536",
+    "name": "Super Mario Sunshine, Webport",
+    "image": "https://truffled.lol/png/games/sms.webp",
+    "launch_url": "https://truffled.lol/games/sms/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-537",
+    "name": "Super Meat Boy",
+    "image": "https://truffled.lol//png/games/meat.webp",
+    "launch_url": "https://truffled.lol/games/meatboy/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-538",
+    "name": "Super Monkey Ball 1 & 2",
+    "image": "https://truffled.lol//png/games/monkb.webp",
+    "launch_url": "https://truffled.lol/gamefile/monk.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-539",
+    "name": "Super Monkey Ball JR",
+    "image": "https://truffled.lol//png/games/supermonkey.webp",
+    "launch_url": "https://truffled.lol/gamefile/supermonkey.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-540",
+    "name": "Super Oliver World",
+    "image": "https://truffled.lol/png/games/superoliverworld.webp",
+    "launch_url": "https://truffled.lol/gamefile/superoliverworld.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-541",
+    "name": "Super Smash Bros",
+    "image": "https://truffled.lol/png/games/ssm.webp",
+    "launch_url": "https://truffled.lol/gamefile/ssm.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-542",
+    "name": "Super Smash Flash",
+    "image": "https://truffled.lol//png/games/supersmash.webp",
+    "launch_url": "https://truffled.lol/gamefile/ssf.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-543",
+    "name": "Super Smash Flash 2",
+    "image": "https://truffled.lol//png/games/ssf2.webp",
+    "launch_url": "https://truffled.lol/gamefile/ssf2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-544",
+    "name": "Super Tux Kart",
+    "image": "https://truffled.lol/png/games/supertuxkart.webp",
+    "launch_url": "https://truffled.lol/games/supertuxkart/SuperTuxKart.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-545",
+    "name": "Survivor.io, Webport",
+    "image": "https://truffled.lol//png/games/survivorio.webp",
+    "launch_url": "https://truffled.lol/gamefile/survivor.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-546",
+    "name": "Taiko No Tatsujini",
+    "image": "https://truffled.lol//png/games/taiko.webp",
+    "launch_url": "https://truffled.lol/games/psp/tja/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-547",
+    "name": "Tanuki Sunset",
+    "image": "https://truffled.lol//png/games/tanukisunset.webp",
+    "launch_url": "https://truffled.lol/games/tanukisunset/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-548",
+    "name": "Tattle Tail, Webport",
+    "image": "https://truffled.lol//png/games/tat.webp",
+    "launch_url": "https://truffled.lol/games/tattletail/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-549",
+    "name": "Tax Heaven 3000, Webport",
+    "image": "https://truffled.lol//png/games/th3000.webp",
+    "launch_url": "https://truffled.lol/games/th3000/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-550",
+    "name": "Team Fortress 2, Webport",
+    "image": "https://truffled.lol//png/games/tf2.webp",
+    "launch_url": "https://truffled.lol/games/tf2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-551",
+    "name": "Ten Basket",
+    "image": "https://truffled.lol//png/games/ten.webp",
+    "launch_url": "https://truffled.lol/games/ten-basket/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-552",
+    "name": "Terraria, Webport",
+    "image": "https://truffled.lol//png/games/ter.webp",
+    "launch_url": "https://truffled.lol/games/terraria/terraria-wrapper.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-553",
+    "name": "Tetris",
+    "image": "https://truffled.lol//png/games/tet.webp",
+    "launch_url": "https://truffled.lol/games/tetris/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-554",
+    "name": "Tetrisweeper",
+    "image": "https://truffled.lol//png/games/tetriss.webp",
+    "launch_url": "https://truffled.lol/games/tetrisweeper/",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-555",
+    "name": "Thats Not My Neighbor, Webport",
+    "image": "https://truffled.lol//png/games/thatsnot.webp",
+    "launch_url": "https://truffled.lol/gamefile/thatsnot.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-556",
+    "name": "The Binding Of Isaac Wrath Of The Lamb",
+    "image": "https://truffled.lol//png/games/tboiw.webp",
+    "launch_url": "https://truffled.lol/gamefile/tboiw.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-557",
+    "name": "The Binding Of Isaac Wrath Of The Lamb: Eternal",
+    "image": "https://truffled.lol//png/games/boilambeternal.webp",
+    "launch_url": "https://truffled.lol/gamefile/boilambeternal.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-558",
+    "name": "The Binding Of Issac",
+    "image": "https://truffled.lol//png/games/tboi.webp",
+    "launch_url": "https://truffled.lol/games/binding-of-isaac/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-559",
+    "name": "The Binding Of Issac: Rebirth, Webport",
+    "image": "https://truffled.lol//png/games/tboir.webp",
+    "launch_url": "https://truffled.lol/games/psp/tboir/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-560",
+    "name": "The Binding Of Issac: Repentance, Webport",
+    "image": "https://truffled.lol//png/games/boir.webp",
+    "launch_url": "https://truffled.lol/games/boi/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-561",
+    "name": "The Impossible Quiz",
+    "image": "https://truffled.lol//png/games/quiz.webp",
+    "launch_url": "https://truffled.lol/games/theimpossiblequiz/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-562",
+    "name": "The Impossible Quiz 2",
+    "image": "https://truffled.lol//png/games/impos2.webp",
+    "launch_url": "https://truffled.lol/games/iq2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-563",
+    "name": "The Legend of Zelda Ocarina of Time",
+    "image": "https://truffled.lol//png/games/tloz.webp",
+    "launch_url": "https://truffled.lol/gamefile/tloz.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-564",
+    "name": "The Legend of Zelda: Twilight Princess",
+    "image": "https://truffled.lol//png/games/tpdusk.webp",
+    "launch_url": "https://truffled.lol/games/dusk/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-565",
+    "name": "There Is No Game",
+    "image": "https://truffled.lol//png/games/ting.webp",
+    "launch_url": "https://truffled.lol/games/there-is-no-game/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-566",
+    "name": "The Sims Mobile",
+    "image": "https://truffled.lol//png/games/simsmobile.webp",
+    "launch_url": "https://nowgg.fun/apps/electronic-arts/2155/the-sims-mobile.html",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-567",
+    "name": "Time Shooter 1",
+    "image": "https://truffled.lol//png/games/tim1.webp",
+    "launch_url": "https://truffled.lol/gamefile/time1.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-568",
+    "name": "Time Shooter 2",
+    "image": "https://truffled.lol//png/games/tim2.webp",
+    "launch_url": "https://truffled.lol/games/timeshooter2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-569",
+    "name": "Time Shooter 3",
+    "image": "https://truffled.lol//png/games/tim3.webp",
+    "launch_url": "https://truffled.lol/games/timeshoot3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-570",
+    "name": "Tiny Fishing",
+    "image": "https://truffled.lol/png/games/tiny.webp",
+    "launch_url": "https://truffled.lol/games/tiny-fishing/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-571",
+    "name": "Tomb Of The Mask",
+    "image": "https://truffled.lol//png/games/tomb.webp",
+    "launch_url": "https://truffled.lol/games/tombofthemask/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-572",
+    "name": "Tomodachi Collection",
+    "image": "https://truffled.lol//png/games/tomo.webp",
+    "launch_url": "https://truffled.lol/gamefile/tomo.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-573",
+    "name": "Toss The Turtle",
+    "image": "https://truffled.lol//png/games/ttt.webp",
+    "launch_url": "https://truffled.lol/games/tosstheturtle/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-574",
+    "name": "Totally Acturate Battle Simulator, Webport",
+    "image": "https://truffled.lol//png/games/tabs.webp",
+    "launch_url": "https://truffled.lol/games/tabs/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-575",
+    "name": "To The Core, Webport",
+    "image": "https://truffled.lol//png/games/to.webp",
+    "launch_url": "https://truffled.lol/games/tothecore/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-576",
+    "name": "Touhou 1 Touhou-Reiiden",
+    "image": "https://truffled.lol//png/games/touhou1.webp",
+    "launch_url": "https://truffled.lol/gamefile/touhou.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-577",
+    "name": "Touhou 2 Touhou-Fuumaroku",
+    "image": "https://truffled.lol//png/games/touhou2.webp",
+    "launch_url": "https://truffled.lol/gamefile/touhou2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-578",
+    "name": "Touhou 3 Touhou-Yumejikuu",
+    "image": "https://truffled.lol//png/games/touhou3.webp",
+    "launch_url": "https://truffled.lol/gamefile/touhou3.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-579",
+    "name": "Touhou 4 Touhou-Gensokyou",
+    "image": "https://truffled.lol//png/games/touhou4.webp",
+    "launch_url": "https://truffled.lol/gamefile/touhou4.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-580",
+    "name": "Touhou 5 Touhou-Kaikidan",
+    "image": "https://truffled.lol//png/games/touhou5.webp",
+    "launch_url": "https://truffled.lol/gamefile/touhou5.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-581",
+    "name": "Touhou Mother, Webport",
+    "image": "https://truffled.lol//png/games/touhou.webp",
+    "launch_url": "https://truffled.lol/games/touhoumother/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-582",
+    "name": "Tree Hates You, Webport",
+    "image": "https://truffled.lol//png/games/treehatesyou.webp",
+    "launch_url": "https://truffled.lol/games/treehatesyou/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-583",
+    "name": "Trombone Champ, Webport",
+    "image": "https://truffled.lol//png/games/tchamp.webp",
+    "launch_url": "https://truffled.lol/games/tchamp/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-584",
+    "name": "Tube Jumpers",
+    "image": "https://truffled.lol//png/games/tube.webp",
+    "launch_url": "https://truffled.lol/gamefile/tube.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-585",
+    "name": "Tung Tung Basics, Webport",
+    "image": "https://truffled.lol//png/games/tungtungbasics.webp",
+    "launch_url": "https://truffled.lol/games/tungtungbog/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-586",
+    "name": "Tung Tung Horror",
+    "image": "https://truffled.lol//png/games/tung.webp",
+    "launch_url": "https://truffled.lol/gamefile/tung.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-587",
+    "name": "Ultrakill, Webport",
+    "image": "https://truffled.lol/png/games/ultra.webp",
+    "launch_url": "https://truffled.lol/games/thkill/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-588",
+    "name": "Ultrapool, Webport",
+    "image": "https://truffled.lol/png/games/ultrapool.webp",
+    "launch_url": "https://truffled.lol/gamefile/ultrapool.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-589",
+    "name": "Um Jammer Lammy",
+    "image": "https://truffled.lol//png/games/jammer.webp",
+    "launch_url": "https://truffled.lol/gamefile/jemmer.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-590",
+    "name": "Undertale 10th Anniversary, Webport",
+    "image": "https://truffled.lol/png/games/undertale10.webp",
+    "launch_url": "https://truffled.lol/games/10th/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-591",
+    "name": "Undertale Last Breath",
+    "image": "https://truffled.lol/png/games/udlb.webp",
+    "launch_url": "https://truffled.lol/gamefile/udlb.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-592",
+    "name": "Undertale, Webport",
+    "image": "https://truffled.lol/png/games/uertale.webp",
+    "launch_url": "https://truffled.lol/gamefile/undertale.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-593",
+    "name": "Undertale Yellow, Webport",
+    "image": "https://truffled.lol//png/games/udy.webp",
+    "launch_url": "https://truffled.lol/games/uty/play.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-594",
+    "name": "Untitled Goose Game, Webport",
+    "image": "https://truffled.lol//png/games/untitled.webp",
+    "launch_url": "https://truffled.lol/games/UntitledGooseGameBog/index.html",
+    "provider": "truffled",
+    "frameType": "unityframe"
+  },
+  {
+    "id": "truffled-595",
+    "name": "Vampire Survivors, Webport",
+    "image": "https://truffled.lol//png/games/vampire.webp",
+    "launch_url": "https://truffled.lol/games/vampire/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-596",
+    "name": "Venge.io",
+    "image": "https://truffled.lol//png/games/vengoio.webp",
+    "launch_url": "https://iogamesio.org/vengeio.embed",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-597",
+    "name": "Vex",
+    "image": "https://truffled.lol//png/games/vex.webp",
+    "launch_url": "https://truffled.lol/games/vex/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-598",
+    "name": "Vex 2",
+    "image": "https://truffled.lol//png/games/vex2.webp",
+    "launch_url": "https://truffled.lol/gamefile/vex2.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-599",
+    "name": "Vex 3",
+    "image": "https://truffled.lol//png/games/vex3.webp",
+    "launch_url": "https://truffled.lol/games/vex3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-600",
+    "name": "Vex 4",
+    "image": "https://truffled.lol//png/games/vex4.webp",
+    "launch_url": "https://truffled.lol/games/vex4/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-601",
+    "name": "Vex 5",
+    "image": "https://truffled.lol//png/games/vex5.webp",
+    "launch_url": "https://truffled.lol/games/vex5/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-602",
+    "name": "Vex 6",
+    "image": "https://truffled.lol//png/games/vex6.webp",
+    "launch_url": "https://truffled.lol/gamefile/vex6.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-603",
+    "name": "Vex 7",
+    "image": "https://truffled.lol//png/games/vex7.webp",
+    "launch_url": "https://truffled.lol/gamefile/vex7.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-604",
+    "name": "Vex 8",
+    "image": "https://truffled.lol//png/games/vex8.webp",
+    "launch_url": "https://truffled.lol/gamefile/vex8.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-605",
+    "name": "Vib-Ribbon, Webport",
+    "image": "https://truffled.lol//png/games/vib.webp",
+    "launch_url": "https://truffled.lol/gamefile/vib.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-606",
+    "name": "Volley Random",
+    "image": "https://truffled.lol//games/volley-random/splash.png",
+    "launch_url": "https://truffled.lol/games/volley-random/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-607",
+    "name": "Wallkickers, Webport",
+    "image": "https://truffled.lol/png/games/wallkickers.webp",
+    "launch_url": "https://truffled.lol/games/wallkickers/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-608",
+    "name": "Warioware D.I.Y",
+    "image": "https://truffled.lol/png/games/wariowarediy.webp",
+    "launch_url": "https://truffled.lol/gamefile/wariowarediy.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-609",
+    "name": "Webdashers",
+    "image": "https://truffled.lol//png/games/webdashers.webp",
+    "launch_url": "https://truffled.lol/gamefile/gd.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-610",
+    "name": "We Become What We behold",
+    "image": "https://truffled.lol/png/games/wbwwb.webp",
+    "launch_url": "https://truffled.lol/gamefile/wbwwb.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-611",
+    "name": "Webfishing, Webport",
+    "image": "https://truffled.lol//png/games/web.webp",
+    "launch_url": "https://truffled.lol/games/webfishing/",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-612",
+    "name": "Who's Your Daddy, Webport",
+    "image": "https://truffled.lol/png/games/daddy.webp",
+    "launch_url": "https://truffled.lol/games/whoseyourdaddy/index.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-613",
+    "name": "Windowkill, Webport",
+    "image": "https://truffled.lol//png/games/windowkill.webp",
+    "launch_url": "https://truffled.lol/games/windowkill/",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-614",
+    "name": "Witch's Heart, Webport",
+    "image": "https://truffled.lol/png/games/witches.webp",
+    "launch_url": "https://truffled.lol/gamefile/witches.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-615",
+    "name": "Woody's Incredible Journey To The Escape From Eternal Terror",
+    "image": "https://truffled.lol//png/games/WIJ.webp",
+    "launch_url": "https://truffled.lol/games/WIJ/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-616",
+    "name": "Wordle",
+    "image": "https://truffled.lol//png/games/world.webp",
+    "launch_url": "https://truffled.lol/games/wordle-unlimited/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-617",
+    "name": "WorldBox - Sandbox God Sim",
+    "image": "https://truffled.lol//png/games/worldboxsandboxgodsim.webp",
+    "launch_url": "https://truffled.lol/games/worldbox/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-618",
+    "name": "Worlds Hardest Game",
+    "image": "https://truffled.lol/png/games/wrdd.webp",
+    "launch_url": "https://truffled.lol/gamefile/twhg.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-619",
+    "name": "Worlds Hardest Game 2",
+    "image": "https://truffled.lol//games/worlds-hardest-game-2/the-worlds-hardest-game-2.jpg",
+    "launch_url": "https://truffled.lol/games/worlds-hardest-game-2/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-620",
+    "name": "Worlds Hardest Game 3",
+    "image": "https://truffled.lol//png/games/3.webp",
+    "launch_url": "https://truffled.lol/games/worlds-hardest-game-3/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-621",
+    "name": "Worlds Hardest Game 4",
+    "image": "https://truffled.lol//png/games/whg4.webp",
+    "launch_url": "https://truffled.lol/games/worlds-hardest-game-4/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-622",
+    "name": "Yandere Simulator, Webport",
+    "image": "https://truffled.lol//png/games/yandere.webp",
+    "launch_url": "https://truffled.lol/gamefile/yandere.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-623",
+    "name": "Yoked",
+    "image": "https://truffled.lol//png/games/yoked.webp",
+    "launch_url": "https://truffled.lol/gamefile/yoked.html",
+    "provider": "truffled",
+    "frameType": "unity"
+  },
+  {
+    "id": "truffled-624",
+    "name": "Your Only Move Is HUSTLE, YOMI Hustle, Webport",
+    "image": "https://truffled.lol//png/games/YOMI.webp",
+    "launch_url": "https://truffled.lol/games/YOMIHustle/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-625",
+    "name": "Yume Nikki, Webport",
+    "image": "https://truffled.lol//png/games/yumi.webp",
+    "launch_url": "https://truffled.lol/gamefile/yume.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  },
+  {
+    "id": "truffled-626",
+    "name": "Zombs Royale",
+    "image": "https://truffled.lol//png/games/zombs.webp",
+    "launch_url": "https://zombsroyale.io/",
+    "provider": "truffled",
+    "frameType": "proxy"
+  },
+  {
+    "id": "truffled-627",
+    "name": "Zuma",
+    "image": "https://truffled.lol//png/games/zuma.webp",
+    "launch_url": "https://truffled.lol/games/zuma/index.html",
+    "provider": "truffled",
+    "frameType": "iframe"
+  }
+]
