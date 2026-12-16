@@ -13,15 +13,15 @@ export const VIEW_TITLES = {
   movies: 'Movies & TV',
   ai: 'AI',
   settings: 'Settings',
-  profile: 'Profile',
-  owner: 'Owner Panel'
+  admin: 'Admin Panel'
 };
 
 export function AppProvider({ children }) {
   const { syncData } = useAuth();
 
   const [view, setView] = useState(() => {
-    const hash = window.location.hash.replace(/^#\/?/, '').trim();
+    const raw = window.location.hash.replace(/^#\/?/, '').trim();
+    const hash = raw === 'owner' ? 'admin' : raw;
     return VIEW_TITLES[hash] ? hash : 'home';
   });
   const [theme, setTheme] = useState(() => localStorage.getItem('async_theme') || 'dark');

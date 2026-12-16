@@ -367,6 +367,12 @@ a:focus-visible {
 .select {
   height: 40px;
   padding: 0 14px;
+  color-scheme: dark;
+  background-color: #111622;
+}
+.select option {
+  background: #111622;
+  color: #f3f6fc;
 }
 .select--sm {
   height: 32px;
@@ -410,11 +416,16 @@ a:focus-visible {
   gap: 2px;
 }
 .seg button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   height: 30px;
   padding: 0 13px;
   border-radius: 999px;
   font-size: 12.5px;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--ink2);
   transition: background var(--t), color var(--t);
 }
@@ -535,12 +546,28 @@ html[data-theme="light"] .seg button.on {
 }
 .hero__title { margin: 0; padding-bottom: 0; line-height: 1.02; }
 .hero__tagline {
-  margin: -8px 0 -6px;
-  font-size: 13.5px;
+  margin: -6px 0 0;
+  font-size: 14px;
   font-weight: 500;
   color: var(--ink2);
   text-align: center;
   letter-spacing: 0.01em;
+}
+.hero__partner-link {
+  display: inline-block;
+  margin-top: -12px;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+  text-align: center;
+  opacity: 0.92;
+  transition: opacity var(--t), text-decoration-color var(--t);
+}
+.hero__partner-link:hover {
+  opacity: 1;
+  text-decoration: underline;
 }
 .hero__cloud {
   width: clamp(50px, 5.8vw, 68px);
@@ -2344,19 +2371,17 @@ html[data-theme="light"] .dd-item.on { background: rgba(15, 23, 42, 0.10); }
   .ai-prompts { grid-template-columns: 1fr; }
 }
 
-/* ---------- Live Visitor Chat & Owner Control Panel ---------- */
+/* ---------- Live Visitor Chat & Admin Windows ---------- */
 .live-chat-pop {
   position: fixed;
   right: 18px;
   bottom: 18px;
   z-index: 120;
-  width: min(340px, calc(100vw - 28px));
-  background: rgba(14, 16, 20, 0.94);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  width: min(350px, calc(100vw - 28px));
+  background: #0d1118;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.82);
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -2452,6 +2477,63 @@ html[data-theme="light"] .dd-item.on { background: rgba(15, 23, 42, 0.10); }
 .live-chat-pop__send:disabled {
   opacity: 0.45;
   cursor: default;
+}
+.live-chat-pop__attach {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #c8d0de;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.live-chat-pop__attach:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.live-chat-img-link {
+  display: block;
+  margin-bottom: 4px;
+}
+.live-chat-img {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.live-chat-preview {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+.live-chat-preview img {
+  height: 60px;
+  max-width: 120px;
+  object-fit: cover;
+  display: block;
+}
+.live-chat-preview button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 0, 0, 0.78);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .owner-live__badge {
@@ -2711,17 +2793,77 @@ html[data-theme="light"] .dd-item.on { background: rgba(15, 23, 42, 0.10); }
   to { opacity: 0.95; }
 }
 .live-lock-overlay,
-.name-gate-overlay {
+.name-gate-overlay,
+.ann-window-backdrop {
   position: fixed;
   inset: 0;
   z-index: 999;
-  background: rgba(5, 8, 14, 0.86);
-  backdrop-filter: blur(26px);
-  -webkit-backdrop-filter: blur(26px);
+  background: rgba(4, 6, 11, 0.74);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+}
+.ann-window {
+  position: relative;
+  max-width: 440px;
+  width: 100%;
+  padding: 30px 26px 26px;
+  border-radius: 22px;
+  background: #0d1118;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.9);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ann-window__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ann-window__close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.ann-window__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(125, 195, 255, 0.14);
+  border: 1px solid rgba(125, 195, 255, 0.3);
+  color: var(--brand);
+}
+.ann-window__title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f4f7fc;
+  text-align: center;
+}
+.ann-window__msg {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #b7c3d6;
+  text-align: center;
+  word-break: break-word;
 }
 .live-lock-card,
 .name-gate-card {
@@ -2729,9 +2871,9 @@ html[data-theme="light"] .dd-item.on { background: rgba(15, 23, 42, 0.10); }
   width: 100%;
   padding: 30px 26px;
   border-radius: 24px;
-  background: rgba(14, 18, 26, 0.92);
-  border: 1px solid var(--line-hi);
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  background: #0d1118;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.9);
   text-align: center;
 }
 .name-gate-card__logo {

@@ -94,7 +94,15 @@ export default function HomeView() {
           <Cloud className="hero__cloud" strokeWidth={2} />
           <span className="brand-script" data-no-shield="1">async</span>
         </h1>
-        <p className="hero__tagline">ive got eyes on the prize 😏</p>
+        <p className="hero__tagline">partner site: funfri :)</p>
+        <a
+          className="hero__partner-link"
+          href="https://tinyurl.com/funfri3"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          tinyurl.com/funfri3
+        </a>
 
         <button type="button" className="hero__nudge" onClick={scrollToReviews}>
           <span>See what people say about Async</span>

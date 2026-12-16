@@ -1,4 +1,21 @@
 export const TOKEN_KEY = 'async_auth_token';
+export const ADMIN_TOKEN_KEY = 'async_admin_token';
+
+export function getAdminToken() {
+  try {
+    return localStorage.getItem(ADMIN_TOKEN_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setAdminToken(token) {
+  try {
+    if (token) localStorage.setItem(ADMIN_TOKEN_KEY, String(token));
+    else localStorage.removeItem(ADMIN_TOKEN_KEY);
+    window.dispatchEvent(new CustomEvent('async-admin-state'));
+  } catch {}
+}
 
 export const CLOAK_PRESETS = {
   khan: {
@@ -72,6 +89,10 @@ export async function api(path, options = {}) {
   const token = getAuthToken();
   if (token && !headers.Authorization) {
     headers.Authorization = `Bearer ${token}`;
+  }
+  const adminToken = getAdminToken();
+  if (adminToken && !headers['X-Async-Admin']) {
+    headers['X-Async-Admin'] = adminToken;
   }
   if (options.body && typeof options.body === 'object' && !(options.body instanceof FormData)) {
     headers['Content-Type'] = 'application/json';

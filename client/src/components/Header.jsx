@@ -1,10 +1,10 @@
+import { useEffect, useRef, useState } from 'react';
 import {
   Home, Cloud, Gamepad2, Music, Film, Sparkles, Settings,
-  Search, Sun, Moon, User, Radio
+  Search, Sun, Moon, Shield
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { useAuth } from '../context/AuthContext';
-import { isOwnerUser } from './LiveBridge';
+import { getAdminToken } from '../lib/api';
 
 const NAV_ITEMS = [
   { id: 'games', label: 'Games', Icon: Gamepad2 },
@@ -16,12 +16,36 @@ const NAV_ITEMS = [
 
 export default function Header() {
   const { view, navigate, theme, setTheme, navMode, setPaletteOpen } = useApp();
-  const { user, setAuthModalOpen } = useAuth();
+  const [adminUnlocked, setAdminUnlocked] = useState(() => Boolean(getAdminToken()));
+  const logoClicksRef = useRef({ count: 0, timer: null });
+
+  useEffect(() => {
+    const sync = () => setAdminUnlocked(Boolean(getAdminToken()));
+    window.addEventListener('async-admin-state', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('async-admin-state', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
+
+  const handleBrandClick = () => {
+    const cur = logoClicksRef.current;
+    cur.count += 1;
+    clearTimeout(cur.timer);
+    if (cur.count >= 5) {
+      cur.count = 0;
+      window.dispatchEvent(new CustomEvent('async-open-admin-unlock'));
+      return;
+    }
+    cur.timer = setTimeout(() => { cur.count = 0; }, 2200);
+    navigate('home');
+  };
 
   if (navMode === 'sidebar') {
     return (
       <aside className="sidebar" aria-label="Primary Navigation">
-        <button className="brand-btn" type="button" onClick={() => navigate('home')}>
+        <button className="brand-btn" type="button" onClick={handleBrandClick}>
           <span className="brand-btn__icon"><Cloud size={22} strokeWidth={2} /></span>
           <span className="brand-script" data-no-shield="1">async</span>
         </button>
@@ -59,16 +83,16 @@ export default function Header() {
         </nav>
 
         <div className="sidebar__foot">
-          {isOwnerUser(user) && (
+          {adminUnlocked && (
             <button
               type="button"
-              className={`pill-btn${view === 'owner' ? ' on' : ''}`}
+              className={`pill-btn${view === 'admin' ? ' on' : ''}`}
               style={{ width: '100%', justifyContent: 'flex-start', gap: 8 }}
-              onClick={() => navigate('owner')}
-              title="Owner Live Control Panel (Ctrl+Shift+O)"
+              onClick={() => navigate('admin')}
+              title="Admin Panel (Ctrl+Shift+A)"
             >
-              <Radio size={14} strokeWidth={1.6} />
-              <span>Live Panel</span>
+              <Shield size={14} strokeWidth={1.6} />
+              <span>Admin Panel</span>
             </button>
           )}
           <button
@@ -80,15 +104,6 @@ export default function Header() {
             {theme === 'light' ? <Moon size={14} strokeWidth={1.6} /> : <Sun size={14} strokeWidth={1.6} />}
             <span>{theme === 'light' ? 'Dark Mode' : 'Light Mode'}</span>
           </button>
-          <button
-            type="button"
-            className="pill-btn"
-            style={{ width: '100%', justifyContent: 'flex-start' }}
-            onClick={() => (user ? navigate('profile') : setAuthModalOpen(true))}
-          >
-            {user?.avatar_url ? <img className="acct-av" src={user.avatar_url} alt="" /> : <User size={14} strokeWidth={1.5} />}
-            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{user ? user.username : 'Sign In'}</span>
-          </button>
         </div>
       </aside>
     );
@@ -98,7 +113,7 @@ export default function Header() {
     <header className="topbar-float">
       <div className="topbar-capsule">
         <div className="topbar__left">
-          <button className="brand-btn" type="button" onClick={() => navigate('home')}>
+          <button className="brand-btn" type="button" onClick={handleBrandClick}>
             <span className="brand-btn__icon"><Cloud size={22} strokeWidth={2} /></span>
             <span className="brand-script" data-no-shield="1">async</span>
           </button>
@@ -120,17 +135,17 @@ export default function Header() {
         </nav>
 
         <div className="topbar__right">
-          {isOwnerUser(user) && (
+          {adminUnlocked && (
             <button
-              className={`pill-btn${view === 'owner' ? ' on' : ''}`}
+              className={`pill-btn${view === 'admin' ? ' on' : ''}`}
               type="button"
-              onClick={() => navigate('owner')}
-              title="Owner Live Control Panel (Ctrl+Shift+O)"
-              aria-label="Owner Live Control Panel"
+              onClick={() => navigate('admin')}
+              title="Admin Panel (Ctrl+Shift+A)"
+              aria-label="Admin Panel"
               style={{ gap: 6, borderColor: 'rgba(34, 197, 94, 0.35)', background: 'rgba(34, 197, 94, 0.12)' }}
             >
               <span className="owner-visitor-dot" />
-              <span>Live</span>
+              <span>Admin</span>
             </button>
           )}
           <button className="pill-btn pill-btn--icon" type="button" onClick={() => setPaletteOpen(true)} title="Search (Ctrl/Cmd + K)">
@@ -143,15 +158,6 @@ export default function Header() {
             onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
           >
             {theme === 'light' ? <Moon size={14} strokeWidth={1.6} /> : <Sun size={14} strokeWidth={1.6} />}
-          </button>
-          <button
-            className="pill-btn"
-            type="button"
-            style={{ maxWidth: 130 }}
-            onClick={() => (user ? navigate('profile') : setAuthModalOpen(true))}
-          >
-            {user?.avatar_url ? <img className="acct-av" src={user.avatar_url} alt="" /> : <User size={14} strokeWidth={1.6} style={{ flexShrink: 0 }} />}
-            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user ? user.username : 'Sign In'}</span>
           </button>
         </div>
       </div>

@@ -7902,11 +7902,42 @@ function rewriteVanillaUrl(rawRef, baseUrl, vpn, region) {
   }
 }
 
+function getAdminSecret() {
+  return String(process.env.ADMIN_PANEL_SECRET || '').trim();
+}
+
+function signAdminToken() {
+  const secret = getAdminSecret();
+  if (!secret) return '';
+  const exp = Date.now() + 30 * 24 * 60 * 60 * 1000;
+  const payload = `adm1.${exp}`;
+  const sig = crypto.createHmac('sha256', secret).update(payload).digest('hex');
+  return `${payload}.${sig}`;
+}
+
+function verifyAdminToken(token) {
+  const secret = getAdminSecret();
+  if (!secret || !token) return false;
+  const parts = String(token).trim().split('.');
+  if (parts.length !== 3 || parts[0] !== 'adm1') return false;
+  const exp = Number(parts[1]);
+  if (!Number.isFinite(exp) || exp < Date.now()) return false;
+  const expected = crypto.createHmac('sha256', secret).update(`${parts[0]}.${parts[1]}`).digest('hex');
+  const a = Buffer.from(String(parts[2] || ''), 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
 async function requireOwnerUser(req) {
-  const token = extractBearerToken(req);
-  if (!token || !pgDb?.isDbConfigured?.()) return null;
+  const adminHdr = String(req.headers['x-async-admin'] || '').trim();
+  const bearer = extractBearerToken(req);
+  if (verifyAdminToken(adminHdr) || (bearer && bearer.startsWith('adm1.') && verifyAdminToken(bearer))) {
+    return { username: 'admin', role: 'owner' };
+  }
+  if (!bearer || !pgDb?.isDbConfigured?.()) return null;
   try {
-    const u = await pgDb.findSessionUser(token);
+    const u = await pgDb.findSessionUser(bearer);
     if (!u) return null;
     const uname = String(u.username || '').toLowerCase();
     const envOwner = process.env.MIDNIGHT_OWNER ? String(process.env.MIDNIGHT_OWNER).toLowerCase() : '';
@@ -7916,6 +7947,24 @@ async function requireOwnerUser(req) {
     return null;
   }
 }
+
+app.post('/api/live/admin/login', (req, res) => {
+  const secret = getAdminSecret();
+  if (!secret) return res.status(503).json({ error: 'Admin secret not configured on server' });
+  const pass = String((req.body && req.body.passcode) || '').trim();
+  if (!pass) return res.status(400).json({ error: 'Passcode required' });
+  const a = Buffer.from(pass, 'utf8');
+  const b = Buffer.from(secret, 'utf8');
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    return res.status(401).json({ error: 'Invalid passcode' });
+  }
+  res.json({ ok: true, token: signAdminToken() });
+});
+
+app.get('/api/live/admin/verify', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  res.json({ ok: Boolean(owner) });
+});
 
 app.post('/api/live/heartbeat', async (req, res) => {
   try {
@@ -7963,12 +8012,14 @@ app.post('/api/live/heartbeat', async (req, res) => {
 
 app.post('/api/live/chat/reply', async (req, res) => {
   try {
-    const { clientId, body } = req.body || {};
+    const { clientId, body, imageUrl } = req.body || {};
     const cid = String(clientId || '').trim().slice(0, 80);
     const cleanBody = String(body || '').trim();
-    if (!cid || !cleanBody) return res.status(400).json({ error: 'clientId and body required' });
+    const cleanImg = String(imageUrl || '').trim();
+    if (!cid || (!cleanBody && !cleanImg)) return res.status(400).json({ error: 'Message text or image required' });
     if (!pgDb?.isDbConfigured?.()) return res.status(503).json({ error: 'Database unavailable' });
-    const message = await pgDb.addLiveChatMessage({ clientId: cid, sender: 'visitor', body: cleanBody });
+    const message = await pgDb.addLiveChatMessage({ clientId: cid, sender: 'visitor', body: cleanBody, imageUrl: cleanImg });
+    if (!message) return res.status(400).json({ error: 'Invalid message or image' });
     res.json({ ok: true, message });
   } catch (err) {
     res.status(500).json({ error: err.message || 'Reply failed' });
@@ -8108,8 +8159,10 @@ app.post('/api/live/owner/chat/:clientId', async (req, res) => {
   try {
     const cid = String(req.params.clientId || '').trim();
     const body = String((req.body && req.body.body) || '').trim();
-    if (!cid || !body) return res.status(400).json({ error: 'Message body is required' });
-    const message = await pgDb.addLiveChatMessage({ clientId: cid, sender: 'owner', body });
+    const imageUrl = String((req.body && req.body.imageUrl) || '').trim();
+    if (!cid || (!body && !imageUrl)) return res.status(400).json({ error: 'Message text or image is required' });
+    const message = await pgDb.addLiveChatMessage({ clientId: cid, sender: 'owner', body, imageUrl });
+    if (!message) return res.status(400).json({ error: 'Invalid message or image' });
     res.json({ ok: true, message });
   } catch (err) {
     res.status(500).json({ error: err.message || 'Failed to send chat message' });

@@ -1,14 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Cloud, Lock, Megaphone, Sparkles, X } from 'lucide-react';
-import { api } from '../lib/api';
+import { Cloud, Image as ImageIcon, Lock, Megaphone, Shield, Sparkles, X } from 'lucide-react';
+import { api, getAdminToken, setAdminToken } from '../lib/api';
+import { compressChatImage } from '../lib/chatImage';
 import { useApp } from '../context/AppContext';
-import { useAuth } from '../context/AuthContext';
-
-export function isOwnerUser(user) {
-  if (!user) return false;
-  const uname = String(user.username || '').toLowerCase();
-  return user.role === 'owner' || uname === 'ktxoj' || uname === 'ktxojdev';
-}
 
 function getClientId() {
   try {
@@ -89,41 +83,98 @@ function fireConfettiBurst() {
 }
 
 export default function LiveBridge() {
-  const { view, navigate, pushNotification, showToast } = useApp();
-  const { user } = useAuth();
-  const owner = isOwnerUser(user);
+  const { view, navigate, showToast } = useApp();
 
   const clientIdRef = useRef(getClientId());
   const seenAnnsRef = useRef(getSeenSet('async_seen_anns'));
   const seenCmdsRef = useRef(getSeenSet('async_seen_cmds'));
   const lastOwnerMsgCountRef = useRef(0);
   const chatScrollRef = useRef(null);
+  const imgInputRef = useRef(null);
 
   const [visitorName, setVisitorName] = useState(getSavedVisitorName);
   const [nameInput, setNameInput] = useState('');
   const [nameError, setNameError] = useState('');
 
+  // Secret Admin unlock state
+  const [adminUnlocked, setAdminUnlocked] = useState(false);
+  const [unlockModalOpen, setUnlockModalOpen] = useState(false);
+  const [passcodeInput, setPasscodeInput] = useState('');
+  const [unlockError, setUnlockError] = useState('');
+  const [unlockBusy, setUnlockBusy] = useState(false);
+
+  // Solid centered Announcement queue
+  const [annQueue, setAnnQueue] = useState([]);
+
+  // 2-way visitor chat
   const [chatMessages, setChatMessages] = useState([]);
   const [chatOpen, setChatOpen] = useState(false);
   const [replyText, setReplyText] = useState('');
+  const [pendingImg, setPendingImg] = useState('');
   const [sendingReply, setSendingReply] = useState(false);
+
   const [siteConfig, setSiteConfig] = useState({});
   const [kickedMsg, setKickedMsg] = useState('');
-  const [remoteOverlay, setRemoteOverlay] = useState(null);
   const [partyMode, setPartyMode] = useState(false);
 
-  // Ctrl+Shift+O shortcut for owner
+  // Verify existing admin token on mount + listen for admin state updates
+  const verifyExistingAdmin = useCallback(async () => {
+    const tok = getAdminToken();
+    if (!tok) {
+      setAdminUnlocked(false);
+      return false;
+    }
+    try {
+      const res = await api('/api/live/admin/verify');
+      if (res?.ok) {
+        setAdminUnlocked(true);
+        return true;
+      }
+      setAdminToken('');
+      setAdminUnlocked(false);
+      return false;
+    } catch {
+      return false;
+    }
+  }, []);
+
   useEffect(() => {
-    if (!owner) return undefined;
-    const onKey = (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'o') {
-        e.preventDefault();
-        navigate(view === 'owner' ? 'home' : 'owner');
+    verifyExistingAdmin();
+    const onState = () => setAdminUnlocked(Boolean(getAdminToken()));
+    window.addEventListener('async-admin-state', onState);
+    return () => window.removeEventListener('async-admin-state', onState);
+  }, [verifyExistingAdmin]);
+
+  // Secret Admin trigger: Ctrl+Shift+A / Ctrl+Shift+O or 5-click Async logo
+  useEffect(() => {
+    const openOrUnlock = () => {
+      if (getAdminToken()) {
+        navigate(view === 'admin' ? 'home' : 'admin');
+      } else {
+        setPasscodeInput('');
+        setUnlockError('');
+        setUnlockModalOpen(true);
       }
     };
+    const onKey = (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key.toLowerCase() === 'a' || e.key.toLowerCase() === 'o')) {
+        e.preventDefault();
+        openOrUnlock();
+      }
+    };
+    window.addEventListener('async-open-admin-unlock', openOrUnlock);
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [owner, view, navigate]);
+    return () => {
+      window.removeEventListener('async-open-admin-unlock', openOrUnlock);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [view, navigate]);
+
+  const queuePopup = useCallback((id, title, message, kind = 'announcement') => {
+    const cleanMsg = String(message || '').trim();
+    if (!cleanMsg) return;
+    setAnnQueue(prev => (prev.some(x => x.id === id) ? prev : [...prev, { id, title: title || 'Async', message: cleanMsg, kind }]));
+  }, []);
 
   const executeRemoteCommand = useCallback((cmd) => {
     if (!cmd?.action) return;
@@ -134,7 +185,7 @@ export default function LiveBridge() {
         break;
       case 'ping':
         playPingChime();
-        pushNotification(p.title || 'Async Ping', p.message || 'Owner pinged your tab.', 'brand');
+        queuePopup(cmd.id, p.title || 'Async Ping', p.message || 'Admin pinged your screen.', 'ping');
         break;
       case 'party':
         fireConfettiBurst();
@@ -147,13 +198,8 @@ export default function LiveBridge() {
         setTimeout(() => document.body.classList.remove('async-shake'), 800);
         break;
       case 'overlay':
-        setRemoteOverlay({
-          title: p.title || 'Message from Async',
-          message: p.message || ''
-        });
-        break;
       case 'toast':
-        pushNotification(p.title || 'Async', p.message || '', 'brand');
+        queuePopup(cmd.id, p.title || 'Async Announcement', p.message || '', 'announcement');
         break;
       case 'navigate':
         if (p.page) navigate(p.page);
@@ -162,16 +208,16 @@ export default function LiveBridge() {
         if (p.url && /^https?:\/\//i.test(p.url)) window.open(p.url, '_blank', 'noopener');
         break;
       case 'reload':
-        if (!owner) window.location.reload();
+        if (!adminUnlocked) window.location.reload();
         break;
       case 'kick':
-        if (!owner) setKickedMsg(p.message || 'Session paused by Async owner.');
+        if (!adminUnlocked) setKickedMsg(p.message || 'Session paused by Async Admin.');
         break;
       case 'unkick':
         setKickedMsg('');
         break;
       case 'reset_name':
-        if (!owner) {
+        if (!adminUnlocked) {
           try { localStorage.removeItem('async_visitor_name'); } catch {}
           setVisitorName('');
           setNameInput('');
@@ -180,7 +226,7 @@ export default function LiveBridge() {
       default:
         break;
     }
-  }, [owner, navigate, pushNotification]);
+  }, [adminUnlocked, navigate, queuePopup]);
 
   const sendHeartbeat = useCallback(async (overrideName) => {
     try {
@@ -204,7 +250,7 @@ export default function LiveBridge() {
         if (ann?.id && !seenAnnsRef.current.has(ann.id)) {
           seenAnnsRef.current.add(ann.id);
           annsChanged = true;
-          pushNotification(ann.title || 'Async', ann.message || '', 'brand');
+          queuePopup(ann.id, ann.title || 'Async Announcement', ann.message || '', 'announcement');
         }
       }
       if (annsChanged) saveSeenSet('async_seen_anns', seenAnnsRef.current);
@@ -228,11 +274,11 @@ export default function LiveBridge() {
         setChatOpen(true);
       }
     } catch {}
-  }, [view, visitorName, pushNotification, executeRemoteCommand]);
+  }, [view, visitorName, queuePopup, executeRemoteCommand]);
 
   useEffect(() => {
     sendHeartbeat();
-    const id = setInterval(() => sendHeartbeat(), 4000);
+    const id = setInterval(() => sendHeartbeat(), 2500);
     return () => clearInterval(id);
   }, [sendHeartbeat]);
 
@@ -255,34 +301,82 @@ export default function LiveBridge() {
     sendHeartbeat(clean);
   };
 
+  const handleAdminUnlock = async (e) => {
+    e.preventDefault();
+    const pass = passcodeInput.trim();
+    if (!pass || unlockBusy) return;
+    setUnlockBusy(true);
+    setUnlockError('');
+    try {
+      const res = await api('/api/live/admin/login', {
+        method: 'POST',
+        body: { passcode: pass }
+      });
+      if (res?.token) {
+        setAdminToken(res.token);
+        setAdminUnlocked(true);
+        setUnlockModalOpen(false);
+        setPasscodeInput('');
+        navigate('admin');
+        showToast('Admin Panel unlocked');
+      }
+    } catch (err) {
+      setUnlockError(err.message || 'Invalid passcode');
+    } finally {
+      setUnlockBusy(false);
+    }
+  };
+
+  const handleAttachFile = async (file) => {
+    if (!file) return;
+    try {
+      const dataUrl = await compressChatImage(file);
+      setPendingImg(dataUrl);
+    } catch (err) {
+      showToast(err.message || 'Could not attach image');
+    }
+  };
+
+  const handleVisitorPaste = (e) => {
+    const items = e.clipboardData?.items || [];
+    for (const item of items) {
+      if (item.type && item.type.startsWith('image/')) {
+        const f = item.getAsFile();
+        if (f) handleAttachFile(f);
+        break;
+      }
+    }
+  };
+
   const handleVisitorReply = async (e) => {
     e.preventDefault();
     const text = replyText.trim();
-    if (!text || sendingReply) return;
+    if ((!text && !pendingImg) || sendingReply) return;
     setSendingReply(true);
     try {
       const res = await api('/api/live/chat/reply', {
         method: 'POST',
-        body: { clientId: clientIdRef.current, body: text }
+        body: { clientId: clientIdRef.current, body: text, imageUrl: pendingImg }
       });
       if (res?.message) {
         setChatMessages(prev => [...prev, res.message]);
         setReplyText('');
+        setPendingImg('');
       }
-    } catch {
-      showToast('Failed to send reply');
+    } catch (err) {
+      showToast(err.message || 'Failed to send reply');
     } finally {
       setSendingReply(false);
     }
   };
 
+  const activeAnn = annQueue[0] || null;
   const banner = siteConfig?.banner;
   const bannerTone = banner?.tone || 'ice';
   const maintenance = siteConfig?.maintenance;
 
   return (
     <>
-      {/* Party Mode Visual Glow */}
       {partyMode && <div className="live-party-glow" aria-hidden="true" />}
 
       {/* One-Time Real Name Entry Gate */}
@@ -299,7 +393,7 @@ export default function LiveBridge() {
             <input
               type="text"
               className="input"
-              placeholder="Your real name (e.g. Omar Murad)"
+              placeholder="Your real name (e.g. Tom Holland)"
               value={nameInput}
               onChange={(e) => {
                 setNameInput(e.target.value);
@@ -309,10 +403,74 @@ export default function LiveBridge() {
               autoFocus
             />
             {nameError && <div className="name-gate-card__err">{nameError}</div>}
-            <button type="submit" className="btn btn--primary btn--full" style={{ marginTop: 12, height: 42 }}>
+            <button type="submit" className="btn btn--primary btn--full" style={{ marginTop: 14, height: 42 }}>
               Continue
             </button>
           </form>
+        </div>
+      )}
+
+      {/* Secret Admin Passcode Modal (only shown when triggered with Ctrl+Shift+A or 5-click logo) */}
+      {unlockModalOpen && (
+        <div className="ann-window-backdrop" onClick={() => setUnlockModalOpen(false)}>
+          <form className="ann-window" onClick={(e) => e.stopPropagation()} onSubmit={handleAdminUnlock}>
+            <button
+              type="button"
+              className="ann-window__close"
+              aria-label="Close"
+              onClick={() => setUnlockModalOpen(false)}
+            >
+              <X size={15} />
+            </button>
+            <div className="ann-window__icon">
+              <Shield size={20} />
+            </div>
+            <h3 className="ann-window__title">Admin Panel Access</h3>
+            <p className="ann-window__msg" style={{ marginBottom: 16 }}>
+              Enter your owner passcode to unlock the Admin Panel on this browser.
+            </p>
+            <input
+              type="password"
+              className="input"
+              placeholder="Owner passcode..."
+              value={passcodeInput}
+              onChange={(e) => setPasscodeInput(e.target.value)}
+              autoFocus
+            />
+            {unlockError && <div className="name-gate-card__err">{unlockError}</div>}
+            <button type="submit" className="btn btn--primary btn--full" style={{ marginTop: 14, height: 42 }} disabled={unlockBusy}>
+              {unlockBusy ? 'Verifying...' : 'Unlock Admin Panel'}
+            </button>
+          </form>
+        </div>
+      )}
+
+      {/* Solid Centered Announcement Window (with X dismiss) */}
+      {activeAnn && visitorName && (
+        <div className="ann-window-backdrop" role="dialog" aria-modal="true" aria-label={activeAnn.title}>
+          <div className="ann-window">
+            <button
+              type="button"
+              className="ann-window__close"
+              aria-label="Dismiss announcement"
+              onClick={() => setAnnQueue(prev => prev.slice(1))}
+            >
+              <X size={15} />
+            </button>
+            <div className="ann-window__icon">
+              <Sparkles size={20} />
+            </div>
+            <h3 className="ann-window__title">{activeAnn.title}</h3>
+            <p className="ann-window__msg">{activeAnn.message}</p>
+            <button
+              type="button"
+              className="btn btn--primary"
+              style={{ minWidth: 140 }}
+              onClick={() => setAnnQueue(prev => prev.slice(1))}
+            >
+              Dismiss
+            </button>
+          </div>
         </div>
       )}
 
@@ -324,36 +482,20 @@ export default function LiveBridge() {
         </div>
       )}
 
-      {/* Remote Center Overlay Message */}
-      {remoteOverlay && (
-        <div className="modal-backdrop" onClick={() => setRemoteOverlay(null)}>
-          <div className="modal-box" style={{ maxWidth: 440, textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'inline-flex', width: 42, height: 42, borderRadius: 999, alignItems: 'center', justifyContent: 'center', background: 'var(--brand-soft)', color: 'var(--brand)', marginBottom: 12 }}>
-              <Sparkles size={18} />
-            </div>
-            <h3 style={{ margin: '0 0 8px' }}>{remoteOverlay.title}</h3>
-            <p style={{ margin: '0 0 18px', color: 'var(--ink2)', lineHeight: 1.5 }}>{remoteOverlay.message}</p>
-            <button type="button" className="btn btn--primary" onClick={() => setRemoteOverlay(null)}>
-              Got it
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Maintenance / Kick Lock Screen (non-owners only) */}
-      {!owner && (maintenance?.active || kickedMsg) && (
+      {/* Maintenance / Kick Lock Screen (non-admins only) */}
+      {!adminUnlocked && (maintenance?.active || kickedMsg) && (
         <div className="live-lock-overlay">
           <div className="live-lock-card">
             <Lock size={28} style={{ marginBottom: 10, color: 'var(--brand)' }} />
             <h2 style={{ margin: '0 0 8px' }}>Async</h2>
             <p style={{ margin: 0, color: 'var(--ink2)' }}>
-              {kickedMsg || maintenance?.message || 'Async is currently locked by the owner.'}
+              {kickedMsg || maintenance?.message || 'Async is currently locked by the admin.'}
             </p>
           </div>
         </div>
       )}
 
-      {/* Visitor Floating Chat Popup ("Chat with Async") */}
+      {/* Solid Bottom-Right 1-on-1 Chat Popup ("Chat with Async") */}
       {chatOpen && (
         <div className="live-chat-pop" role="dialog" aria-label="Chat with Async">
           <div className="live-chat-pop__head">
@@ -374,20 +516,54 @@ export default function LiveBridge() {
                 key={m.id}
                 className={`live-chat-bubble ${m.sender === 'visitor' ? 'live-chat-bubble--visitor' : 'live-chat-bubble--owner'}`}
               >
-                {m.body}
+                {m.imageUrl && (
+                  <a href={m.imageUrl} target="_blank" rel="noopener noreferrer" className="live-chat-img-link">
+                    <img src={m.imageUrl} alt="attachment" className="live-chat-img" />
+                  </a>
+                )}
+                {m.body && <div>{m.body}</div>}
               </div>
             ))}
           </div>
 
+          {pendingImg && (
+            <div className="live-chat-preview">
+              <img src={pendingImg} alt="Pending attachment" />
+              <button type="button" onClick={() => setPendingImg('')} aria-label="Remove image">
+                <X size={12} />
+              </button>
+            </div>
+          )}
+
           <form className="live-chat-pop__form" onSubmit={handleVisitorReply}>
+            <input
+              ref={imgInputRef}
+              type="file"
+              accept="image/*"
+              style={{ display: 'none' }}
+              onChange={(e) => {
+                if (e.target.files?.[0]) handleAttachFile(e.target.files[0]);
+                e.target.value = '';
+              }}
+            />
+            <button
+              type="button"
+              className="live-chat-pop__attach"
+              title="Send image"
+              aria-label="Send image"
+              onClick={() => imgInputRef.current?.click()}
+            >
+              <ImageIcon size={15} />
+            </button>
             <input
               type="text"
               className="live-chat-pop__input"
-              placeholder="Reply"
+              placeholder="Reply or paste image..."
               value={replyText}
               onChange={(e) => setReplyText(e.target.value)}
+              onPaste={handleVisitorPaste}
             />
-            <button type="submit" className="live-chat-pop__send" disabled={sendingReply || !replyText.trim()}>
+            <button type="submit" className="live-chat-pop__send" disabled={sendingReply || (!replyText.trim() && !pendingImg)}>
               Send
             </button>
           </form>

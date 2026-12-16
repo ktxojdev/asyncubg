@@ -16,7 +16,7 @@ const TOPICS = [
 ];
 
 export default function YouTubeSection() {
-  const { user, setAuthModalOpen } = useAuth();
+  const { user } = useAuth();
   const { showToast } = useApp();
 
   const [topic, setTopic] = useState('trending');
@@ -145,8 +145,7 @@ export default function YouTubeSection() {
   };
 
   const requireSignIn = (actionLabel) => {
-    showToast(`Sign in to ${actionLabel}`);
-    setAuthModalOpen(true);
+    showToast(`Accounts are disabled on Async (${actionLabel})`);
   };
 
   const handleToggleLike = async () => {
@@ -361,14 +360,7 @@ export default function YouTubeSection() {
                   <Send size={14} /> Post
                 </button>
               </form>
-            ) : (
-              <div className="yt-auth-prompt">
-                <span>Sign in with your Async account to like, react, comment, and subscribe to channels.</span>
-                <button type="button" className="btn btn--brand btn--sm" onClick={() => setAuthModalOpen(true)}>
-                  <LogIn size={13} /> Sign In
-                </button>
-              </div>
-            )}
+            ) : null}
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {(social.comments || []).length === 0 ? (
@@ -520,11 +512,8 @@ export default function YouTubeSection() {
         !user ? (
           <div className="card" style={{ padding: 40, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
             <Users size={28} style={{ color: 'var(--brand)' }} />
-            <strong style={{ fontSize: 16 }}>Sign in to view your Async subscriptions</strong>
-            <span style={{ fontSize: 13, color: 'var(--ink2)' }}>Subscribe to channels while watching any YouTube video.</span>
-            <button type="button" className="btn btn--brand" onClick={() => setAuthModalOpen(true)}>
-              <LogIn size={14} /> Sign In
-            </button>
+            <strong style={{ fontSize: 16 }}>Subscriptions unavailable</strong>
+            <span style={{ fontSize: 13, color: 'var(--ink2)' }}>Accounts are currently turned off on Async.</span>
           </div>
         ) : subscriptions.length === 0 ? (
           <div className="card" style={{ padding: 40, textAlign: 'center', color: 'var(--ink2)' }}>

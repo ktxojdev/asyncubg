@@ -1,7 +1,6 @@
 import { AuthProvider } from './context/AuthContext';
 import { AppProvider, useApp } from './context/AppContext';
 import Header from './components/Header';
-import AuthModal from './components/AuthModal';
 import CommandPalette from './components/CommandPalette';
 import GamePlayerModal from './components/GamePlayerModal';
 import MusicMiniDock from './components/MusicMiniDock';
@@ -17,7 +16,6 @@ import GamesView from './views/GamesView';
 import MusicView from './views/MusicView';
 import MoviesView from './views/MoviesView';
 import AiView from './views/AiView';
-import ProfileView from './views/ProfileView';
 import SettingsView from './views/SettingsView';
 import OwnerPanelView from './views/OwnerPanelView';
 
@@ -34,8 +32,8 @@ function Shell() {
       case 'music': return <MusicView />;
       case 'movies': return <MoviesView />;
       case 'ai': return <AiView />;
-      case 'profile': return <ProfileView />;
       case 'settings': return <SettingsView />;
+      case 'admin':
       case 'owner': return <OwnerPanelView />;
       case 'home':
       default: return <HomeView />;
@@ -68,7 +66,6 @@ function Shell() {
         <main className="app-main">
           {renderView()}
         </main>
-        <AuthModal />
         <CommandPalette />
         <GamePlayerModal />
         <MusicMiniDock />
