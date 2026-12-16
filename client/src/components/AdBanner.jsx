@@ -42,7 +42,6 @@ export default function AdBanner() {
   useEffect(() => {
     const host = nativeHostRef.current;
     if (!host || isPlus || dismissed || !cfg?.enabled || !cfg?.nativeScriptUrl || !cfg?.nativeContainerId) return;
-    if (view === 'vm') return;
     if (host.dataset.loaded === cfg.nativeScriptUrl) return;
     host.dataset.loaded = cfg.nativeScriptUrl;
 
@@ -78,7 +77,6 @@ export default function AdBanner() {
   }, [cfg?.banner728Key, cfg?.banner728Host]);
 
   if (!cfg?.enabled || isPlus || dismissed) return null;
-  if (view === 'vm') return null;
   if (!cfg.nativeScriptUrl && !cfg.banner728Key && !cfg.iframeUrl && !cfg.scriptUrl && !cfg.sponsorText) return null;
 
   return (

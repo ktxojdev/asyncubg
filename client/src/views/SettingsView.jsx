@@ -39,7 +39,7 @@ export default function SettingsView() {
       <div className="page-head">
         <div>
           <h1 className="serif">Settings</h1>
-          <p>Tab disguise, appearance, privacy shield, proxy engine, panic key, and saved data.</p>
+          <p>Tab disguise, appearance, privacy shield, panic key, and saved data.</p>
         </div>
       </div>
 

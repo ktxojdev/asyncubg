@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Cloud, Crown, Film, Gamepad2, Globe, Home, Link2, Monitor, Music, Search,
+  Cloud, Film, Gamepad2, Globe, Home, Music, Search,
   Settings, Sparkles, User
 } from 'lucide-react';
 import { useApp, VIEW_TITLES } from '../context/AppContext';
@@ -11,11 +11,8 @@ const VIEW_ICONS = {
   music: Music,
   movies: Film,
   ai: Sparkles,
-  vm: Monitor,
-  links: Link2,
   settings: Settings,
-  profile: User,
-  plus: Crown
+  profile: User
 };
 
 const PROVIDER_LABELS = {

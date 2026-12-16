@@ -16,8 +16,6 @@ import GamesView from './views/GamesView';
 import MusicView from './views/MusicView';
 import MoviesView from './views/MoviesView';
 import AiView from './views/AiView';
-import VmView from './views/VmView';
-import LinksView from './views/LinksView';
 import ProfileView from './views/ProfileView';
 import SettingsView from './views/SettingsView';
 
@@ -34,8 +32,6 @@ function Shell() {
       case 'music': return <MusicView />;
       case 'movies': return <MoviesView />;
       case 'ai': return <AiView />;
-      case 'vm': return <VmView />;
-      case 'links': return <LinksView />;
       case 'profile': return <ProfileView />;
       case 'settings': return <SettingsView />;
       case 'home':

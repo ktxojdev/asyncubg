@@ -5,7 +5,6 @@ import {
   Trash2, Wrench, X
 } from 'lucide-react';
 import { api, getAuthToken } from '../lib/api';
-import { encodeWithEngine } from '../lib/proxy';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 
@@ -225,7 +224,7 @@ function FormattedMessage({ content, onCopy }) {
 }
 
 export default function AiView() {
-  const { showToast, navigate, proxyEngine } = useApp();
+  const { showToast, navigate } = useApp();
   const { user } = useAuth();
   const isPlus = Boolean(user && (user.plan === 'plus' || user.is_plus || user.role === 'admin' || user.role === 'owner'));
   const fileInputRef = useRef(null);
@@ -309,12 +308,7 @@ export default function AiView() {
     const normalized = /^https?:\/\//i.test(s) ? s : 'https://' + s;
     setVmRawUrl(normalized);
     setVmMode('browser');
-    try {
-      const proxied = await encodeWithEngine(normalized, proxyEngine);
-      setVmProxiedUrl(proxied);
-    } catch {
-      setVmProxiedUrl('');
-    }
+    setVmProxiedUrl(normalized);
   };
 
   const connectMcp = async (e) => {
@@ -1100,64 +1094,31 @@ Otherwise reply in Markdown.`
 
                   {workTab === 'vm' && (
                     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8, minHeight: 280 }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <div className="seg">
-                          <button type="button" className={vmMode === 'browser' ? 'on' : ''} onClick={() => setVmMode('browser')}>
-                            <Globe size={12} style={{ marginRight: 4 }} />Browser
-                          </button>
-                          <button type="button" className={vmMode === 'wasm' ? 'on' : ''} onClick={() => setVmMode('wasm')}>
-                            <Monitor size={12} style={{ marginRight: 4 }} />WASM VM
-                          </button>
-                        </div>
-                      </div>
-
-                      {vmMode === 'browser' ? (
-                        <>
-                          <form style={{ display: 'flex', gap: 6 }} onSubmit={e => { e.preventDefault(); openUrlInWorkBrowser(vmRawUrl); }}>
-                            <input
-                              className="input"
-                              style={{ height: 32, fontSize: 12.5 }}
-                              placeholder="https://example.com"
-                              value={vmRawUrl}
-                              onChange={e => setVmRawUrl(e.target.value)}
-                            />
-                            <button type="submit" className="btn btn--brand btn--sm">Go</button>
-                          </form>
-                          {vmProxiedUrl ? (
-                            /^https?:\/\//i.test(vmProxiedUrl) ? (
-                              <iframe
-                                key={`vmxo-${vmProxiedUrl}`}
-                                ref={el => { if (el) el.credentialless = true; }}
-                                credentialless=""
-                                src={vmProxiedUrl}
-                                title="Agent Browser"
-                                style={{ flex: 1, minHeight: 240, width: '100%', borderRadius: 8, border: '1px solid var(--line)', background: '#000' }}
-                                allowFullScreen
-                                allow="autoplay; fullscreen"
-                              />
-                            ) : (
-                              <iframe
-                                key={`vmso-${vmProxiedUrl}`}
-                                src={vmProxiedUrl}
-                                title="Agent Browser"
-                                style={{ flex: 1, minHeight: 240, width: '100%', borderRadius: 8, border: '1px solid var(--line)', background: '#000' }}
-                                allowFullScreen
-                                allow="autoplay; fullscreen"
-                              />
-                            )
-                          ) : (
-                            <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, border: '1px dashed var(--line-hi)', color: 'var(--ink3)', fontSize: 12.5, padding: 16, textAlign: 'center' }}>
-                              Enter a URL above or let the agent navigate here with vm_open.
-                            </div>
-                          )}
-                        </>
-                      ) : (
-                        <iframe
-                          src="/v86-vm/index.html?os=alpine"
-                          title="Work WASM VM"
-                          style={{ flex: 1, minHeight: 260, width: '100%', borderRadius: 8, border: '1px solid var(--line)', background: '#050b18' }}
-                          allow="autoplay; fullscreen; clipboard-read; clipboard-write; cross-origin-isolated"
+                      <form style={{ display: 'flex', gap: 6 }} onSubmit={e => { e.preventDefault(); openUrlInWorkBrowser(vmRawUrl); }}>
+                        <input
+                          className="input"
+                          style={{ height: 32, fontSize: 12.5 }}
+                          placeholder="https://example.com"
+                          value={vmRawUrl}
+                          onChange={e => setVmRawUrl(e.target.value)}
                         />
+                        <button type="submit" className="btn btn--brand btn--sm">Go</button>
+                      </form>
+                      {vmProxiedUrl ? (
+                        <iframe
+                          key={`vmxo-${vmProxiedUrl}`}
+                          ref={el => { if (el) el.credentialless = true; }}
+                          credentialless=""
+                          src={vmProxiedUrl}
+                          title="Agent Preview"
+                          style={{ flex: 1, minHeight: 240, width: '100%', borderRadius: 8, border: '1px solid var(--line)', background: '#000' }}
+                          allowFullScreen
+                          allow="autoplay; fullscreen"
+                        />
+                      ) : (
+                        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, border: '1px dashed var(--line-hi)', color: 'var(--ink3)', fontSize: 12.5, padding: 16, textAlign: 'center' }}>
+                          Enter a URL above or let the agent preview here.
+                        </div>
                       )}
                     </div>
                   )}

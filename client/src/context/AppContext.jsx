@@ -8,15 +8,12 @@ const AppContext = createContext(null);
 
 export const VIEW_TITLES = {
   home: 'Home',
-  games: 'Books',
-  music: 'Quizzes',
-  movies: 'Flashcards',
-  ai: 'Tutor',
-  vm: 'Archives',
-  links: 'Lessons',
+  games: 'Games',
+  music: 'Music',
+  movies: 'Movies & TV',
+  ai: 'AI',
   settings: 'Settings',
-  profile: 'Profile',
-  plus: 'Async+'
+  profile: 'Profile'
 };
 
 export function AppProvider({ children }) {
@@ -31,10 +28,6 @@ export function AppProvider({ children }) {
   const [navMode, setNavMode] = useState(() => localStorage.getItem('async_nav_mode') || 'top');
   const [cloakId, setCloakId] = useState(() => localStorage.getItem('async_tab_cloak') || 'khan');
   const [panicKey, setPanicKey] = useState(() => localStorage.getItem('async_panic_key') || '`');
-  const [proxyEngine, setProxyEngine] = useState(() => {
-    const saved = localStorage.getItem('async_proxy_engine_v2');
-    return saved === 'rammerhead' || saved === 'scramjet' ? saved : 'vanilla';
-  });
   const [aiDrawerOpen, setAiDrawerOpen] = useState(false);
   const [shuffle, setShuffle] = useState(false);
   const [loop, setLoop] = useState(false);
@@ -121,10 +114,6 @@ export function AppProvider({ children }) {
   useEffect(() => {
     try { localStorage.setItem('async_panic_key', panicKey); } catch {}
   }, [panicKey]);
-
-  useEffect(() => {
-    try { localStorage.setItem('async_proxy_engine_v2', proxyEngine); } catch {}
-  }, [proxyEngine]);
 
   useEffect(() => {
     try { localStorage.setItem('async_dom_shield', domShield ? '1' : '0'); } catch {}
@@ -422,7 +411,6 @@ export function AppProvider({ children }) {
         navMode, setNavMode,
         cloakId, setCloakId,
         panicKey, setPanicKey,
-        proxyEngine, setProxyEngine,
         domShield, setDomShield,
         crossSiteNotifs, setCrossSiteNotifs,
         installPrompt, showInstallModal, setShowInstallModal, triggerInstall, dismissInstall,

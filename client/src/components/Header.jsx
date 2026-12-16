@@ -1,17 +1,15 @@
 import {
-  Home, Cloud, Gamepad2, Music, Film, Sparkles, Monitor, Link2, Settings,
+  Home, Cloud, Gamepad2, Music, Film, Sparkles, Settings,
   Search, Sun, Moon, User
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 
 const NAV_ITEMS = [
-  { id: 'games', label: 'Books', Icon: Gamepad2 },
-  { id: 'music', label: 'Quizzes', Icon: Music },
-  { id: 'movies', label: 'Flashcards', Icon: Film },
-  { id: 'ai', label: 'Tutor', Icon: Sparkles },
-  { id: 'vm', label: 'Archives', Icon: Monitor },
-  { id: 'links', label: 'Lessons', Icon: Link2 },
+  { id: 'games', label: 'Games', Icon: Gamepad2 },
+  { id: 'music', label: 'Music', Icon: Music },
+  { id: 'movies', label: 'Movies & TV', Icon: Film },
+  { id: 'ai', label: 'AI', Icon: Sparkles },
   { id: 'settings', label: 'Settings', Icon: Settings }
 ];
 

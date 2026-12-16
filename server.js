@@ -9,15 +9,10 @@ const crypto = require('crypto');
 const forge = require('node-forge');
 const { execFile } = require('child_process');
 const { Readable } = require('stream');
-const { createBareServer } = require('@tomphttp/bare-server-node');
 const pgDb = require('./lib/db');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-
-// Initialize Bare Server for Ultraviolet & Scramjet on /bare/ and neutral /net/transport/
-const bare = createBareServer('/bare/');
-const bareNet = createBareServer('/net/transport/');
 
 // TMDB API Credentials
 const TMDB_API_KEY = String(process.env.TMDB_API_KEY || '').trim();
@@ -60,13 +55,6 @@ app.use((req, res, next) => {
   next();
 });
 
-// Mount Bare Server on /bare/ and /net/transport/ before body parsers so raw request streams stay intact
-app.use((req, res, next) => {
-  if (bare.shouldRoute(req)) return bare.routeRequest(req, res);
-  if (bareNet.shouldRoute(req)) return bareNet.routeRequest(req, res);
-  next();
-});
-
 app.use(express.json({
   limit: '10mb',
   verify: (req, _res, buf) => { req.rawBody = buf; }
@@ -80,29 +68,6 @@ app.get(['/app', '/app/*', '/workspace.html'], (req, res) => {
   if (fs.existsSync(distIndex)) return res.sendFile(distIndex);
   return res.sendFile(path.join(__dirname, 'public', 'app.html'));
 });
-
-// Neutral /net/ static aliases for local Node server (mirrored in vercel.json)
-const netStaticAliases = {
-  '/net/sw.js': 'public/net/sw.js',
-  '/net/u.bundle.js': 'public/uv/uv.bundle.js',
-  '/net/u.config.js': 'public/uv/uv.config.js',
-  '/net/u.sw.js': 'public/uv/sw.js',
-  '/net/u.handler.js': 'public/uv/uv.handler.js',
-  '/net/u.client.js': 'public/uv/uv.client.js',
-  '/net/u.worker.js': 'public/uv/uv.sw.js',
-  '/net/s.all.js': 'public/scramjet/scramjet.all.js',
-  '/net/s.sync.js': 'public/scramjet/scramjet.sync.js',
-  '/net/s.wasm': 'public/scramjet/scramjet.wasm.wasm',
-  '/net/s.sw.js': 'public/scramjet/scramjet.sw.js',
-  '/net/bm.js': 'public/baremux/index.js',
-  '/net/bm.worker.js': 'public/baremux/worker.js',
-  '/net/bm.mod.mjs': 'public/baremod/index.mjs'
-};
-for (const [routePath, relFile] of Object.entries(netStaticAliases)) {
-  app.get(routePath, (req, res) => {
-    res.sendFile(path.join(__dirname, relFile));
-  });
-}
 
 // Load datasets
 let gamesCatalog = [];
@@ -2284,20 +2249,12 @@ app.post('/api/stripe/webhook', async (req, res) => {
 
 app.get('/api/providers', (req, res) => {
   res.json({
-    browser: {
-      rammerhead: 'https://rammerhead-production-aa71d494.up.railway.app',
-      proxy: '/api/proxy'
-    },
     movies: [
       { id: 'vidy', name: 'Vidy.st' },
       { id: 'vidsrc', name: 'VidSrc.cc' },
       { id: 'vidlink', name: 'VidLink.pro' },
       { id: 'autoembed', name: 'AutoEmbed' }
     ],
-    vm: {
-      provider: 'XCloud VMs',
-      configured: Boolean(process.env.XCLOUD_API_KEY || req.headers['x-xcloud-key'])
-    },
     db: pgDb.isDbConfigured() ? 'postgres' : 'local'
   });
 });
@@ -5109,8 +5066,7 @@ async function callYouTubeSearch(query = 'trending', customParams = null) {
               id: vidId,
               title,
               views: views || 'Short',
-              thumbnail: thumb,
-              streamUrl: `/api/proxy?url=${encodeURIComponent('https://www.youtube-nocookie.com/embed/' + vidId + '?autoplay=1&modestbranding=1&rel=0')}`
+              thumbnail: thumb
             });
           }
         } else {
@@ -5125,8 +5081,7 @@ async function callYouTubeSearch(query = 'trending', customParams = null) {
               views,
               duration,
               publishedTime,
-              thumbnail: thumb,
-              streamUrl: `/api/proxy?url=${encodeURIComponent('https://www.youtube-nocookie.com/embed/' + vidId + '?autoplay=1&modestbranding=1&rel=0')}`
+              thumbnail: thumb
             });
           }
         }
@@ -5159,8 +5114,7 @@ async function callYouTubeSearch(query = 'trending', customParams = null) {
               id: item.videoId,
               title: item.headline?.simpleText || 'YouTube Short',
               views: item.viewCountText?.simpleText || 'Short',
-              thumbnail: thumb,
-              streamUrl: `/api/proxy?url=${encodeURIComponent('https://www.youtube-nocookie.com/embed/' + item.videoId + '?autoplay=1&modestbranding=1&rel=0')}`
+              thumbnail: thumb
             });
           }
         }
@@ -5180,8 +5134,7 @@ async function callYouTubeSearch(query = 'trending', customParams = null) {
         id: sId,
         title: 'YouTube Short',
         views: 'Short',
-        thumbnail: `https://i.ytimg.com/vi/${sId}/hqdefault.jpg`,
-        streamUrl: `/api/proxy?url=${encodeURIComponent('https://www.youtube-nocookie.com/embed/' + sId + '?autoplay=1&modestbranding=1&rel=0')}`
+        thumbnail: `https://i.ytimg.com/vi/${sId}/hqdefault.jpg`
       });
       if (shorts.length >= 8) break;
     }
@@ -7660,459 +7613,6 @@ function serveWidgetBotHtml(req, res) {
 app.get('/channels/:guild', serveWidgetBotHtml);
 app.get('/channels/:guild/:channel', serveWidgetBotHtml);
 
-// ==================== FULL PROXY GATEWAY (/api/proxy & /service/*) ====================
-function decodeUvXor(str) {
-  if (!str) return '';
-  try {
-    let clean = str;
-    // Strip leading /service/ or service/
-    clean = clean.replace(/^\/?service\//, '');
-    // Strip leading uv/ if present
-    if (clean.startsWith('uv/')) {
-      clean = clean.slice(3);
-    }
-    // If it's already an unencoded http or https URL
-    if (clean.startsWith('http://') || clean.startsWith('https://')) {
-      return clean;
-    }
-
-    const decoded = decodeURIComponent(clean);
-    let result = '';
-    for (let i = 0; i < decoded.length; i++) {
-      result += i % 2 ? String.fromCharCode(decoded.charCodeAt(i) ^ 2) : decoded[i];
-    }
-    if (result.startsWith('http://') || result.startsWith('https://')) {
-      return result;
-    }
-
-    // Try without decodeURIComponent in case it was raw
-    let result2 = '';
-    for (let i = 0; i < clean.length; i++) {
-      result2 += i % 2 ? String.fromCharCode(clean.charCodeAt(i) ^ 2) : clean[i];
-    }
-    if (result2.startsWith('http://') || result2.startsWith('https://')) {
-      return result2;
-    }
-
-    return result || clean;
-  } catch (e) {
-    return '';
-  }
-}
-
-// Fast in-memory cache for static proxied assets (CSS, JS, images, fonts)
-const proxyAssetCache = new Map();
-const PROXY_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
-
-async function handleProxyRequest(targetUrl, req, res) {
-  if (!targetUrl) return res.status(400).send('Missing target URL');
-
-  if (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) {
-    targetUrl = 'https://' + targetUrl;
-  }
-
-  try {
-    const parsedCheck = new URL(targetUrl);
-    const isDdgSearch = (parsedCheck.hostname === 'duckduckgo.com' || parsedCheck.hostname === 'www.duckduckgo.com' || parsedCheck.hostname === 'html.duckduckgo.com') && parsedCheck.searchParams.has('q');
-    if (isDdgSearch) {
-      targetUrl = `https://html.duckduckgo.com/html/?q=${encodeURIComponent(parsedCheck.searchParams.get('q'))}`;
-    }
-
-    const isGet = req.method !== 'POST';
-    const isStaticAsset = /\.(css|js|png|jpg|jpeg|gif|webp|svg|ico|woff2?|ttf)(\?|$)/i.test(targetUrl);
-
-    if (isGet && isStaticAsset && proxyAssetCache.has(targetUrl)) {
-      const cached = proxyAssetCache.get(targetUrl);
-      if (Date.now() - cached.time < PROXY_CACHE_TTL) {
-        res.setHeader('Access-Control-Allow-Origin', '*');
-        res.setHeader('Cache-Control', 'public, max-age=300');
-        if (cached.contentType) res.setHeader('Content-Type', cached.contentType);
-        return res.status(200).send(cached.body);
-      } else {
-        proxyAssetCache.delete(targetUrl);
-      }
-    }
-
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 14000);
-
-    const reqMethod = ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) ? req.method : 'GET';
-    const fwdHeaders = {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
-      'Accept': req.headers['accept'] || 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-      'Accept-Language': 'en-US,en;q=0.9',
-      'Origin': parsedCheck.origin,
-      'Referer': parsedCheck.origin + '/'
-    };
-    if (req.headers['cookie']) fwdHeaders['Cookie'] = req.headers['cookie'];
-    let fwdBody = undefined;
-    if (reqMethod !== 'GET' && req.body !== undefined) {
-      if (Buffer.isBuffer(req.body) || typeof req.body === 'string') {
-        fwdBody = req.body;
-      } else if (Object.keys(req.body).length > 0) {
-        fwdBody = JSON.stringify(req.body);
-        fwdHeaders['Content-Type'] = 'application/json';
-      }
-    }
-
-    const upstreamRes = await fetch(targetUrl, {
-      method: reqMethod,
-      redirect: 'follow',
-      signal: controller.signal,
-      headers: fwdHeaders,
-      body: fwdBody
-    });
-    clearTimeout(timeoutId);
-
-    const finalUrl = upstreamRes.url || targetUrl;
-    const finalParsed = new URL(finalUrl);
-    const contentType = upstreamRes.headers.get('content-type') || '';
-
-    // Forward upstream cookies adapted for the proxy host
-    try {
-      const setCookies = typeof upstreamRes.headers.getSetCookie === 'function'
-        ? upstreamRes.headers.getSetCookie()
-        : (upstreamRes.headers.get('set-cookie') ? [upstreamRes.headers.get('set-cookie')] : []);
-      if (setCookies.length > 0) {
-        res.setHeader('Set-Cookie', setCookies.map(c => c.replace(/;\s*Domain=[^;]+/gi, '').replace(/;\s*SameSite=Strict/gi, '; SameSite=Lax')));
-      }
-    } catch {}
-
-    // Copy safe headers, stripping frame-blocking and CSP headers
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
-    res.setHeader('Cross-Origin-Embedder-Policy', 'credentialless');
-    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
-    res.setHeader('Referrer-Policy', 'unsafe-url');
-    res.removeHeader('X-Frame-Options');
-    res.removeHeader('Content-Security-Policy');
-    res.removeHeader('X-Content-Type-Options');
-    if (contentType) res.setHeader('Content-Type', contentType);
-
-    if (contentType.includes('text/html')) {
-      let html = await upstreamRes.text();
-
-      // Strip meta CSP, X-Frame-Options & referrer tags inside HTML
-      html = html.replace(/<meta[^>]*http-equiv=["']?(Content-Security-Policy|X-Frame-Options)["']?[^>]*>/gi, '');
-      html = html.replace(/<meta[^>]*name=["']?referrer["']?[^>]*>/gi, '');
-      html = html.replace(/\s+referrerpolicy=["'][^"']*["']/gi, '');
-      // Strip integrity attributes so rewritten/proxied scripts & styles aren't blocked by SRI
-      html = html.replace(/\s+integrity=["'][^"']*["']/gi, '');
-      // Neutralize frame-busting top/parent location writes
-      html = html.replace(/\b(window\.)?(top|parent)\.location\b/g, 'window.location');
-
-      const originBase = finalParsed.origin;
-      const baseHref = `${finalParsed.origin}${finalParsed.pathname.replace(/[^/]*$/, '')}`;
-
-      // Rewrite protocol-relative //..., root-relative /..., and full origin-matching URLs to route through /api/proxy
-      // (On /embed/:id keep /assets/ & /cg/ root-relative so ES module relative imports resolve under /assets/ cleanly)
-      const isEmbedRoute = req.path.startsWith('/embed/');
-      html = html.replace(/\b(src|href|action)=(["'])\/\/([^"']*)\2/gi, (match, attr, quote, relPath) => {
-        const full = `https://${relPath}`;
-        return `${attr}=${quote}/api/proxy?url=${encodeURIComponent(full)}${quote}`;
-      });
-      html = html.replace(/\b(src|href|action)=(["'])\/(?!\/)([^"']*)\2/gi, (match, attr, quote, relPath) => {
-        if (isEmbedRoute && (relPath.startsWith('assets/') || relPath.startsWith('cg/'))) {
-          return match;
-        }
-        const full = `${originBase}/${relPath}`;
-        return `${attr}=${quote}/api/proxy?url=${encodeURIComponent(full)}${quote}`;
-      });
-
-      const isDdgHtml = finalParsed.hostname.includes('duckduckgo.com') || targetUrl.includes('duckduckgo.com');
-      const ddgDarkCss = isDdgHtml ? `
-        <style>
-          html, body, .body--html, #links, .results, .serp__results {
-            background: #141417 !important;
-            color: #e4e4e7 !important;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
-          }
-          .header-wrap, .header {
-            background: #18181b !important;
-            border-bottom: 1px solid rgba(255,255,255,0.08) !important;
-            padding: 14px 24px !important;
-          }
-          .search--header {
-            background: #222227 !important;
-            border: 1px solid rgba(255,255,255,0.12) !important;
-            border-radius: 24px !important;
-            overflow: hidden !important;
-          }
-          .search__input, input[name="q"] {
-            background: transparent !important;
-            color: #ffffff !important;
-            font-size: 15px !important;
-          }
-          .result, .web-result {
-            background: transparent !important;
-            border: none !important;
-            margin-bottom: 22px !important;
-            padding: 8px 4px !important;
-          }
-          .result:hover {
-            background: rgba(255,255,255,0.03) !important;
-            border-radius: 10px !important;
-          }
-          .result__a, a.result__a {
-            color: #60a5fa !important;
-            font-size: 18px !important;
-            font-weight: 500 !important;
-            text-decoration: none !important;
-          }
-          .result__a:hover {
-            text-decoration: underline !important;
-          }
-          .result__snippet {
-            color: #a1a1aa !important;
-            font-size: 13.5px !important;
-            line-height: 1.55 !important;
-          }
-          .result__url, .result__extras__url {
-            color: #71717a !important;
-            font-size: 12.5px !important;
-          }
-        </style>
-      ` : '';
-      const injectSnippet = `
-        ${ddgDarkCss}
-        <script>
-          (function() {
-            const CURRENT_URL = ${JSON.stringify(finalUrl)};
-            const ORIGIN_URL = ${JSON.stringify(originBase)};
-            const PROXY_ORIGIN = window.location.origin;
-
-            // Neutralize frame-busters so media and embeds render smoothly inside iframes
-            try {
-              Object.defineProperty(window, 'top', { get: function() { return window.self; }, configurable: true });
-              Object.defineProperty(window, 'parent', { get: function() { return window.self; }, configurable: true });
-              Object.defineProperty(window, 'frameElement', { get: function() { return null; }, configurable: true });
-            } catch (e) {}
-
-            function toProxyUrl(raw) {
-              if (!raw || typeof raw !== 'string') return raw;
-              if (raw.startsWith('data:') || raw.startsWith('blob:') || raw.startsWith('javascript:') || raw.startsWith('#')) return raw;
-              if (raw.startsWith(PROXY_ORIGIN + '/api/proxy') || raw.startsWith('/api/proxy')) {
-                return raw.startsWith('http') ? raw : PROXY_ORIGIN + raw;
-              }
-              try {
-                const abs = new URL(raw, CURRENT_URL).href;
-                return PROXY_ORIGIN + '/api/proxy?url=' + encodeURIComponent(abs);
-              } catch (e) {
-                return raw;
-              }
-            }
-
-            // Intercept fetch & XHR so SPA API calls stay inside /api/proxy
-            if (window.fetch) {
-              const origFetch = window.fetch.bind(window);
-              window.fetch = function(input, init) {
-                try {
-                  if (typeof input === 'string') {
-                    input = toProxyUrl(input);
-                  } else if (input && input.url) {
-                    input = new Request(toProxyUrl(input.url), input);
-                  }
-                } catch (e) {}
-                return origFetch(input, init);
-              };
-            }
-
-            if (window.XMLHttpRequest) {
-              const origOpen = XMLHttpRequest.prototype.open;
-              XMLHttpRequest.prototype.open = function(method, url) {
-                const args = Array.prototype.slice.call(arguments);
-                if (typeof url === 'string') args[1] = toProxyUrl(url);
-                return origOpen.apply(this, args);
-              };
-            }
-
-            // Intercept window.open so popups stay inside the proxy tab
-            window.open = function(url) {
-              if (url) window.location.href = toProxyUrl(url);
-              return window;
-            };
-            try {
-              const origAssign = window.location.assign.bind(window.location);
-              const origLocReplace = window.location.replace.bind(window.location);
-              window.location.assign = function(url) { return origAssign(toProxyUrl(String(url))); };
-              window.location.replace = function(url) { return origLocReplace(toProxyUrl(String(url))); };
-            } catch (e) {}
-            if (window.navigation && typeof window.navigation.addEventListener === 'function') {
-              window.navigation.addEventListener('navigate', function(ev) {
-                try {
-                  if (!ev.canIntercept || !ev.destination || !ev.destination.url) return;
-                  const dest = new URL(ev.destination.url);
-                  if (dest.origin === PROXY_ORIGIN && !dest.pathname.startsWith('/api/proxy') && !dest.pathname.startsWith('/cdn/') && !dest.pathname.startsWith('/blox')) {
-                    ev.preventDefault();
-                    window.location.href = toProxyUrl(dest.pathname + dest.search + dest.hash);
-                  }
-                } catch (e) {}
-              });
-            }
-
-            // Keep SPA history.pushState / replaceState inside /api/proxy
-            try {
-              const origPush = history.pushState.bind(history);
-              const origReplace = history.replaceState.bind(history);
-              history.pushState = function(state, title, url) {
-                if (url) return origPush(state, title, toProxyUrl(String(url)));
-                return origPush(state, title, url);
-              };
-              history.replaceState = function(state, title, url) {
-                if (url) return origReplace(state, title, toProxyUrl(String(url)));
-                return origReplace(state, title, url);
-              };
-            } catch (e) {}
-
-            // Rewrite dynamic setAttribute('src'|'href'|'action', ...)
-            try {
-              const origSetAttr = Element.prototype.setAttribute;
-              Element.prototype.setAttribute = function(name, value) {
-                const lower = String(name || '').toLowerCase();
-                if ((lower === 'src' || lower === 'href' || lower === 'action') && typeof value === 'string') {
-                  value = toProxyUrl(value);
-                }
-                return origSetAttr.call(this, name, value);
-              };
-            } catch (e) {}
-
-            document.addEventListener('click', function(e) {
-              const a = e.target.closest('a');
-              if (!a) return;
-              const rawHref = a.getAttribute('href');
-              if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('javascript:')) return;
-              try {
-                e.preventDefault();
-                if (rawHref.startsWith('/api/proxy') || rawHref.startsWith(PROXY_ORIGIN + '/api/proxy')) {
-                  window.location.href = rawHref.startsWith('http') ? rawHref : (PROXY_ORIGIN + rawHref);
-                  return;
-                }
-                let resolved = new URL(rawHref, CURRENT_URL).href;
-                if (resolved.includes('duckduckgo.com/l/?') || resolved.includes('uddg=')) {
-                  const u = new URL(resolved);
-                  const uddg = u.searchParams.get('uddg');
-                  if (uddg) resolved = decodeURIComponent(uddg);
-                }
-                window.location.href = PROXY_ORIGIN + '/api/proxy?url=' + encodeURIComponent(resolved);
-              } catch (err) {}
-            }, true);
-
-            document.addEventListener('submit', function(e) {
-              const form = e.target.closest('form');
-              if (!form) return;
-              try {
-                e.preventDefault();
-                let action = form.getAttribute('action') || CURRENT_URL;
-                if (action.startsWith('/api/proxy') || action.startsWith(PROXY_ORIGIN + '/api/proxy')) {
-                  const u = new URL(action, PROXY_ORIGIN);
-                  const inner = u.searchParams.get('url');
-                  if (inner) action = inner;
-                }
-                const resolvedAction = new URL(action, CURRENT_URL);
-                const formData = new FormData(form);
-                for (const [k, v] of formData.entries()) {
-                  resolvedAction.searchParams.set(k, v);
-                }
-                window.location.href = PROXY_ORIGIN + '/api/proxy?url=' + encodeURIComponent(resolvedAction.href);
-              } catch (err) {}
-            }, true);
-          })();
-        </script>
-      `;
-
-      if (/<head[^>]*>/i.test(html)) {
-        html = html.replace(/<head[^>]*>/i, match => `${match}${injectSnippet}`);
-      } else {
-        html = injectSnippet + html;
-      }
-
-      return res.status(upstreamRes.status).send(html);
-    }
-
-    const arrayBuf = await upstreamRes.arrayBuffer();
-    let buf = Buffer.from(arrayBuf);
-    if (contentType.includes('javascript') && buf.length < 2500000) {
-      const jsText = buf.toString('utf8').replace(/\b(window\.)?(top|parent)\.location\b/g, 'window.location');
-      buf = Buffer.from(jsText, 'utf8');
-    }
-
-    if (isGet && isStaticAsset && upstreamRes.ok && buf.length < 1500000) {
-      if (proxyAssetCache.size > 150) {
-        const oldestKey = proxyAssetCache.keys().next().value;
-        proxyAssetCache.delete(oldestKey);
-      }
-      proxyAssetCache.set(targetUrl, {
-        body: buf,
-        contentType,
-        time: Date.now()
-      });
-    }
-
-    return res.status(upstreamRes.status).send(buf);
-  } catch (err) {
-    res.status(502).send(`<html><body style="background:#02050d;color:#ffffff;font-family:Inter,sans-serif;padding:48px;text-align:center;"><h2>Proxy Connection Error</h2><p style="color:#cbd5e1;margin-top:8px;">${err.message}</p><button onclick="window.location.reload()" style="margin-top:16px;padding:8px 18px;border-radius:8px;background:#2563eb;color:#fff;border:none;cursor:pointer;font-weight:600;">Retry Connection</button></body></html>`);
-  }
-}
-
-async function handleNetSession(req, res) {
-  try {
-    const serverBase = String(req.query.server || 'https://rammerhead-production-aa71d494.up.railway.app').trim().replace(/\/+$/, '');
-    const r = await fetch(`${serverBase}/newsession`);
-    const sid = (await r.text()).trim();
-    if (!r.ok || !sid) return res.status(502).json({ error: 'Failed to create session' });
-    res.json({ sid });
-  } catch (err) {
-    res.status(502).json({ error: err.message });
-  }
-}
-
-app.get('/api/rammerhead/session', handleNetSession);
-app.get('/api/net/session', handleNetSession);
-
-app.all('/api/proxy', (req, res) => {
-  const targetUrl = req.query.url;
-  return handleProxyRequest(targetUrl, req, res);
-});
-
-// Intercept /service/* (Ultraviolet XOR encoded URLs) so it NEVER falls through to index.html
-app.all('/service/*', (req, res) => {
-  let encodedPart = req.originalUrl.replace(/^\/service\/?/, '');
-  if (encodedPart.startsWith('uv/')) {
-    encodedPart = encodedPart.slice(3);
-  }
-
-  let decodedUrl = decodeUvXor(encodedPart);
-
-  // If decodedUrl doesn't have http(s), but user typed a domain like "google.com" or a query:
-  if (!decodedUrl || (!decodedUrl.startsWith('http://') && !decodedUrl.startsWith('https://'))) {
-    if (encodedPart.startsWith('http://') || encodedPart.startsWith('https://')) {
-      decodedUrl = encodedPart;
-    } else if (encodedPart && (encodedPart.includes('.') || decodedUrl.includes('.'))) {
-      decodedUrl = 'https://' + (decodedUrl || encodedPart);
-    } else if (decodedUrl && decodedUrl.trim()) {
-      decodedUrl = `https://www.bing.com/search?q=${encodeURIComponent(decodedUrl.trim())}`;
-    }
-  }
-
-  if (!decodedUrl || (!decodedUrl.startsWith('http://') && !decodedUrl.startsWith('https://'))) {
-    return res.status(400).send(`<!DOCTYPE html><html><body style="background:#02050d;color:#ffffff;font-family:Inter,sans-serif;padding:48px;text-align:center;"><h2>Invalid Proxied URL</h2><p style="color:#94a3b8;margin-top:8px;">The requested address could not be resolved by the proxy gateway.</p><a href="/" style="display:inline-block;margin-top:16px;padding:8px 18px;border-radius:8px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;">Return to Midnight</a></body></html>`);
-  }
-
-  return handleProxyRequest(decodedUrl, req, res);
-});
-
-// Intercept /scramjet/*
-app.all('/scramjet/*', (req, res) => {
-  let target = req.originalUrl.replace(/^\/scramjet\/?/, '');
-  try {
-    target = decodeURIComponent(target);
-  } catch (e) {}
-  if (!target.startsWith('http://') && !target.startsWith('https://')) {
-    target = 'https://' + target;
-  }
-  return handleProxyRequest(target, req, res);
-});
-
 // Async Chat, Moderation, Media & Shop API
 require('./routes/asyncChat').registerAsyncChatRoutes(app);
 
@@ -8402,174 +7902,12 @@ function rewriteVanillaUrl(rawRef, baseUrl, vpn, region) {
   }
 }
 
-async function handleVanillaPxy(req, res) {
-  const vpn = req.query.vpn === '1' || req.query.vpn === 'true';
-  const region = String(req.query.region || 'auto');
-  let targetUrl = decodeBase64Url(req.query.u || req.query.url || '');
-  if (!targetUrl && req.params?.[0]) {
-    targetUrl = decodeBase64Url(req.params[0]);
-  }
-  if (!targetUrl || !isSafePublicUrl(targetUrl)) {
-    return res.status(400).send('VanillaPXY: missing or invalid target URL');
-  }
-
-  try {
-    const parsed = new URL(targetUrl);
-    const reqHeaders = {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-      'Accept': req.headers['accept'] || 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-      'Accept-Language': region === 'eu' ? 'en-GB,en;q=0.9' : 'en-US,en;q=0.9',
-      'Cache-Control': 'no-cache'
-    };
-    if (!vpn) {
-      reqHeaders['Referer'] = parsed.origin + '/';
-    }
-
-    const fetchOpts = {
-      method: req.method === 'HEAD' ? 'HEAD' : (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) ? req.method : 'GET'),
-      headers: reqHeaders,
-      redirect: 'follow',
-      signal: AbortSignal.timeout(14000)
-    };
-    if (fetchOpts.method !== 'GET' && fetchOpts.method !== 'HEAD' && req.body !== undefined) {
-      if (Buffer.isBuffer(req.body) || typeof req.body === 'string') {
-        fetchOpts.body = req.body;
-      } else if (Object.keys(req.body || {}).length > 0) {
-        fetchOpts.body = new URLSearchParams(req.body).toString();
-        reqHeaders['Content-Type'] = 'application/x-www-form-urlencoded';
-      }
-    }
-
-    const upstream = await fetch(targetUrl, fetchOpts);
-    const finalUrl = upstream.url || targetUrl;
-    const ct = (upstream.headers.get('content-type') || 'application/octet-stream').toLowerCase();
-
-    res.status(upstream.status);
-    res.removeHeader('X-Frame-Options');
-    res.removeHeader('Content-Security-Policy');
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
-    res.setHeader('Referrer-Policy', 'no-referrer');
-    res.setHeader('Content-Type', upstream.headers.get('content-type') || 'application/octet-stream');
-
-    if (req.method === 'HEAD') return res.end();
-
-    if (ct.includes('text/html')) {
-      let html = await upstream.text();
-      html = html.replace(/<meta[^>]+http-equiv=["']?(?:Content-Security-Policy|X-Frame-Options)["']?[^>]*>/gi, '');
-      html = html.replace(/<base[^>]*>/gi, '');
-      html = html.replace(/\s(href|src|action)=(["'])([^"']+)\2/gi, (m, attr, q, val) => {
-        return ` ${attr}=${q}${rewriteVanillaUrl(val, finalUrl, vpn, region)}${q}`;
-      });
-      html = html.replace(/\ssrcset=(["'])([^"']+)\1/gi, (m, q, val) => {
-        const mapped = val.split(',').map(part => {
-          const pieces = part.trim().split(/\s+/);
-          if (!pieces[0]) return part;
-          pieces[0] = rewriteVanillaUrl(pieces[0], finalUrl, vpn, region);
-          return pieces.join(' ');
-        }).join(', ');
-        return ` srcset=${q}${mapped}${q}`;
-      });
-
-      const runtimeHook = `<script>(function(){var B=${JSON.stringify(finalUrl)};var V=${vpn ? '1' : '0'};var R=${JSON.stringify(region)};function b64(s){try{var bytes=new TextEncoder().encode(String(s));var bin='';for(var i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');}catch(e){return encodeURIComponent(String(s));}}function rw(u){if(!u||typeof u!=='string')return u;if(/^(#|javascript:|data:|mailto:|tel:|blob:)/i.test(u)||u.indexOf('/v?u=')===0||u.indexOf('/v?')===0)return u;try{var a=new URL(u,B).toString();if(!/^https?:/i.test(a))return u;return '/v?u='+b64(a)+(V?'&vpn=1&region='+encodeURIComponent(R):'');}catch(e){return u;}}var of=window.fetch;if(of){window.fetch=function(i,n){if(typeof i==='string')i=rw(i);else if(i&&i.url)i=new Request(rw(i.url),i);return of.call(window,i,n);};}var xo=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){var a=[].slice.call(arguments);if(typeof u==='string')a[1]=rw(u);return xo.apply(this,a);};var ow=window.open;window.open=function(u,t,f){return ow.call(window,rw(u),'_self',f);};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href');if(!h||h[0]==='#'||/^javascript:/i.test(h))return;a.setAttribute('target','_self');if(h.indexOf('/v?u=')!==0)a.setAttribute('href',rw(h));},true);})();</script>`;
-
-      if (/<head[^>]*>/i.test(html)) {
-        html = html.replace(/<head([^>]*)>/i, `<head$1>${runtimeHook}`);
-      } else {
-        html = runtimeHook + html;
-      }
-      return res.send(html);
-    }
-
-    if (ct.includes('text/css')) {
-      let cssText = await upstream.text();
-      cssText = cssText.replace(/url\((["']?)([^)"']+)\1\)/gi, (m, q, val) => {
-        return `url(${q}${rewriteVanillaUrl(val, finalUrl, vpn, region)}${q})`;
-      });
-      return res.send(cssText);
-    }
-
-    const buf = Buffer.from(await upstream.arrayBuffer());
-    return res.send(buf);
-  } catch (err) {
-    if (!res.headersSent) {
-      res.status(502).send(`VanillaPXY error: ${err.message}`);
-    }
-  }
-}
-
-app.all('/v', handleVanillaPxy);
-app.all('/v/*', handleVanillaPxy);
-
-const VM_IMG_ALLOWLIST = {
-  'freedos722.img': 'https://copy.sh/v86/images/freedos722.img',
-  'kolibri.img': 'https://copy.sh/v86/images/kolibri.img',
-  'linux4.iso': 'https://copy.sh/v86/images/linux4.iso',
-  'linux3.iso': 'https://copy.sh/v86/images/linux3.iso',
-  'windows101.img': 'https://copy.sh/v86/images/windows101.img',
-  'oberon.dsk': 'https://copy.sh/v86/images/oberon.dsk'
-};
-
-app.all('/api/vm-img/:name', async (req, res) => {
-  const name = String(req.params.name || '').trim();
-  const target = VM_IMG_ALLOWLIST[name];
-  if (!target) return res.status(404).send('Unknown VM image');
-  try {
-    const headers = {};
-    if (req.headers.range) headers['Range'] = req.headers.range;
-    const up = await fetch(target, {
-      method: req.method === 'HEAD' ? 'HEAD' : 'GET',
-      headers,
-      signal: AbortSignal.timeout(25000)
-    });
-    res.status(up.status);
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
-    res.setHeader('Cache-Control', 'public, max-age=86400');
-    for (const h of ['content-type', 'content-length', 'content-range', 'accept-ranges']) {
-      const v = up.headers.get(h);
-      if (v) res.setHeader(h, v);
-    }
-    if (req.method === 'HEAD') return res.end();
-    const buf = Buffer.from(await up.arrayBuffer());
-    res.send(buf);
-  } catch (err) {
-    if (!res.headersSent) res.status(502).send('VM image fetch failed: ' + err.message);
-  }
-});
-
-app.all('/cdn/s/*', (req, res) => {
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'no-store');
-  res.status(200).send(`<!doctype html><html><head><meta charset="utf-8"><title>Connecting...</title><style>html,body{height:100%;margin:0;background:#111;color:#e5e5e5;font:13.5px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;display:flex;align-items:center;justify-content:center;}</style></head><body><div>Starting Scramjet proxy...</div><script>(async function(){try{if('serviceWorker'in navigator){var reg=await navigator.serviceWorker.getRegistration('/');if(!reg)reg=await navigator.serviceWorker.register('/net/sw.js',{scope:'/'});try{await reg.update();}catch(e){}await navigator.serviceWorker.ready;var tries=Number(sessionStorage.getItem('sj_retry')||'0');if(tries<2){sessionStorage.setItem('sj_retry',String(tries+1));location.reload();return;}}}catch(e){}document.body.innerHTML='<div>Switch proxy toggle to Rammerhead or reload to continue.</div>';})();</script></body></html>`);
-});
-
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Create HTTP server integrating Bare Server
-const server = http.createServer();
-
-server.on('request', (req, res) => {
-  if (bare.shouldRoute(req)) {
-    bare.routeRequest(req, res);
-  } else if (bareNet.shouldRoute(req)) {
-    bareNet.routeRequest(req, res);
-  } else {
-    app(req, res);
-  }
-});
-
-server.on('upgrade', (req, socket, head) => {
-  if (bare.shouldRoute(req)) {
-    bare.routeUpgrade(req, socket, head);
-  } else if (bareNet.shouldRoute(req)) {
-    bareNet.routeUpgrade(req, socket, head);
-  } else {
-    socket.end();
-  }
-});
+// Create HTTP server
+const server = http.createServer(app);
 
 if (require.main === module) {
   server.listen(PORT, () => {

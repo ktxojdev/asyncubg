@@ -4,7 +4,6 @@ import {
   Clock, Film, Heart, Info, ListVideo, Play, Search, Star, X
 } from 'lucide-react';
 import { api } from '../lib/api';
-import { encodeWithEngine } from '../lib/proxy';
 import { useApp } from '../context/AppContext';
 import YouTubeSection from '../components/YouTubeSection';
 
@@ -220,24 +219,8 @@ export default function MoviesView() {
       return;
     }
     const raw = buildStreamUrl(provider, player.type, player.id, player.season, player.ep);
-    if (provider === 'tako') {
-      setResolvedSrc(raw);
-      setResolvingEmbed(false);
-      return;
-    }
-    let cancelled = false;
-    setResolvingEmbed(true);
-    encodeWithEngine(raw, 'vanilla')
-      .then(url => {
-        if (!cancelled) setResolvedSrc(url || raw);
-      })
-      .catch(() => {
-        if (!cancelled) setResolvedSrc(raw);
-      })
-      .finally(() => {
-        if (!cancelled) setResolvingEmbed(false);
-      });
-    return () => { cancelled = true; };
+    setResolvedSrc(raw);
+    setResolvingEmbed(false);
   }, [player, provider]);
 
   useEffect(() => {

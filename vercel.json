@@ -10,14 +10,6 @@
       ]
     },
     {
-      "source": "/firefox-vm/(.*)",
-      "headers": [
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
-        { "key": "Cross-Origin-Embedder-Policy", "value": "credentialless" },
-        { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" }
-      ]
-    },
-    {
       "source": "/blox/(.*)",
       "headers": [
         { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
@@ -40,14 +32,6 @@
     {
       "source": "/blox/(.*)",
       "destination": "https://webblox-server-production.up.railway.app/blox/$1"
-    },
-    {
-      "source": "/wasmrip",
-      "destination": "https://wasm.rip/"
-    },
-    {
-      "source": "/wasmrip/(.*)",
-      "destination": "https://wasm.rip/$1"
     },
     {
       "source": "/api/(.*)",
@@ -98,14 +82,6 @@
       "destination": "/api/index.js?__rewrite_path=/bn/$1"
     },
     {
-      "source": "/firefox-vm",
-      "destination": "/public/firefox-vm/index.html"
-    },
-    {
-      "source": "/firefox-vm/(.*)",
-      "destination": "/public/firefox-vm/$1"
-    },
-    {
       "source": "/app",
       "destination": "/app-dist/index.html"
     },
@@ -116,38 +92,6 @@
     {
       "source": "/workspace.html",
       "destination": "/app-dist/index.html"
-    },
-    {
-      "source": "/net/transport",
-      "destination": "/api/index.js?__rewrite_path=/net/transport/"
-    },
-    {
-      "source": "/net/transport/(.*)",
-      "destination": "/api/index.js?__rewrite_path=/net/transport/$1"
-    },
-    {
-      "source": "/bare",
-      "destination": "/api/index.js?__rewrite_path=/bare/"
-    },
-    {
-      "source": "/bare/(.*)",
-      "destination": "/api/index.js?__rewrite_path=/bare/$1"
-    },
-    {
-      "source": "/cdn/s/(.*)",
-      "destination": "/api/index.js?__rewrite_path=/cdn/s/$1"
-    },
-    {
-      "source": "/v",
-      "destination": "/api/index.js?__rewrite_path=/v"
-    },
-    {
-      "source": "/v/(.*)",
-      "destination": "/api/index.js?__rewrite_path=/v/$1"
-    },
-    {
-      "source": "/api/vm-img/(.*)",
-      "destination": "/api/index.js?__rewrite_path=/api/vm-img/$1"
     },
     {
       "source": "/(.*)",
