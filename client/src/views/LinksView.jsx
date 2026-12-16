@@ -72,7 +72,7 @@ export default function LinksView() {
       <div className="page-head">
         <div>
           <h1 className="serif">Lessons</h1>
-          <p>Fresh verified Vercel, Cloudflare, Netlify, GitHub, DuckDNS &amp; FreeDNS mirrors, domain scanner, and cloaked launch.</p>
+          <p>Fresh verified Vercel, Cloudflare, Cloud Workstations, Netlify, GitHub, DuckDNS &amp; FreeDNS mirrors, domain scanner, and cloaked launch.</p>
         </div>
       </div>
 
