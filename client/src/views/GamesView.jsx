@@ -85,7 +85,7 @@ export default function GamesView() {
     <div className="page page--wide view-wrap">
       <div className="page-head" style={{ marginBottom: 16 }}>
         <div>
-          <h1 className="serif">Games</h1>
+          <h1 className="serif">Books</h1>
           <p>
             {tab === 'cloud'
               ? `${cloudFiltered.length} Astra games ready`

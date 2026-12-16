@@ -161,7 +161,7 @@ export default function MusicView() {
       <div className="mus-layout">
         <aside className="mus-side">
           <div style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--ink3)', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '4px 6px' }}>
-            Music
+            Quizzes
           </div>
           {[
             { id: 'home', label: 'For You', Icon: Sparkles },
@@ -186,7 +186,7 @@ export default function MusicView() {
         <div className="mus-main">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 14 }}>
             <h1 className="serif" style={{ fontSize: 28, margin: 0 }}>
-              {tab === 'soundcloud' ? 'SoundCloud' : 'Music'}
+              {tab === 'soundcloud' ? 'SoundCloud' : 'Quizzes'}
             </h1>
             <form className="search-box" style={{ width: 'min(320px, 100%)' }} onSubmit={handleSearch}>
               <Search size={15} />

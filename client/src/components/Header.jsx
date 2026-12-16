@@ -6,12 +6,12 @@ import { useApp } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
 
 const NAV_ITEMS = [
-  { id: 'games', label: 'Games', Icon: Gamepad2 },
-  { id: 'music', label: 'Music', Icon: Music },
-  { id: 'movies', label: 'Movies', Icon: Film },
-  { id: 'ai', label: 'AI', Icon: Sparkles },
-  { id: 'vm', label: 'VMs', Icon: Monitor },
-  { id: 'links', label: 'Links', Icon: Link2 },
+  { id: 'games', label: 'Books', Icon: Gamepad2 },
+  { id: 'music', label: 'Quizzes', Icon: Music },
+  { id: 'movies', label: 'Flashcards', Icon: Film },
+  { id: 'ai', label: 'Tutor', Icon: Sparkles },
+  { id: 'vm', label: 'Archives', Icon: Monitor },
+  { id: 'links', label: 'Lessons', Icon: Link2 },
   { id: 'settings', label: 'Settings', Icon: Settings }
 ];
 

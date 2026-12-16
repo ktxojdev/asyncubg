@@ -8,12 +8,12 @@ const AppContext = createContext(null);
 
 export const VIEW_TITLES = {
   home: 'Home',
-  games: 'Games',
-  music: 'Music',
-  movies: 'Movies & TV',
-  ai: 'AI',
-  vm: 'VMs',
-  links: 'Links',
+  games: 'Books',
+  music: 'Quizzes',
+  movies: 'Flashcards',
+  ai: 'Tutor',
+  vm: 'Archives',
+  links: 'Lessons',
   settings: 'Settings',
   profile: 'Profile',
   plus: 'Async+'

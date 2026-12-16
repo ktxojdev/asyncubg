@@ -320,7 +320,7 @@ export default function VmView() {
     <div className="page page--wide view-wrap">
       <div className="page-head">
         <div>
-          <h1 className="serif">VMs</h1>
+          <h1 className="serif">Archives</h1>
           <p>Boot real operating systems and sandboxed runtimes right inside your browser.</p>
         </div>
       </div>

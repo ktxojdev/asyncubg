@@ -560,7 +560,7 @@ export default function MoviesView() {
     <div className="page page--wide view-wrap">
       <div className="page-head">
         <div>
-          <h1 className="serif">{tab === 'youtube' ? 'YouTube' : 'Movies & TV'}</h1>
+          <h1 className="serif">{tab === 'youtube' ? 'YouTube' : 'Flashcards'}</h1>
         </div>
         <div className="page-head__actions">
           <div className="seg">
