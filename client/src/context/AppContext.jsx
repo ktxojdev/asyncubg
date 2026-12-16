@@ -13,7 +13,8 @@ export const VIEW_TITLES = {
   movies: 'Movies & TV',
   ai: 'AI',
   settings: 'Settings',
-  profile: 'Profile'
+  profile: 'Profile',
+  owner: 'Owner Panel'
 };
 
 export function AppProvider({ children }) {

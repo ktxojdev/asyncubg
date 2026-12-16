@@ -62,9 +62,9 @@ export default function Header() {
           {isOwnerUser(user) && (
             <button
               type="button"
-              className="pill-btn"
+              className={`pill-btn${view === 'owner' ? ' on' : ''}`}
               style={{ width: '100%', justifyContent: 'flex-start', gap: 8 }}
-              onClick={() => window.dispatchEvent(new CustomEvent('async-open-owner-panel'))}
+              onClick={() => navigate('owner')}
               title="Owner Live Control Panel (Ctrl+Shift+O)"
             >
               <Radio size={14} strokeWidth={1.6} />
@@ -122,12 +122,12 @@ export default function Header() {
         <div className="topbar__right">
           {isOwnerUser(user) && (
             <button
-              className="pill-btn"
+              className={`pill-btn${view === 'owner' ? ' on' : ''}`}
               type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent('async-open-owner-panel'))}
+              onClick={() => navigate('owner')}
               title="Owner Live Control Panel (Ctrl+Shift+O)"
               aria-label="Owner Live Control Panel"
-              style={{ gap: 6, borderColor: 'rgba(34, 197, 94, 0.35)', background: 'rgba(34, 197, 94, 0.1)' }}
+              style={{ gap: 6, borderColor: 'rgba(34, 197, 94, 0.35)', background: 'rgba(34, 197, 94, 0.12)' }}
             >
               <span className="owner-visitor-dot" />
               <span>Live</span>

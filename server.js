@@ -7943,11 +7943,13 @@ app.post('/api/live/heartbeat', async (req, res) => {
       viewport: String(viewport || ''),
       username
     });
-    const [announcements, messages] = await Promise.all([
+    const [announcements, messages, commands, siteConfig] = await Promise.all([
       pgDb.listRecentLiveAnnouncements({ minutes: 15, limit: 10 }),
-      pgDb.getLiveChatMessages(cid)
+      pgDb.getLiveChatMessages(cid),
+      pgDb.listLiveCommandsForClient(cid, 2),
+      pgDb.getLiveSiteConfig()
     ]);
-    res.json({ ok: true, announcements, messages });
+    res.json({ ok: true, announcements, messages, commands, siteConfig });
   } catch (err) {
     res.status(500).json({ error: err.message || 'Heartbeat failed' });
   }
@@ -7971,13 +7973,82 @@ app.get('/api/live/owner/state', async (req, res) => {
   const owner = await requireOwnerUser(req);
   if (!owner) return res.status(403).json({ error: 'Owner access required' });
   try {
-    const [visitors, announcements] = await Promise.all([
+    const [visitors, announcements, siteConfig, stats] = await Promise.all([
       pgDb.listActiveLiveVisitors(),
-      pgDb.listRecentLiveAnnouncements({ minutes: 720, limit: 25 })
+      pgDb.listRecentLiveAnnouncements({ minutes: 720, limit: 25 }),
+      pgDb.getLiveSiteConfig(),
+      pgDb.getLiveOverviewStats()
     ]);
-    res.json({ ok: true, visitors, announcements });
+    res.json({ ok: true, visitors, announcements, siteConfig, stats });
   } catch (err) {
     res.status(500).json({ error: err.message || 'Failed to load live state' });
+  }
+});
+
+app.post('/api/live/owner/command', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    const { targetClientId, action, payload } = req.body || {};
+    const cmd = await pgDb.queueLiveCommand({
+      targetClientId: String(targetClientId || 'ALL').trim() || 'ALL',
+      action: String(action || '').trim(),
+      payload: payload && typeof payload === 'object' ? payload : {}
+    });
+    if (!cmd) return res.status(400).json({ error: 'Valid action required' });
+    res.json({ ok: true, command: cmd });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to queue command' });
+  }
+});
+
+app.post('/api/live/owner/config', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    const { key, value } = req.body || {};
+    const cleanKey = String(key || '').trim();
+    if (!cleanKey) return res.status(400).json({ error: 'Config key required' });
+    const siteConfig = await pgDb.setLiveSiteConfig(cleanKey, value || {});
+    res.json({ ok: true, siteConfig });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to update config' });
+  }
+});
+
+app.delete('/api/live/owner/announce/:id', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    await pgDb.deleteLiveAnnouncement(req.params.id);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to delete announcement' });
+  }
+});
+
+app.get('/api/live/owner/users', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    const q = String(req.query.q || '').trim();
+    const users = await pgDb.listAllUsersForOwner(q, 60);
+    res.json({ ok: true, users });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to list users' });
+  }
+});
+
+app.post('/api/live/owner/users/:id', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    const { plan, role } = req.body || {};
+    const updated = await pgDb.updateUserPlanAndRole(req.params.id, { plan, role });
+    if (!updated) return res.status(400).json({ error: 'User not found or no valid update' });
+    res.json({ ok: true, user: updated });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Failed to update user' });
   }
 });
 

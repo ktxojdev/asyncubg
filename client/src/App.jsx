@@ -19,6 +19,7 @@ import MoviesView from './views/MoviesView';
 import AiView from './views/AiView';
 import ProfileView from './views/ProfileView';
 import SettingsView from './views/SettingsView';
+import OwnerPanelView from './views/OwnerPanelView';
 
 function Shell() {
   const { view, navMode, theme, themeVariant } = useApp();
@@ -35,6 +36,7 @@ function Shell() {
       case 'ai': return <AiView />;
       case 'profile': return <ProfileView />;
       case 'settings': return <SettingsView />;
+      case 'owner': return <OwnerPanelView />;
       case 'home':
       default: return <HomeView />;
     }
