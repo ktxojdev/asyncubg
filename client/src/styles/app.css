@@ -1788,25 +1788,12 @@ html[data-theme="light"] .dd-item.on { background: rgba(15, 23, 42, 0.10); }
   align-items: stretch;
   gap: 16px;
   width: max-content;
-  animation: reviewsMarquee 32s linear infinite;
+  animation: reviewsMarquee 26s linear infinite;
   will-change: transform;
-}
-.reviews-carousel:hover .reviews-track {
-  animation-play-state: paused;
 }
 @keyframes reviewsMarquee {
   from { transform: translateX(0); }
   to { transform: translateX(calc(-50% - 8px)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reviews-carousel {
-    overflow-x: auto;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-  .reviews-track {
-    animation: none;
-  }
 }
 .rev-card {
   width: 310px;

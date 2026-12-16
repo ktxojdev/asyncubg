@@ -5587,6 +5587,59 @@ app.get('/api/music/feed', async (req, res) => {
   return res.json(payload);
 });
 
+app.get('/api/music/soundcloud/search', async (req, res) => {
+  const q = String(req.query.q || 'top hip hop pop hits').trim();
+  const cacheKey = `sc_search_${q.toLowerCase()}`;
+  if (musicCache.has(cacheKey)) {
+    return res.json(musicCache.get(cacheKey));
+  }
+  try {
+    const searchRes = await fetch(`https://soundcloud.com/search/sounds?q=${encodeURIComponent(q)}`, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+      signal: AbortSignal.timeout(8000)
+    });
+    const html = searchRes.ok ? await searchRes.text() : '';
+    const skipPrefix = /^\/(search|discover|charts|upload|pro|you|terms|pages|popular|stations|people|tags|settings|messages)\b/i;
+    const paths = [...new Set(
+      [...html.matchAll(/href="(\/[a-zA-Z0-9_-]+\/[a-zA-Z0-9_-]+)"/g)]
+        .map(m => m[1])
+        .filter(p => !skipPrefix.test(p))
+    )].slice(0, 12);
+
+    const resolved = await Promise.all(paths.map(async (p) => {
+      const trackUrl = `https://soundcloud.com${p}`;
+      try {
+        const oe = await fetch(`https://soundcloud.com/oembed?format=json&url=${encodeURIComponent(trackUrl)}`, {
+          signal: AbortSignal.timeout(6000)
+        });
+        if (!oe.ok) return null;
+        const j = await oe.json();
+        const rawTitle = String(j.title || p.split('/').pop() || 'SoundCloud Track').trim();
+        const author = String(j.author_name || p.split('/')[1] || 'SoundCloud').trim();
+        const cleanTitle = rawTitle.replace(new RegExp(`\\s+by\\s+${author.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i'), '').trim();
+        return {
+          id: `sc_${Buffer.from(p).toString('base64url').slice(0, 24)}`,
+          source: 'soundcloud',
+          title: cleanTitle || rawTitle,
+          artist: author,
+          thumbnail: j.thumbnail_url || '',
+          url: trackUrl,
+          embedUrl: `https://w.soundcloud.com/player/?url=${encodeURIComponent(trackUrl)}&color=%237dd3fc&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`
+        };
+      } catch {
+        return null;
+      }
+    }));
+
+    const tracks = resolved.filter(Boolean);
+    const out = { query: q, tracks };
+    if (tracks.length > 0) musicCache.set(cacheKey, out);
+    return res.json(out);
+  } catch (err) {
+    return res.status(500).json({ error: err.message, tracks: [] });
+  }
+});
+
 // Featured Artists directory for the Artists tab
 const FEATURED_ARTISTS_SEED = [
   'The Weeknd', 'Kendrick Lamar', 'Travis Scott', 'Billie Eilish',
