@@ -131,8 +131,8 @@ export default function LinksView() {
                 <input className="input" type="number" min={1} max={8} value={count} onChange={e => setCount(Math.max(1, Math.min(8, Number(e.target.value) || 1)))} />
               </div>
               <div style={{ flex: 2 }}>
-                <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--ink2)', marginBottom: 5 }}>Custom Domain (Optional)</label>
-                <input className="input" type="text" placeholder="example.com" value={byod} onChange={e => setByod(e.target.value)} />
+                <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: 'var(--ink2)', marginBottom: 5 }}>Custom Domain / Cloud Workstations (Optional)</label>
+                <input className="input" type="text" placeholder="workspace.cluster.cloudworkstations.dev" value={byod} onChange={e => setByod(e.target.value)} />
               </div>
             </div>
           </div>

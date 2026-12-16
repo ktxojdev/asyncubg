@@ -3088,8 +3088,13 @@ async function generateSyncedLinks({ filters = ['GoGuardian'], count = 1, byodDo
     let cleanDomain = byodDomain.trim().replace(/\s+/g, '');
     if (!/^https?:\/\//i.test(cleanDomain)) cleanDomain = 'https://' + cleanDomain;
     const check = await probeUrl(cleanDomain);
+    let hostname = '';
+    try { hostname = new URL(cleanDomain).hostname.toLowerCase(); } catch {}
+    const isCloudWorkstations = hostname === 'cloudworkstations.dev' ||
+      hostname.endsWith('.cloudworkstations.dev');
+    const provider = isCloudWorkstations ? 'Cloud Workstations' : 'BYOD';
     results.push({
-      provider: 'BYOD',
+      provider,
       url: cleanDomain,
       status: check.reachable ? 'unblocked' : 'unreachable',
       latency: check.latency,
@@ -3128,7 +3133,6 @@ async function generateSyncedLinks({ filters = ['GoGuardian'], count = 1, byodDo
   const STATIC_MIRROR_FILES = {
     'cloudflare-mirrors.json': () => require('./cloudflare-mirrors.json'),
     'cloudflare-pages-mirrors.json': () => require('./cloudflare-pages-mirrors.json'),
-    'cloudworkstations-mirrors.json': () => require('./cloudworkstations-mirrors.json'),
     'netlify-mirrors.json': () => require('./netlify-mirrors.json'),
     'github-mirrors.json': () => require('./github-mirrors.json'),
     'vercel-mirrors.json': () => require('./vercel-mirrors.json')
@@ -3155,7 +3159,6 @@ async function generateSyncedLinks({ filters = ['GoGuardian'], count = 1, byodDo
 
   loadJsonMirrors('cloudflare-mirrors.json', 'Cloudflare Workers', '/app');
   loadJsonMirrors('cloudflare-pages-mirrors.json', 'Cloudflare Pages', '/app');
-  loadJsonMirrors('cloudworkstations-mirrors.json', 'Cloud Workstations', '/');
   loadJsonMirrors('netlify-mirrors.json', 'Netlify', '/app');
   loadJsonMirrors('github-mirrors.json', 'GitHub Pages', '/');
   loadJsonMirrors('vercel-mirrors.json', 'Vercel Edge', '/app');
