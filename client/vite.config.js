@@ -16,6 +16,7 @@ export default defineConfig({
       '/cloud': 'http://localhost:3000',
       '/cloud-covers': 'http://localhost:3000',
       '/games': 'http://localhost:3000',
+      '/krillion-proxy': 'http://localhost:3000',
       '/ugs-files': 'http://localhost:3000',
       '/net': 'http://localhost:3000',
       '/blox': 'http://localhost:3000',

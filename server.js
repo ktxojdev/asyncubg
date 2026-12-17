@@ -10,6 +10,7 @@ const forge = require('node-forge');
 const { execFile } = require('child_process');
 const { Readable } = require('stream');
 const pgDb = require('./lib/db');
+const krillionProxy = require('./routes/krillionProxy');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -60,6 +61,8 @@ app.use(express.json({
   verify: (req, _res, buf) => { req.rawBody = buf; }
 }));
 app.use(express.urlencoded({ extended: true }));
+
+app.all(['/krillion-proxy', '/krillion-proxy/*'], krillionProxy);
 
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, 'public')));
