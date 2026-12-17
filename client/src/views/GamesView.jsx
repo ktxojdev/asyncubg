@@ -8,8 +8,8 @@ const KRILLION_GAME = {
   name: 'Krillion',
   group: 'Async',
   provider: 'Async',
-  image: '/games/krillion/banner.png',
-  launch_url: '/games/krillion/index.html'
+  image: 'https://scout.wgimager.com/f_webp/w_420/q_90/https://agaronline.io/data/image/game/Krillion-3.png',
+  launch_url: '/krillion-proxy/'
 };
 
 export default function GamesView() {
