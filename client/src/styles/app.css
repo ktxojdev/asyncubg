@@ -2909,8 +2909,11 @@ html[data-theme="light"] .dd-item.on { background: rgba(15, 23, 42, 0.10); }
 .krillion-banner-img {
   display: block;
   width: 100%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
   margin-bottom: 16px;
-  border-radius: 18px;
+  border-radius: 22px;
   overflow: hidden;
   border: 1px solid rgba(77, 227, 255, 0.28);
   box-shadow: 0 18px 46px rgba(2, 5, 11, 0.5);
