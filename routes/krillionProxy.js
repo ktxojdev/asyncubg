@@ -13,11 +13,17 @@ const HOP_BY_HOP_HEADERS = new Set([
   'upgrade'
 ]);
 
-function rewritePaths(content) {
-  return content
-    .replace(/(["'`])\/(?!\/|krillion-proxy(?:\/|["'`]))/g, `$1${PREFIX}/`)
+function rewritePaths(content, contentType) {
+  let rewritten = content
+    .replace(/(["'`])\/(?!\/|krillion-proxy\/|["'`\s])/g, `$1${PREFIX}/`)
     .replace(/\burl\((\s*)\/(?!\/|krillion-proxy\/)/gi, `url($1${PREFIX}/`)
     .replace(/(["'`])https?:\/\/(?:www\.)?krillion\.io(\/[^"'`]*)?/gi, `$1${PREFIX}$2`);
+
+  if (contentType.includes('text/html')) {
+    rewritten = rewritten.replace(/(\b(?:href|src|action|poster)\s*=\s*)(["'])\/(?=\2)/gi, `$1$2${PREFIX}/`);
+  }
+
+  return rewritten;
 }
 
 function rewriteLocation(location, requestUrl) {
@@ -103,7 +109,7 @@ module.exports = async function krillionProxy(req, res) {
     const contentType = String(upstream.headers.get('content-type') || '').toLowerCase();
     if (/(^text\/|javascript|\/json|\+json|xml|manifest)/.test(contentType)) {
       const content = Buffer.from(await upstream.arrayBuffer()).toString('utf8');
-      return res.send(rewritePaths(content));
+      return res.send(rewritePaths(content, contentType));
     }
 
     const stream = Readable.fromWeb(upstream.body);
