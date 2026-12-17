@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
-  ArrowLeft, Bell, BellRing, LogIn, MessageSquare, Play,
+  ArrowLeft, Bell, BellRing, MessageSquare, Play,
   Search, Send, ThumbsUp, Trash2, Tv, UserCheck, Users
 } from 'lucide-react';
 import { api } from '../lib/api';
-import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
 
 const TOPICS = [
@@ -15,8 +14,21 @@ const TOPICS = [
   { id: 'subs', label: 'Subscriptions' }
 ];
 
+function getVisitorIdentity() {
+  try {
+    let cid = localStorage.getItem('async_live_cid') || '';
+    if (!cid) {
+      cid = 'cid_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      localStorage.setItem('async_live_cid', cid);
+    }
+    const name = String(localStorage.getItem('async_visitor_name') || '').trim();
+    return { cid, name };
+  } catch {
+    return { cid: '', name: '' };
+  }
+}
+
 export default function YouTubeSection() {
-  const { user } = useAuth();
   const { showToast } = useApp();
 
   const [topic, setTopic] = useState('trending');
@@ -27,6 +39,7 @@ export default function YouTubeSection() {
   const [loading, setLoading] = useState(true);
 
   const [activeVideo, setActiveVideo] = useState(null);
+  const [videoInfo, setVideoInfo] = useState(null);
   const [social, setSocial] = useState({
     likesCount: 0,
     userLiked: false,
@@ -42,6 +55,8 @@ export default function YouTubeSection() {
   const [activeChannel, setActiveChannel] = useState(null);
   const [channelLoading, setChannelLoading] = useState(false);
 
+  const { cid: clientId, name: visitorName } = getVisitorIdentity();
+
   const loadFeed = useCallback(async (nextTopic = 'trending', customQ = '') => {
     setLoading(true);
     try {
@@ -50,11 +65,6 @@ export default function YouTubeSection() {
         setVideos(d.videos || []);
         setChannels(d.channels || []);
       } else if (nextTopic === 'subs') {
-        if (!user) {
-          setSubscriptions([]);
-          setLoading(false);
-          return;
-        }
         const d = await api('/api/youtube/subscriptions');
         setSubscriptions(d.subscriptions || []);
       } else if (nextTopic === 'trending') {
@@ -72,7 +82,7 @@ export default function YouTubeSection() {
     } finally {
       setLoading(false);
     }
-  }, [user]);
+  }, []);
 
   useEffect(() => {
     loadFeed(topic);
@@ -95,13 +105,19 @@ export default function YouTubeSection() {
   }, []);
 
   useEffect(() => {
-    if (activeVideo?.id) {
-      fetchSocial(activeVideo.id, activeVideo.channelId || '');
+    if (!activeVideo?.id) {
+      setVideoInfo(null);
+      return;
     }
-  }, [activeVideo, user?.id, fetchSocial]);
+    fetchSocial(activeVideo.id, activeVideo.channelId || '');
+    api(`/api/youtube/video/${encodeURIComponent(activeVideo.id)}/info`)
+      .then(d => setVideoInfo(d || null))
+      .catch(() => setVideoInfo(null));
+  }, [activeVideo, fetchSocial]);
 
   const openVideo = (vid) => {
     setActiveChannel(null);
+    setVideoInfo(null);
     setActiveVideo(vid);
     setCommentText('');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -113,7 +129,7 @@ export default function YouTubeSection() {
     setChannelLoading(true);
     setActiveChannel({
       id: channelId,
-      title: fallbackName || 'YouTube Channel',
+      title: fallbackName || 'AsyncTube Channel',
       avatar: fallbackAvatar || '',
       banner: '',
       description: '',
@@ -126,7 +142,7 @@ export default function YouTubeSection() {
       ]);
       setActiveChannel({
         id: chData.id || channelId,
-        title: chData.title || fallbackName || 'YouTube Channel',
+        title: chData.title || fallbackName || 'AsyncTube Channel',
         avatar: chData.avatar || fallbackAvatar || '',
         banner: chData.banner || '',
         description: chData.description || '',
@@ -144,12 +160,7 @@ export default function YouTubeSection() {
     }
   };
 
-  const requireSignIn = (actionLabel) => {
-    showToast(`Accounts are disabled on Async (${actionLabel})`);
-  };
-
   const handleToggleLike = async () => {
-    if (!user) return requireSignIn('like videos');
     if (!activeVideo?.id || socialBusy) return;
     setSocialBusy(true);
     try {
@@ -163,7 +174,6 @@ export default function YouTubeSection() {
   };
 
   const handleToggleReaction = async (emoji) => {
-    if (!user) return requireSignIn('react to videos');
     if (!activeVideo?.id || socialBusy) return;
     setSocialBusy(true);
     try {
@@ -182,7 +192,6 @@ export default function YouTubeSection() {
   };
 
   const handleToggleSubscribe = async (channelId, channelName, channelAvatar) => {
-    if (!user) return requireSignIn('subscribe to channels');
     if (!channelId || socialBusy) return;
     setSocialBusy(true);
     try {
@@ -205,7 +214,6 @@ export default function YouTubeSection() {
 
   const handlePostComment = async (e) => {
     e.preventDefault();
-    if (!user) return requireSignIn('post comments');
     const clean = commentText.trim();
     if (!clean || !activeVideo?.id || commentBusy) return;
     setCommentBusy(true);
@@ -226,7 +234,7 @@ export default function YouTubeSection() {
   };
 
   const handleDeleteComment = async (commentId) => {
-    if (!user || !activeVideo?.id) return;
+    if (!activeVideo?.id) return;
     try {
       await api(`/api/youtube/video/${encodeURIComponent(activeVideo.id)}/comments/${encodeURIComponent(commentId)}`, {
         method: 'DELETE'
@@ -251,10 +259,10 @@ export default function YouTubeSection() {
     }
   };
 
-  // ==================== VIDEO WATCH VIEW (STANDARD OFFICIAL EMBED + ASYNC SOCIAL) ====================
+  // ==================== VIDEO WATCH VIEW (INNERTUBE METADATA + ASYNCTUBE SOCIAL) ====================
   if (activeVideo) {
-    const channelId = activeVideo.channelId || '';
-    const channelName = activeVideo.channelTitle || 'YouTube Channel';
+    const channelId = activeVideo.channelId || videoInfo?.channelId || '';
+    const channelName = activeVideo.channelTitle || videoInfo?.author || 'AsyncTube Channel';
     const channelAvatar = activeVideo.channelAvatar || '';
     const embedSrc = `https://www.youtube.com/embed/${encodeURIComponent(activeVideo.id)}?autoplay=1&rel=0&modestbranding=1`;
 
@@ -262,9 +270,8 @@ export default function YouTubeSection() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap' }}>
           <button type="button" className="btn btn--sm" onClick={() => setActiveVideo(null)}>
-            <ArrowLeft size={14} /> Back to YouTube
+            <ArrowLeft size={14} /> Back to AsyncTube
           </button>
-          <span className="badge" style={{ fontSize: 11.5 }}>Official YouTube Embed · Async Social Sync</span>
         </div>
 
         <div className="yt-player-frame">
@@ -278,7 +285,7 @@ export default function YouTubeSection() {
         </div>
 
         <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <h2 className="serif" style={{ margin: 0, fontSize: 22, lineHeight: 1.3 }}>{activeVideo.title}</h2>
+          <h2 className="serif" style={{ margin: 0, fontSize: 22, lineHeight: 1.3 }}>{videoInfo?.title || activeVideo.title}</h2>
 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -296,7 +303,7 @@ export default function YouTubeSection() {
                 <div style={{ textAlign: 'left' }}>
                   <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink)' }}>{channelName}</div>
                   <div style={{ fontSize: 11.5, color: 'var(--ink3)' }}>
-                    {social.channelSubCount} Async subscriber{social.channelSubCount === 1 ? '' : 's'}
+                    {social.channelSubCount} subscriber{social.channelSubCount === 1 ? '' : 's'}
                     {activeVideo.views ? ` · ${activeVideo.views}` : ''}
                   </div>
                 </div>
@@ -340,27 +347,31 @@ export default function YouTubeSection() {
             </div>
           </div>
 
+          {videoInfo?.shortDescription && (
+            <p style={{ margin: 0, fontSize: 13, color: 'var(--ink2)', lineHeight: 1.5, whiteSpace: 'pre-line', maxHeight: 110, overflowY: 'auto' }}>
+              {videoInfo.shortDescription.slice(0, 420)}{videoInfo.shortDescription.length > 420 ? '...' : ''}
+            </p>
+          )}
+
           <div style={{ borderTop: '1px solid var(--line)', paddingTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <MessageSquare size={16} style={{ color: 'var(--brand)' }} />
               <strong style={{ fontSize: 14.5 }}>{(social.comments || []).length} Comments</strong>
             </div>
 
-            {user ? (
-              <form onSubmit={handlePostComment} style={{ display: 'flex', gap: 8 }}>
-                <input
-                  className="input"
-                  type="text"
-                  maxLength={500}
-                  placeholder="Write a comment as your Async account..."
-                  value={commentText}
-                  onChange={e => setCommentText(e.target.value)}
-                />
-                <button type="submit" className="btn btn--brand" disabled={commentBusy || !commentText.trim()}>
-                  <Send size={14} /> Post
-                </button>
-              </form>
-            ) : null}
+            <form onSubmit={handlePostComment} style={{ display: 'flex', gap: 8 }}>
+              <input
+                className="input"
+                type="text"
+                maxLength={500}
+                placeholder={visitorName ? `Write a comment as ${visitorName}...` : 'Write a comment...'}
+                value={commentText}
+                onChange={e => setCommentText(e.target.value)}
+              />
+              <button type="submit" className="btn btn--brand" disabled={commentBusy || !commentText.trim()}>
+                <Send size={14} /> Post
+              </button>
+            </form>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {(social.comments || []).length === 0 ? (
@@ -385,7 +396,7 @@ export default function YouTubeSection() {
                             {c.createdAt ? new Date(c.createdAt).toLocaleDateString() : ''}
                           </span>
                         </div>
-                        {user?.id === c.userId && (
+                        {clientId && c.userId === clientId && (
                           <button
                             type="button"
                             className="ibtn"
@@ -415,7 +426,7 @@ export default function YouTubeSection() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div>
           <button type="button" className="btn btn--sm" onClick={() => setActiveChannel(null)}>
-            <ArrowLeft size={14} /> Back to YouTube
+            <ArrowLeft size={14} /> Back to AsyncTube
           </button>
         </div>
 
@@ -435,7 +446,7 @@ export default function YouTubeSection() {
               <div style={{ minWidth: 0 }}>
                 <h2 className="serif" style={{ margin: 0, fontSize: 24 }}>{activeChannel.title}</h2>
                 <div style={{ fontSize: 12.5, color: 'var(--ink2)', marginTop: 2 }}>
-                  {social.channelSubCount} Async subscriber{social.channelSubCount === 1 ? '' : 's'}
+                  {social.channelSubCount} subscriber{social.channelSubCount === 1 ? '' : 's'}
                 </div>
                 {activeChannel.description && (
                   <p style={{ margin: '6px 0 0', fontSize: 12.5, color: 'var(--ink3)', maxWidth: 680 }}>
@@ -478,7 +489,7 @@ export default function YouTubeSection() {
     );
   }
 
-  // ==================== YOUTUBE BROWSE & SUBSCRIPTIONS FEED ====================
+  // ==================== ASYNCTUBE BROWSE & SUBSCRIPTIONS FEED ====================
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
@@ -501,7 +512,7 @@ export default function YouTubeSection() {
           <Search size={14} />
           <input
             type="search"
-            placeholder="Search YouTube videos or channels..."
+            placeholder="Search AsyncTube videos or channels..."
             value={searchInput}
             onChange={e => setSearchInput(e.target.value)}
           />
@@ -509,13 +520,7 @@ export default function YouTubeSection() {
       </div>
 
       {topic === 'subs' ? (
-        !user ? (
-          <div className="card" style={{ padding: 40, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
-            <Users size={28} style={{ color: 'var(--brand)' }} />
-            <strong style={{ fontSize: 16 }}>Subscriptions unavailable</strong>
-            <span style={{ fontSize: 13, color: 'var(--ink2)' }}>Accounts are currently turned off on Async.</span>
-          </div>
-        ) : subscriptions.length === 0 ? (
+        subscriptions.length === 0 ? (
           <div className="card" style={{ padding: 40, textAlign: 'center', color: 'var(--ink2)' }}>
             <Tv size={28} style={{ color: 'var(--brand)', marginBottom: 8 }} />
             <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--ink)' }}>No subscriptions yet</div>
@@ -547,7 +552,7 @@ export default function YouTubeSection() {
           </div>
         )
       ) : loading ? (
-        <div className="card" style={{ padding: 42, textAlign: 'center', color: 'var(--ink2)' }}>Loading YouTube feed...</div>
+        <div className="card" style={{ padding: 42, textAlign: 'center', color: 'var(--ink2)' }}>Loading AsyncTube feed...</div>
       ) : videos.length === 0 ? (
         <div className="card" style={{ padding: 42, textAlign: 'center', color: 'var(--ink2)' }}>No videos matched your search.</div>
       ) : (
@@ -589,7 +594,7 @@ export default function YouTubeSection() {
                         openChannel(v.channelId, v.channelTitle, v.channelAvatar);
                       }}
                     >
-                      {v.channelTitle || 'YouTube'}
+                      {v.channelTitle || 'AsyncTube'}
                     </button>
                     <span style={{ flexShrink: 0 }}>{v.views || ''}</span>
                   </div>

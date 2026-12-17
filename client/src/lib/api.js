@@ -94,6 +94,20 @@ export async function api(path, options = {}) {
   if (adminToken && !headers['X-Async-Admin']) {
     headers['X-Async-Admin'] = adminToken;
   }
+  try {
+    let cid = localStorage.getItem('async_live_cid') || '';
+    if (!cid) {
+      cid = 'cid_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      localStorage.setItem('async_live_cid', cid);
+    }
+    if (cid && !headers['X-Async-Client-Id']) {
+      headers['X-Async-Client-Id'] = cid;
+    }
+    const vName = localStorage.getItem('async_visitor_name') || '';
+    if (vName && !headers['X-Async-Visitor-Name']) {
+      headers['X-Async-Visitor-Name'] = encodeURIComponent(vName);
+    }
+  } catch {}
   if (options.body && typeof options.body === 'object' && !(options.body instanceof FormData)) {
     headers['Content-Type'] = 'application/json';
   }

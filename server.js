@@ -5273,16 +5273,67 @@ app.get('/api/youtube/channel', async (req, res) => {
   }
 });
 
-// ==================== YOUTUBE SOCIAL (ASYNC POSTGRES LIKES, REACTIONS, COMMENTS, SUBSCRIPTIONS) ====================
+app.get('/api/youtube/video/:id/info', async (req, res) => {
+  const videoId = String(req.params.id || '').trim();
+  if (!/^[a-zA-Z0-9_-]{6,20}$/.test(videoId)) {
+    return res.status(400).json({ error: 'Invalid video ID' });
+  }
+  try {
+    const r = await fetch('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+      },
+      body: JSON.stringify({
+        context: { client: { clientName: 'WEB', clientVersion: '2.20240101.00.00', hl: 'en', gl: 'US' } },
+        videoId
+      })
+    });
+    const d = await r.json().catch(() => ({}));
+    const vd = d.videoDetails || {};
+    res.json({
+      id: vd.videoId || videoId,
+      title: vd.title || '',
+      author: vd.author || '',
+      channelId: vd.channelId || '',
+      viewCount: vd.viewCount || '',
+      lengthSeconds: Number(vd.lengthSeconds) || 0,
+      shortDescription: vd.shortDescription || ''
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Could not load video metadata' });
+  }
+});
+
+// ==================== ASYNCTUBE SOCIAL (POSTGRES LIKES, REACTIONS, COMMENTS, SUBSCRIPTIONS) ====================
 const YT_ALLOWED_EMOJIS = new Set(['🔥', '❤️', '😂', '😮', '👏', '💯']);
 
 async function resolveYtSessionUser(req) {
   const token = extractBearerToken(req);
-  if (!token) return null;
-  if (pgDb.isDbConfigured()) {
-    try { return await pgDb.findSessionUser(token); } catch { return null; }
+  if (token && pgDb.isDbConfigured()) {
+    try {
+      const u = await pgDb.findSessionUser(token);
+      if (u) return u;
+    } catch {}
   }
-  return null;
+  const cid = String(req.headers['x-async-client-id'] || '').trim().slice(0, 80);
+  if (!cid) return null;
+  let vName = '';
+  try {
+    vName = decodeURIComponent(String(req.headers['x-async-visitor-name'] || '').trim()).slice(0, 48);
+  } catch {
+    vName = String(req.headers['x-async-visitor-name'] || '').trim().slice(0, 48);
+  }
+  if (!vName) {
+    try {
+      const rows = await pgDb.listRecentLiveVisitors(60);
+      const match = (rows || []).find(v => v.clientId === cid);
+      if (match?.visitorName || match?.label) vName = match.visitorName || match.label;
+    } catch {}
+  }
+  const display = vName || 'Guest';
+  return { id: cid, display_name: display, username: display, avatar_url: '' };
 }
 
 app.get('/api/youtube/video/:id/social', async (req, res) => {

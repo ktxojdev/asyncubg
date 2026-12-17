@@ -386,7 +386,12 @@ a:focus-visible {
   padding: 12px 16px;
   resize: vertical;
 }
-.input:focus, .textarea:focus, .select:focus { border-color: var(--brand); }
+.input:focus, .textarea:focus, .select:focus,
+.input:focus-visible, .textarea:focus-visible, .select:focus-visible {
+  border-color: var(--brand);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(125, 195, 255, 0.2);
+}
 .input::placeholder, .textarea::placeholder { color: var(--ink3); }
 
 .search-box {

@@ -543,14 +543,14 @@ export default function MoviesView() {
     <div className="page page--wide view-wrap">
       <div className="page-head">
         <div>
-          <h1 className="serif">{tab === 'youtube' ? 'YouTube' : 'Flashcards'}</h1>
+          <h1 className="serif">{tab === 'youtube' ? 'AsyncTube' : 'Movies & TV'}</h1>
         </div>
         <div className="page-head__actions">
           <div className="seg">
             {[
               { id: 'movies', label: 'Movies' },
               { id: 'shows', label: 'TV Shows' },
-              { id: 'youtube', label: 'YouTube' },
+              { id: 'youtube', label: 'AsyncTube' },
               { id: 'list', label: `My List (${watchlist.length})` }
             ].map(t => (
               <button

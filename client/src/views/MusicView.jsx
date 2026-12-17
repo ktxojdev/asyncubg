@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  Cloud, Disc3, Download, FileText, Flame, Heart, Music, Pause, Play, Repeat,
+  Disc3, Download, FileText, Flame, Heart, Music, Pause, Play, Repeat,
   Search, Shuffle, SkipBack, SkipForward, Sparkles, Volume2, X
 } from 'lucide-react';
 import { api } from '../lib/api';
@@ -50,20 +50,6 @@ export default function MusicView() {
   const [lyricsOpen, setLyricsOpen] = useState(false);
   const [lyricsText, setLyricsText] = useState('');
   const [lyricsLoading, setLyricsLoading] = useState(false);
-  const [scTracks, setScTracks] = useState([]);
-  const [activeScTrack, setActiveScTrack] = useState(null);
-
-  const loadSoundCloud = async (q = 'top hip hop pop hits') => {
-    setLoading(true);
-    try {
-      const d = await api(`/api/music/soundcloud/search?q=${encodeURIComponent(q)}`);
-      setScTracks(Array.isArray(d?.tracks) ? d.tracks : []);
-    } catch {
-      setScTracks([]);
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const loadFeed = async (cat) => {
     setLoading(true);
@@ -96,9 +82,6 @@ export default function MusicView() {
       setSections([]);
       setTracks(normalizeTracks(likedTracks));
       setLoading(false);
-    } else if (tab === 'soundcloud') {
-      setSections([]);
-      loadSoundCloud(query.trim() || 'top hip hop pop hits');
     } else {
       loadFeed(tab);
     }
@@ -107,10 +90,6 @@ export default function MusicView() {
   const handleSearch = async (e) => {
     e.preventDefault();
     if (!query.trim()) return;
-    if (tab === 'soundcloud') {
-      loadSoundCloud(query.trim());
-      return;
-    }
     setLoading(true);
     setSections([]);
     try {
@@ -161,11 +140,10 @@ export default function MusicView() {
       <div className="mus-layout">
         <aside className="mus-side">
           <div style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--ink3)', textTransform: 'uppercase', letterSpacing: '0.06em', padding: '4px 6px' }}>
-            Quizzes
+            Library
           </div>
           {[
             { id: 'home', label: 'For You', Icon: Sparkles },
-            { id: 'soundcloud', label: 'SoundCloud', Icon: Cloud },
             { id: 'hot', label: 'Hot Now', Icon: Flame },
             { id: 'aoty', label: 'Albums of Year', Icon: Disc3 },
             { id: 'liked', label: `Liked Songs (${likedTracks.length})`, Icon: Heart }
@@ -186,78 +164,21 @@ export default function MusicView() {
         <div className="mus-main">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', marginBottom: 20 }}>
             <h1 className="serif" style={{ fontSize: 28, margin: 0 }}>
-              {tab === 'soundcloud' ? 'SoundCloud' : 'Music'}
+              Music
             </h1>
             <form className="search-box" style={{ width: 'min(320px, 100%)' }} onSubmit={handleSearch}>
               <Search size={15} />
               <input
                 type="search"
-                placeholder={tab === 'soundcloud' ? 'Search SoundCloud tracks...' : 'Search songs, artists, albums...'}
+                placeholder="Search songs, artists, albums..."
                 value={query}
                 onChange={e => setQuery(e.target.value)}
               />
             </form>
           </div>
 
-          {tab === 'soundcloud' && activeScTrack && (
-            <div className="card" style={{ padding: 12, marginBottom: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-                <div style={{ minWidth: 0 }}>
-                  <strong style={{ fontSize: 13.5 }}>{activeScTrack.title}</strong>
-                  <span style={{ fontSize: 12, color: 'var(--ink2)', marginLeft: 8 }}>{activeScTrack.artist}</span>
-                </div>
-                <button type="button" className="ibtn" onClick={() => setActiveScTrack(null)} aria-label="Close SoundCloud player">
-                  <X size={14} />
-                </button>
-              </div>
-              <iframe
-                key={activeScTrack.id}
-                title={activeScTrack.title}
-                width="100%"
-                height="166"
-                scrolling="no"
-                frameBorder="no"
-                allow="autoplay"
-                src={activeScTrack.embedUrl}
-                style={{ borderRadius: 12 }}
-              />
-            </div>
-          )}
-
           {loading ? (
             <div style={{ padding: 48, textAlign: 'center', color: 'var(--ink3)' }}>Loading tracks...</div>
-          ) : tab === 'soundcloud' ? (
-            scTracks.length === 0 ? (
-              <div style={{ padding: 48, textAlign: 'center', color: 'var(--ink2)' }}>No SoundCloud tracks found. Try another search.</div>
-            ) : (
-              <div className="mus-grid">
-                {scTracks.map((t, i) => {
-                  const isCur = activeScTrack?.id === t.id;
-                  return (
-                    <div key={t.id || i} className={`mus-card${isCur ? ' on' : ''}`} onClick={() => setActiveScTrack(t)}>
-                      <div className="mus-card__art">
-                        {t.thumbnail ? (
-                          <img src={t.thumbnail} alt={t.title} loading="lazy" />
-                        ) : (
-                          <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ink3)' }}>
-                            <Cloud size={24} />
-                          </div>
-                        )}
-                        <span className="mus-card__play">
-                          <Play size={14} fill="currentColor" />
-                        </span>
-                      </div>
-                      <div style={{ fontSize: 13.5, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {t.title || 'SoundCloud Track'}
-                      </div>
-                      <div style={{ fontSize: 12, color: 'var(--ink2)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                        {t.artist || 'SoundCloud'}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )
           ) : sections.length > 0 ? (
             sections.map((sec, sIdx) => (
               <div key={sIdx} style={{ marginBottom: 26 }}>
