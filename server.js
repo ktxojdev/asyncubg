@@ -10,6 +10,7 @@ const forge = require('node-forge');
 const { execFile } = require('child_process');
 const { Readable } = require('stream');
 const pgDb = require('./lib/db');
+const { searchGiphy } = require('./lib/giphy');
 
 // Load local .env (KEY=VALUE lines) without overriding real environment variables.
 // Vercel/other hosts inject env vars directly, so a missing .env is fine.
@@ -95,6 +96,19 @@ app.get('/app-config.js', (req, res) => {
   res.send(`window.__ASYNC_CONFIG__ = ${JSON.stringify({ apiBase })};\n`);
 });
 
+// The Async web app (React build, public/app-dist) is the site: "/" and "/app" both open it,
+// whether it is served from this backend (Docker image / dev) or the S3 bucket. When this host
+// has no app-dist build, send visitors to PUBLIC_APP_URL (the S3 site) instead of the old
+// legacy static pages that also live in public/.
+const APP_DIST_INDEX = path.join(__dirname, 'public', 'app-dist', 'index.html');
+const PUBLIC_APP_URL = String(process.env.PUBLIC_APP_URL || 'https://asyncubg.s3.amazonaws.com/index.html').trim();
+function sendAppIndex(req, res) {
+  res.setHeader('Cache-Control', 'no-cache');
+  if (fs.existsSync(APP_DIST_INDEX)) return res.sendFile(APP_DIST_INDEX);
+  return res.redirect(302, PUBLIC_APP_URL);
+}
+app.get(['/', '/app', '/app/*', '/workspace.html'], sendAppIndex);
+
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -116,11 +130,6 @@ app.use('/firefox-vm', (req, res, next) => {
   next();
 });
 
-app.get(['/app', '/app/*', '/workspace.html'], (req, res) => {
-  const distIndex = path.join(__dirname, 'public', 'app-dist', 'index.html');
-  if (fs.existsSync(distIndex)) return res.sendFile(distIndex);
-  return res.sendFile(path.join(__dirname, 'public', 'app.html'));
-});
 
 // Load datasets
 let gamesCatalog = [];
@@ -7456,40 +7465,19 @@ app.post('/api/chat/polls/:msgId/vote', (req, res) => {
   res.status(404).json({ error: 'Poll not found' });
 });
 
-// Tenor GIF Search & Trending API for the Discord GIF Picker
+// GIPHY GIF Search & Trending API for the Discord-style GIF Picker (same source as
+// /api/async-chat/gifs, see lib/giphy.js). Returns an array of { id, title, url, preview }.
 app.get('/api/chat/gifs', async (req, res) => {
   const q = String(req.query.q || '').trim();
+  const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 24, 1), 50);
+  const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
   try {
-    // Public Tenor v1 anonymous key used by open web clients
-    const tenorKey = 'LIVDSRZULELA';
-    const endpoint = q
-      ? `https://g.tenor.com/v1/search?q=${encodeURIComponent(q)}&key=${tenorKey}&limit=24&media_filter=minimal`
-      : `https://g.tenor.com/v1/trending?key=${tenorKey}&limit=24&media_filter=minimal`;
-    const resp = await fetchJson(endpoint);
-    const results = (resp.data?.results || []).map(item => {
-      const media = item.media?.[0] || {};
-      return {
-        id: item.id,
-        title: item.title || 'GIF',
-        url: media.gif?.url || media.tinygif?.url || '',
-        preview: media.tinygif?.url || media.gif?.url || ''
-      };
-    }).filter(g => g.url);
-
-    if (results.length > 0) {
-      return res.json(results);
-    }
-  } catch (e) {}
-
-  // Curated fallback GIFs if Tenor rate-limits
-  res.json([
-    { id: '1', title: 'Hyped Vibe', url: 'https://media.giphy.com/media/GeimqsH0TLDt4tScGw/giphy.gif', preview: 'https://media.giphy.com/media/GeimqsH0TLDt4tScGw/giphy.gif' },
-    { id: '2', title: 'Coding Cat', url: 'https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif', preview: 'https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif' },
-    { id: '3', title: 'Lets Go', url: 'https://media.giphy.com/media/dMsh6gRYJDymXSIatd/giphy.gif', preview: 'https://media.giphy.com/media/dMsh6gRYJDymXSIatd/giphy.gif' },
-    { id: '4', title: 'Fire', url: 'https://media.giphy.com/media/Lopx9eUi34rbq/giphy.gif', preview: 'https://media.giphy.com/media/Lopx9eUi34rbq/giphy.gif' },
-    { id: '5', title: 'GG', url: 'https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif', preview: 'https://media.giphy.com/media/3o7abKhOpu0NwenH3O/giphy.gif' },
-    { id: '6', title: 'Chill Wave', url: 'https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif', preview: 'https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif' }
-  ]);
+    const { gifs } = await searchGiphy({ q, limit, offset });
+    return res.json(gifs.map(g => ({ id: g.id, title: g.title, url: g.url, preview: g.preview })));
+  } catch (err) {
+    console.warn('Giphy GIF lookup failed:', err.message);
+    return res.status(502).json({ error: 'GIF search is temporarily unavailable.' });
+  }
 });
 
 // Join or Leave Discord Voice Channels (main-vc, gaming-vc, study-hall, movie-night)
@@ -8872,8 +8860,13 @@ app.post('/api/watchparty/:code/chat/:id/react', async (req, res) => {
   }
 });
 
+// Unknown page paths: API/asset-looking URLs get a real 404, anything else opens the Async app
+// (instead of the legacy ClassLink/Khan static pages that used to be served here).
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  if (req.path.startsWith('/api/') || /\.[a-z0-9]{1,8}$/i.test(req.path)) {
+    return res.status(404).type('text/plain').send('Not found');
+  }
+  return sendAppIndex(req, res);
 });
 
 // Create HTTP server

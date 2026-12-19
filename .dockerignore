@@ -8,7 +8,6 @@ uploads
 deploy
 data/uploads
 data/chat-local.json
-public/app-dist
 *.log
 *.zip
 render.yaml

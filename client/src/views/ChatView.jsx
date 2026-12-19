@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { api, assetUrl } from '../lib/api';
 import { useApp } from '../context/AppContext';
+import { EMOJI_CATEGORIES, searchEmojis } from '../lib/emojis';
 
 const REACTION_EMOJIS = ['👍', '❤️', '😂', '🔥', '😮', '🙏'];
 const POLL_MESSAGES_MS = 2000;
@@ -163,6 +164,16 @@ export default function ChatView() {
   const [gifQuery, setGifQuery] = useState('');
   const [gifs, setGifs] = useState([]);
   const [gifsLoading, setGifsLoading] = useState(false);
+  const [gifNext, setGifNext] = useState(null);
+  const [gifTotal, setGifTotal] = useState(0);
+  const [gifError, setGifError] = useState('');
+  const gifReqRef = useRef(0);
+  const gifInputRef = useRef(null);
+
+  const [emojiOpen, setEmojiOpen] = useState(false);
+  const [emojiQuery, setEmojiQuery] = useState('');
+  const [emojiCat, setEmojiCat] = useState('all');
+  const emojiInputRef = useRef(null);
 
   const imageInput = useRef(null);
   const fileInput = useRef(null);
@@ -628,17 +639,70 @@ export default function ChatView() {
     }
   };
 
-  const loadGifs = async (query = gifQuery) => {
+  // GIPHY-backed GIF search (trending when the query is empty). `append` loads the next page.
+  const loadGifs = useCallback(async (query, { append = false } = {}) => {
+    const q = String(query ?? '').trim();
+    const offset = append ? gifs.length : 0;
+    const reqId = ++gifReqRef.current;
+    setGifsLoading(true);
+    setGifError('');
     try {
-      setGifsLoading(true);
-      const data = await api(`/api/async-chat/gifs?q=${encodeURIComponent(query || '')}`);
-      setGifs(data.gifs || []);
-      setGifOpen(true);
+      const data = await api(`/api/async-chat/gifs?q=${encodeURIComponent(q)}&limit=24&offset=${offset}`);
+      if (reqId !== gifReqRef.current) return;
+      const incoming = data.gifs || [];
+      setGifs(prev => (append ? [...prev, ...incoming] : incoming));
+      setGifNext(data.next ?? null);
+      setGifTotal(data.total || 0);
     } catch (err) {
-      setError(err.message || 'Could not load GIFs.');
+      if (reqId !== gifReqRef.current) return;
+      if (!append) { setGifs([]); setGifNext(null); }
+      setGifError(err.message || 'Could not load GIFs. Check your connection and try again.');
     } finally {
-      setGifsLoading(false);
+      if (reqId === gifReqRef.current) setGifsLoading(false);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gifs.length]);
+
+  // Live search while typing in the GIF modal (debounced); empty query = trending.
+  useEffect(() => {
+    if (!gifOpen) return undefined;
+    const timer = setTimeout(() => { loadGifs(gifQuery, { append: false }); }, gifQuery.trim() ? 350 : 0);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gifQuery, gifOpen]);
+
+  const openGifModal = () => {
+    setGifQuery('');
+    setGifs([]);
+    setGifNext(null);
+    setGifTotal(0);
+    setGifError('');
+    setEmojiOpen(false);
+    setGifOpen(true);
+  };
+
+  // Emoji picker: inserts the emoji at the caret in the message box (plain text, sent as-is).
+  const insertEmoji = (emoji) => {
+    const el = draftRef.current;
+    const start = typeof el?.selectionStart === 'number' ? el.selectionStart : draft.length;
+    const end = typeof el?.selectionEnd === 'number' ? el.selectionEnd : draft.length;
+    const next = (draft.slice(0, start) + emoji + draft.slice(end)).slice(0, 1500);
+    onDraftChange(next);
+    setEmojiOpen(false);
+    requestAnimationFrame(() => {
+      const node = draftRef.current;
+      if (!node) return;
+      node.focus();
+      const caret = Math.min(start + emoji.length, next.length);
+      try { node.setSelectionRange(caret, caret); } catch { /* ignore */ }
+    });
+  };
+
+  const openEmojiModal = () => {
+    setEmojiQuery('');
+    setEmojiCat('all');
+    setGifOpen(false);
+    setEmojiOpen(true);
   };
 
   const toggleReaction = async (message, emoji) => {
@@ -821,35 +885,140 @@ export default function ChatView() {
     );
   };
 
-  const renderGifModal = () => (
-    <ModalShell title="Choose a GIF" onClose={() => setGifOpen(false)}>
-      <form className="wa-search wa-search--modal" onSubmit={event => { event.preventDefault(); loadGifs(gifQuery); }}>
-        <Search size={15} />
-        <input value={gifQuery} onChange={e => setGifQuery(e.target.value)} placeholder="Search GIFs" />
-        <button type="submit" className="wa-btn wa-btn--soft">Search</button>
-      </form>
-      {gifsLoading ? (
-        <p className="wa-empty wa-empty--pad">Loading GIFs…</p>
-      ) : gifs.length ? (
-        <div className="wa-gif-grid">
-          {gifs.map(gif => (
+  const renderGifModal = () => {
+    const trimmedQuery = gifQuery.trim();
+    return (
+      <ModalShell title="Choose a GIF" onClose={() => setGifOpen(false)}>
+        <form
+          className="wa-search wa-search--modal wa-gif-search"
+          onSubmit={event => { event.preventDefault(); loadGifs(gifQuery, { append: false }); }}
+        >
+          <Search size={15} />
+          <input
+            ref={gifInputRef}
+            value={gifQuery}
+            onChange={e => setGifQuery(e.target.value)}
+            placeholder="Search GIPHY"
+            aria-label="Search GIFs"
+            autoFocus
+            enterKeyHint="search"
+          />
+          {gifQuery && (
+            <button type="button" className="wa-gif-clear" onClick={() => { setGifQuery(''); gifInputRef.current?.focus(); }} aria-label="Clear search">
+              <X size={14} />
+            </button>
+          )}
+          <button type="submit" className="wa-btn wa-btn--soft wa-gif-search__btn">Search</button>
+        </form>
+        <div className="wa-gif-meta">
+          <span>{trimmedQuery ? `Results for “${trimmedQuery}”` : 'Trending on GIPHY'}{gifTotal ? ` · ${gifTotal > 499 ? '499+' : gifTotal}` : ''}</span>
+        </div>
+        {gifsLoading && !gifs.length ? (
+          <p className="wa-empty wa-empty--pad">Loading GIFs…</p>
+        ) : gifError && !gifs.length ? (
+          <div className="wa-empty wa-empty--pad">
+            <p>{gifError}</p>
+            <button type="button" className="wa-btn wa-btn--soft wa-gif-retry" onClick={() => loadGifs(gifQuery, { append: false })}>Try again</button>
+          </div>
+        ) : gifs.length ? (
+          <>
+            <div className="wa-gif-grid">
+              {gifs.map(gif => (
+                <button
+                  type="button"
+                  key={gif.id || gif.url}
+                  title={gif.title || 'GIF'}
+                  onClick={() => {
+                    setAttachment({ url: gif.url, kind: 'gif', name: gif.title || 'GIF' });
+                    setEditing(null);
+                    setGifOpen(false);
+                  }}
+                >
+                  <img src={gif.preview || gif.url} alt={gif.title || 'GIF'} loading="lazy" />
+                </button>
+              ))}
+            </div>
+            {gifNext != null ? (
+              <button
+                type="button"
+                className="wa-btn wa-btn--soft wa-gif-more"
+                disabled={gifsLoading}
+                onClick={() => loadGifs(gifQuery, { append: true })}
+              >
+                {gifsLoading ? 'Loading…' : 'Load more GIFs'}
+              </button>
+            ) : null}
+          </>
+        ) : (
+          <p className="wa-empty wa-empty--pad">{trimmedQuery ? 'No GIFs found. Try different words.' : 'No trending GIFs right now.'}</p>
+        )}
+        <div className="wa-gif-attrib">
+          <a href="https://giphy.com" target="_blank" rel="noopener noreferrer">Powered by GIPHY</a>
+        </div>
+      </ModalShell>
+    );
+  };
+
+  const renderEmojiModal = () => {
+    const list = searchEmojis(emojiQuery, emojiCat);
+    return (
+      <ModalShell title="Emojis" onClose={() => setEmojiOpen(false)}>
+        <div className="wa-search wa-search--modal">
+          <Search size={15} />
+          <input
+            ref={emojiInputRef}
+            value={emojiQuery}
+            onChange={e => setEmojiQuery(e.target.value)}
+            placeholder="Search emojis (e.g. love, fire, cat)"
+            aria-label="Search emojis"
+            autoFocus
+          />
+          {emojiQuery && (
+            <button type="button" className="wa-gif-clear" onClick={() => { setEmojiQuery(''); emojiInputRef.current?.focus(); }} aria-label="Clear emoji search">
+              <X size={14} />
+            </button>
+          )}
+        </div>
+        <div className="wa-emoji-cats" role="tablist" aria-label="Emoji categories">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={emojiCat === 'all'}
+            className={`wa-emoji-cat${emojiCat === 'all' ? ' on' : ''}`}
+            onClick={() => setEmojiCat('all')}
+            title="All"
+          >All</button>
+          {EMOJI_CATEGORIES.map(cat => (
             <button
               type="button"
-              key={gif.id || gif.url}
-              title={gif.title || 'GIF'}
-              onClick={() => {
-                setAttachment({ url: gif.url, kind: 'gif', name: gif.title || 'GIF' });
-                setEditing(null);
-                setGifOpen(false);
-              }}
-            >
-              <img src={gif.url} alt={gif.title || 'GIF'} loading="lazy" />
-            </button>
+              role="tab"
+              key={cat.id}
+              aria-selected={emojiCat === cat.id}
+              aria-label={cat.label}
+              title={cat.label}
+              className={`wa-emoji-cat${emojiCat === cat.id ? ' on' : ''}`}
+              onClick={() => setEmojiCat(cat.id)}
+            >{cat.icon}</button>
           ))}
         </div>
-      ) : <p className="wa-empty wa-empty--pad">No GIFs found. Try another search.</p>}
-    </ModalShell>
-  );
+        {list.length ? (
+          <div className="wa-emoji-grid">
+            {list.map(({ char, keywords }, idx) => (
+              <button
+                type="button"
+                key={`${char}-${idx}`}
+                title={keywords.split(' ').slice(1).join(' ') || char}
+                aria-label={keywords}
+                onClick={() => insertEmoji(char)}
+              >{char}</button>
+            ))}
+          </div>
+        ) : (
+          <p className="wa-empty wa-empty--pad">No emoji matches “{emojiQuery}”.</p>
+        )}
+      </ModalShell>
+    );
+  };
 
   const renderProfileModal = () => {
     const isProfileTab = profileTab === 'profile';
@@ -1236,7 +1405,8 @@ export default function ChatView() {
                   <input ref={fileInput} type="file" hidden onChange={e => uploadFile(e.target.files?.[0])} />
                   <button type="button" className="wa-iconbtn" onClick={() => imageInput.current?.click()} disabled={uploading} aria-label="Attach image" title="Attach image"><ImagePlus size={19} /></button>
                   <button type="button" className="wa-iconbtn" onClick={() => fileInput.current?.click()} disabled={uploading} aria-label="Attach file" title="Attach file"><Paperclip size={18} /></button>
-                  <button type="button" className="wa-iconbtn" onClick={() => loadGifs('')} aria-label="Choose GIF" title="GIF"><Smile size={19} /></button>
+                  <button type="button" className="wa-iconbtn" onClick={openEmojiModal} aria-label="Emojis" title="Emojis"><Smile size={19} /></button>
+                  <button type="button" className="wa-iconbtn wa-iconbtn--gif" onClick={openGifModal} aria-label="Choose GIF" title="GIF"><span className="wa-gif-glyph" aria-hidden="true">GIF</span></button>
                   <textarea
                     ref={draftRef}
                     rows={1}
@@ -1271,6 +1441,7 @@ export default function ChatView() {
       {addOpen && renderAddPanel()}
       {groupOpen && renderGroupModal()}
       {gifOpen && renderGifModal()}
+      {emojiOpen && renderEmojiModal()}
       {profileOpen && renderProfileModal()}
     </div>
   );

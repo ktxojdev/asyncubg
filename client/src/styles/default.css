@@ -200,9 +200,9 @@ html[data-theme-variant="default"][data-theme="light"] .topbar-capsule {
 html[data-theme-variant="default"] .topbar__left { padding-left: 2px; }
 
 html[data-theme-variant="default"] .brand-btn {
-  gap: 10px;
+  gap: 9px;
   height: 38px;
-  padding: 0 10px 0 3px;
+  padding: 0 11px 0 10px;
   border-radius: 12px;
 }
 
@@ -228,7 +228,16 @@ html[data-theme-variant="default"] .brand-btn .brand-script {
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.04em;
+  line-height: 1;
 }
+
+html[data-theme-variant="default"] .hero__discord {
+  border-radius: 999px;
+  box-shadow: none;
+  background: #5865f2;
+  color: #fff;
+}
+html[data-theme-variant="default"] .hero__discord:hover { box-shadow: none; filter: brightness(1.1); }
 
 html[data-theme-variant="default"] .topbar__nav { gap: 2px; }
 

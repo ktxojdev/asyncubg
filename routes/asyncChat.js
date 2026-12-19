@@ -1,6 +1,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const { searchGiphy } = require('../lib/giphy');
 
 const ROLE_ORDER = ['member', 'vip', 'trial_mod', 'mod', 'admin', 'co_owner', 'owner'];
 const ROLE_META = {
@@ -50,17 +51,6 @@ const SHOP_ITEMS = [
   // Boosts
   { id: 'boost_2x_1h', category: 'boost', name: '2x Coins (1h)', price: 100, value: '2x_1h' },
   { id: 'boost_2x_24h', category: 'boost', name: '2x Coins (24h)', price: 350, value: '2x_24h' }
-];
-
-const CURATED_GIFS = [
-  { id: 'g1', title: 'Cat Vibing', url: 'https://media.giphy.com/media/GeimqsH0TLDt4tScGw/giphy.gif' },
-  { id: 'g2', title: 'Mind Blown', url: 'https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif' },
-  { id: 'g3', title: 'W Dance', url: 'https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif' },
-  { id: 'g4', title: 'Coding Fast', url: 'https://media.giphy.com/media/13HgwGsXF0aiGY/giphy.gif' },
-  { id: 'g5', title: 'Thumbs Up', url: 'https://media.giphy.com/media/111ebonMs90YLu/giphy.gif' },
-  { id: 'g6', title: 'Popcorn', url: 'https://media.giphy.com/media/pUeXcg80cO8I8/giphy.gif' },
-  { id: 'g7', title: 'Fire', url: 'https://media.giphy.com/media/nrXif9YExO9EI/giphy.gif' },
-  { id: 'g8', title: 'Laughing', url: 'https://media.giphy.com/media/10JhviFuU2gWD6/giphy.gif' }
 ];
 
 const slowmodeTracker = new Map();
@@ -1871,45 +1861,20 @@ function registerAsyncChatRoutes(app) {
     }
   });
 
-  // GIF search
+  // GIF search / trending - GIPHY (see lib/giphy.js). Query: q, limit, offset.
+  // Response: { gifs: [{ id, title, url, preview }], provider: 'giphy', total, next }
   app.get('/api/async-chat/gifs', async (req, res) => {
     const q = String(req.query.q || '').trim();
-    const tenorKey = process.env.TENOR_API_KEY;
-    const giphyKey = process.env.GIPHY_API_KEY;
-
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 24, 1), 50);
+    const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
     try {
-      if (tenorKey) {
-        const endpoint = q
-          ? `https://tenor.googleapis.com/v2/search?q=${encodeURIComponent(q)}&key=${tenorKey}&limit=16`
-          : `https://tenor.googleapis.com/v2/featured?key=${tenorKey}&limit=16`;
-        const r = await fetch(endpoint);
-        const j = await r.json();
-        const gifs = (j.results || []).map(g => ({
-          id: g.id,
-          title: g.content_description || 'GIF',
-          url: g.media_formats?.gif?.url || g.media_formats?.tinygif?.url
-        })).filter(g => g.url);
-        if (gifs.length) return res.json({ gifs });
-      }
-      if (giphyKey) {
-        const endpoint = q
-          ? `https://api.giphy.com/v1/gifs/search?q=${encodeURIComponent(q)}&api_key=${giphyKey}&limit=16`
-          : `https://api.giphy.com/v1/gifs/trending?api_key=${giphyKey}&limit=16`;
-        const r = await fetch(endpoint);
-        const j = await r.json();
-        const gifs = (j.data || []).map(g => ({
-          id: g.id,
-          title: g.title || 'GIF',
-          url: g.images?.fixed_height?.url || g.images?.original?.url
-        })).filter(g => g.url);
-        if (gifs.length) return res.json({ gifs });
-      }
-    } catch {}
-
-    const filtered = q
-      ? CURATED_GIFS.filter(g => g.title.toLowerCase().includes(q.toLowerCase()))
-      : CURATED_GIFS;
-    res.json({ gifs: filtered.length ? filtered : CURATED_GIFS });
+      const { gifs, provider, total, next } = await searchGiphy({ q, limit, offset });
+      res.setHeader('Cache-Control', 'public, max-age=60');
+      return res.json({ gifs, provider, total, next });
+    } catch (err) {
+      console.warn('Giphy GIF lookup failed:', err.message);
+      return res.status(502).json({ error: 'GIF search is temporarily unavailable. Try again in a moment.', gifs: [], provider: 'giphy', total: 0, next: null });
+    }
   });
 
   // Shop purchase

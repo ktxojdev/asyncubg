@@ -94,18 +94,47 @@ html[data-theme="light"] .topbar-capsule {
 .brand-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   height: 36px;
+  margin: 0;
   padding: 0 10px;
   border-radius: 999px;
   font-weight: 500;
   font-size: 16px;
+  line-height: 1;
+  vertical-align: middle;
   transition: background var(--t);
 }
 .brand-btn:hover { background: var(--bg-hover); }
-.brand-btn .brand-script { font-size: 19px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--ink); padding-top: 0; }
-.brand-btn__icon { color: var(--brand); display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; flex: 0 0 22px; line-height: 0; }
-.brand-btn__icon svg { display: block; flex: 0 0 auto; }
+.brand-btn .brand-script {
+  display: inline-flex;
+  align-items: center;
+  height: 1em;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  margin: 0;
+  padding: 0;
+  transform: none;
+}
+.brand-btn__icon {
+  color: var(--brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  align-self: center;
+}
+.brand-btn__icon svg { display: block; flex: 0 0 auto; margin: 0; }
+.sidebar .brand-btn { width: 100%; justify-content: flex-start; height: 42px; padding: 0 12px; gap: 9px; }
 
 .topbar__crumb {
   display: inline-flex;
@@ -578,7 +607,47 @@ html[data-theme="light"] .seg button.on {
   color: var(--brand);
   animation: nudgeBob 2s ease-in-out infinite;
 }
-.hero__title { margin: 0; padding-bottom: 0; line-height: 1.02; }
+.hero__discord {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 18px 0 15px;
+  border-radius: 999px;
+  background: #5865f2;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 12px 28px -14px rgba(88, 101, 242, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: transform var(--t), box-shadow var(--t), filter var(--t);
+}
+.hero__discord svg { display: block; flex-shrink: 0; }
+.hero__discord span { display: block; line-height: 1; }
+.hero__discord:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 16px 32px -14px rgba(88, 101, 242, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.hero__discord:active { transform: translateY(0); }
+/* The Discord pill sits right above the logo, so pull the logo up a little less. */
+.hero__discord + .hero__title { margin-top: -4px; }
+
+.hero__title {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(12px, 2vw, 22px);
+  line-height: 1;
+}
 .hero__tagline {
   margin: -6px 0 0;
   font-size: 14px;
@@ -607,16 +676,21 @@ html[data-theme="light"] .seg button.on {
   width: clamp(50px, 5.8vw, 68px);
   height: clamp(50px, 5.8vw, 68px);
   color: var(--brand);
-  flex-shrink: 0;
+  flex: 0 0 auto;
   display: block;
+  margin: 0;
   align-self: center;
+  position: static;
+  transform: none;
 }
 .hero__title .brand-script {
   font-size: clamp(54px, 6.4vw, 76px);
   font-weight: 700;
   letter-spacing: -0.045em;
-  line-height: 1.05;
-  display: inline-block;
+  line-height: 0.9;
+  display: block;
+  margin: 0;
+  padding: 0 0.04em 0.02em 0;
   text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
 }
 .hero__search {
