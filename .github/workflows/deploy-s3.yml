@@ -92,3 +92,30 @@ jobs:
           } | $SSH 'umask 077; cat > /opt/async/.env'
           $SSH 'systemctl restart async; sleep 4; systemctl is-active async'
           echo "Backend deployed on $HOST"
+
+  # Backend on Railway (Dockerfile + railway.json + a 0.5 GB volume at /data). Runs after the S3
+  # deploy whenever ASYNC_API_BASE points at the Railway service; pulls the latest main commit.
+  backend-railway:
+    needs: deploy
+    if: ${{ vars.ASYNC_API_BASE != '' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-backend-railway
+      cancel-in-progress: false
+    env:
+      RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_API_TOKEN }}
+      RAILWAY_PROJECT_ID: 1c499cc9-d0ed-4997-a2f2-1b77b02e9b5d
+      RAILWAY_ENVIRONMENT_ID: bd035ec7-71a2-455e-99a9-c9ea0461cc0a
+      RAILWAY_SERVICE_ID: 89286469-1ccb-4581-82ee-18165cf00212
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Redeploy the backend from the latest main commit
+        run: |
+          if [ -z "$RAILWAY_API_TOKEN" ]; then echo "RAILWAY_API_TOKEN secret is missing"; exit 1; fi
+          npx -y @railway/cli@5.91.2 redeploy \
+            -p "$RAILWAY_PROJECT_ID" -e "$RAILWAY_ENVIRONMENT_ID" -s "$RAILWAY_SERVICE_ID" \
+            --from-source -y --json
