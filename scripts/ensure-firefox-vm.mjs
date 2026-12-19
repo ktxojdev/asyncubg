@@ -17,6 +17,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 
 const CACHE = process.env.ASYNC_VM_CACHE_DIR
   || path.join(os.homedir(), '.cache', 'freecode-deps', 'firefox-vm');
@@ -29,12 +31,14 @@ const NEEDED = ['gecko.wasm.zst', 'chrome-assets.tar.zst'];
 
 const exists = (p) => { try { return fs.statSync(p).size > 0; } catch { return false; } };
 
+// Stream to disk instead of buffering the ~55 MB archive in RAM: the small $5 VM has only
+// 512 MB and the old arrayBuffer() download got OOM-killed.
 async function download(url, file) {
   const res = await fetch(url, { redirect: 'follow' });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   const tmp = `${file}.part`;
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
+  await pipeline(Readable.fromWeb(res.body), fs.createWriteStream(tmp));
   fs.renameSync(tmp, file);
 }
 

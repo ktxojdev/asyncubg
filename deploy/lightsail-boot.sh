@@ -46,30 +46,13 @@ else
   rm -rf "$SRC"
   git clone --depth 1 "$REPO" "$SRC"
 fi
+echo "==> [async-boot] swap + Caddy (deploy/provision-host.sh)"
+# Swap first: the $5 plan has 512 MB RAM. Then Caddy as the HTTPS front door on
+# <public-ip-with-dashes>.sslip.io. The GitHub Actions backend job runs this same script
+# on every push, so a hiccup on first boot is repaired automatically by the next deploy.
+bash "$SRC/deploy/provision-host.sh"
+
+echo "==> [async-boot] app install (deploy/install-server.sh)"
 bash "$SRC/deploy/install-server.sh"
 
-echo "==> [async-boot] Caddy (automatic HTTPS)"
-if ! command -v caddy >/dev/null 2>&1; then
-  curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
-  curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt > /etc/apt/sources.list.d/caddy-stable.list
-  apt-get update -y
-  apt-get install -y caddy
-fi
-
-# The public hostname is derived from the machine's public IP: 1.2.3.4 -> 1-2-3-4.sslip.io
-# (sslip.io is a public DNS service that answers with the IP in the name - no domain to buy).
-PUB_IP="${ASYNC_PUBLIC_IP:-$(curl -fsS -m 10 https://api.ipify.org || true)}"
-if [ -z "$PUB_IP" ]; then
-  PUB_IP="$(hostname -I | awk '{print $1}')"
-fi
-DOMAIN="${ASYNC_BACKEND_DOMAIN:-$(echo "$PUB_IP" | tr '.' '-').sslip.io}"
-echo "$DOMAIN" > /etc/async-backend-domain
-cat > /etc/caddy/Caddyfile <<CADDY
-$DOMAIN {
-	reverse_proxy 127.0.0.1:3000
-}
-CADDY
-systemctl enable --now caddy
-systemctl reload caddy || systemctl restart caddy
-
-echo "==> [async-boot] done - backend URL: https://$DOMAIN"
+echo "==> [async-boot] done - backend URL: https://$(cat /etc/async-backend-domain)"

@@ -89,6 +89,8 @@ jobs:
           cd /opt/async-src
           git fetch --depth 1 origin main
           git reset --hard origin/main
+          # Swap file + Caddy HTTPS front door (idempotent; fixes a half-finished first boot too).
+          bash deploy/provision-host.sh
           bash deploy/install-server.sh
           REMOTE
           # Runtime secrets live in GitHub Secrets and are written to the instance's .env (never to git).
