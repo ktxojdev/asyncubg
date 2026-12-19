@@ -40,7 +40,15 @@
 - The IAM user `async-github-deploy` (managed `AmazonS3FullAccess`) got AccessDenied on `s3:CreateBucket` on this account — creating the bucket by hand was the workaround. Public access block is off and the public-read bucket policy was applied by the workflow.
 - GitHub Actions `Deploy frontend to S3` run 50428696098 is green; `app-config.js` has `apiBase:""` (no `ASYNC_API_BASE` variable yet) so only the static shell is live until a Node backend is hosted.
 
-## Backend on Railway (live 2026-12-19)
+## Backend host: Lightsail (chosen 2026-12-19, replaces Railway)
+- Railway was retired: its trial expired ("Your trial has expired. Please select a plan"), the account refused the Free plan, and the user does not want Railway/Heroku/Azure. The `backend-railway` job is removed from `deploy-s3.yml`; `Dockerfile` / `railway.json` stay in the repo but nothing uses them. `RAILWAY_API_TOKEN` secret is stale and can be deleted.
+- Target: AWS Lightsail from the account's AWS credits. One-time setup by the user in the Lightsail console: Ubuntu 24.04, `$5/month` plan (512 MB), launch script `curl -fsSL https://raw.githubusercontent.com/ktxojdev/asyncubg/main/deploy/lightsail-boot.sh | sudo bash`, then add firewall rule HTTPS 443 (Lightsail only opens 22 and 80 by default).
+- `deploy/lightsail-boot.sh` installs Node 22 + app in `/opt/async` (systemd `async`, port 3000), Caddy HTTPS on `<public-ip-with-dashes>.sslip.io` (derived via api.ipify.org), and authorizes the `async-deploy` pubkey for both `root` and `ubuntu`. Re-running it is safe and re-derives the domain (do that after attaching a static IP, which changes the public IP).
+- `deploy-s3.yml` job `backend` (gated by repo variable `BACKEND_HOST` = instance public IP, uses secret `BACKEND_SSH_KEY`) pulls main, runs `deploy/install-server.sh`, writes `/opt/async/.env` from secrets TMDB_API_KEY / ADMIN_PANEL_SECRET, restarts `async`. It logs in as `ubuntu` + sudo, falls back to `root`.
+- After the instance is up: set repo variable `ASYNC_API_BASE=https://<ip-with-dashes>.sslip.io` (so the S3 build's `app-config.js` points at it) and `BACKEND_HOST=<public ip>`, then push (or re-run the workflow).
+- AWS credits: the S3 IAM user has no Lightsail permission, so the instance must be created in the console. Remind the user to check Billing -> Credits (amount + expiry) and to set a $1 AWS Budget alert; avoid Lightsail snapshots and unattached static IPs (both cost extra).
+
+## Backend on Railway (retired 2026-12-19)
 - Railway project `genuine-amazement` (id 1c499cc9-...), env production (bd035ec7-...), service `async-backend` (89286469-..., source ktxojdev/asyncubg main), volume `async-backend-volume` mounted at `/data` (0.5 GB, Free plan), domain https://async-backend-production-ba2be76d.up.railway.app. Free plan sleeps after ~5-10 min without traffic.
 - Container: `Dockerfile` (node:22-slim, `ASYNC_VM_CACHE_DIR=/data/vm-cache`, symlinks data/uploads -> /data/uploads and data/chat-local.json -> /data/chat-local.json) + `railway.json` (dockerfile builder). `server.js` now serves `/firefox-vm` engine binaries from `ASYNC_VM_CACHE_DIR/dist`.
 - Railway service variables: TMDB_API_KEY, ADMIN_PANEL_SECRET, ASYNC_VM_CACHE_DIR=/data/vm-cache (set from the workspace `.env` via `railway variable set --stdin`, values never printed).

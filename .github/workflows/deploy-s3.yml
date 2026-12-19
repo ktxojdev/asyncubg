@@ -76,8 +76,15 @@ jobs:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           ADMIN_PANEL_SECRET: ${{ secrets.ADMIN_PANEL_SECRET }}
         run: |
-          SSH="ssh -i ~/.ssh/async_deploy -o BatchMode=yes -o ConnectTimeout=15 root@$HOST"
-          $SSH 'bash -s' <<'REMOTE'
+          sshd="ssh -i ~/.ssh/async_deploy -o BatchMode=yes -o ConnectTimeout=15"
+          # Lightsail Ubuntu logs in as "ubuntu" (needs sudo); plain EC2 images may allow root directly.
+          if $sshd "ubuntu@$HOST" true 2>/dev/null; then
+            LOGIN="ubuntu@$HOST"; SUDO="sudo"
+          else
+            LOGIN="root@$HOST"; SUDO=""
+          fi
+          echo "==> Deploying backend on $LOGIN"
+          $sshd "$LOGIN" "$SUDO bash -s" <<'REMOTE'
           set -euo pipefail
           cd /opt/async-src
           git fetch --depth 1 origin main
@@ -89,33 +96,6 @@ jobs:
             printf 'NODE_ENV=production\n'
             if [ -n "$TMDB_API_KEY" ]; then printf 'TMDB_API_KEY=%s\n' "$TMDB_API_KEY"; fi
             if [ -n "$ADMIN_PANEL_SECRET" ]; then printf 'ADMIN_PANEL_SECRET=%s\n' "$ADMIN_PANEL_SECRET"; fi
-          } | $SSH 'umask 077; cat > /opt/async/.env'
-          $SSH 'systemctl restart async; sleep 4; systemctl is-active async'
+          } | $sshd "$LOGIN" "$SUDO sh -c 'umask 077; cat > /opt/async/.env'"
+          $sshd "$LOGIN" "$SUDO systemctl restart async && sleep 5 && $SUDO systemctl is-active async"
           echo "Backend deployed on $HOST"
-
-  # Backend on Railway (Dockerfile + railway.json + a 0.5 GB volume at /data). Runs after the S3
-  # deploy whenever ASYNC_API_BASE points at the Railway service; pulls the latest main commit.
-  backend-railway:
-    needs: deploy
-    if: ${{ vars.ASYNC_API_BASE != '' }}
-    runs-on: ubuntu-latest
-    concurrency:
-      group: deploy-backend-railway
-      cancel-in-progress: false
-    env:
-      RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_API_TOKEN }}
-      RAILWAY_PROJECT_ID: 1c499cc9-d0ed-4997-a2f2-1b77b02e9b5d
-      RAILWAY_ENVIRONMENT_ID: bd035ec7-71a2-455e-99a9-c9ea0461cc0a
-      RAILWAY_SERVICE_ID: 89286469-1ccb-4581-82ee-18165cf00212
-    steps:
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Redeploy the backend from the latest main commit
-        run: |
-          if [ -z "$RAILWAY_API_TOKEN" ]; then echo "RAILWAY_API_TOKEN secret is missing"; exit 1; fi
-          npx -y @railway/cli@5.91.2 redeploy \
-            -p "$RAILWAY_PROJECT_ID" -e "$RAILWAY_ENVIRONMENT_ID" -s "$RAILWAY_SERVICE_ID" \
-            --from-source -y --json
