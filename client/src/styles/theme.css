@@ -1,0 +1,212 @@
+/* ==========================================================================
+   Async Frosted Glass + Light Blue Design System + ReactBits Aurora
+   ========================================================================== */
+
+@font-face {
+  font-family: 'AsyncCipher';
+  src: url('/fonts/AsyncCipher-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'AsyncCipher';
+  src: url('/fonts/AsyncCipher-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Plain-text alias font used by the DOM shield: every private-use codepoint in
+   glyphMap.js renders as its normal letter, so encoded text nodes look unchanged. */
+@font-face {
+  font-family: 'AsyncGlyph';
+  src: url('/app-dist/fonts/aglyph-sans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #000000;
+  --bg-deep: #050505;
+  --sidebar: rgba(14, 14, 14, 0.9);
+  --card: #0e0e0e;
+  --card-hi: #171717;
+  --composer: #171717;
+  --bg-hover: rgba(255, 255, 255, 0.075);
+  --bg-active: rgba(255, 255, 255, 0.13);
+
+  --ink: rgba(255, 255, 255, 0.95);
+  --ink2: rgba(255, 255, 255, 0.68);
+  --ink3: rgba(255, 255, 255, 0.46);
+
+  --line: rgba(255, 255, 255, 0.09);
+  --line-hi: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.25);
+
+  /* Light Blue Brand Accents */
+  --brand: #f4f4f5;
+  --brand-hi: #ffffff;
+  --brand-fg: #09090b;
+  --brand-soft: rgba(255, 255, 255, 0.08);
+  --brand-border: rgba(255, 255, 255, 0.22);
+  --xmas-frost: #e4e4e7;
+
+  --btn-bg: #f1f5f9;
+  --btn-hover: #e2e8f0;
+  --btn-fg: #09090b;
+
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  --danger: #f87171;
+
+  --font-script: var(--font-sans);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t: 160ms var(--ease);
+  --top-h: 78px;
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.62);
+}
+
+html[data-theme="light"] {
+  --bg: #f6f9fc;
+  --bg-deep: #ebf2f8;
+  --sidebar: rgba(255, 255, 255, 0.82);
+  --card: rgba(255, 255, 255, 0.80);
+  --card-hi: rgba(255, 255, 255, 0.94);
+  --composer: rgba(255, 255, 255, 0.88);
+  --bg-hover: rgba(15, 23, 42, 0.05);
+  --bg-active: rgba(15, 23, 42, 0.09);
+
+  --ink: #18181b;
+  --ink2: #475569;
+  --ink3: #788596;
+
+  --line: rgba(15, 23, 42, 0.09);
+  --line-hi: rgba(15, 23, 42, 0.15);
+  --line-strong: rgba(15, 23, 42, 0.24);
+
+  --brand: #18181b;
+  --brand-hi: #000000;
+  --brand-fg: #ffffff;
+  --brand-soft: rgba(0, 0, 0, 0.06);
+  --brand-border: rgba(0, 0, 0, 0.18);
+  --xmas-frost: #52525b;
+
+  --btn-bg: #18181b;
+  --btn-hover: #000000;
+  --btn-fg: #ffffff;
+
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 22px 50px rgba(15, 23, 42, 0.14);
+}
+
+html[data-shield="1"][data-theme-variant] {
+  --font-sans: 'AsyncGlyph', 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'AsyncGlyph', 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script: var(--font-sans);
+}
+
+html[data-shield="1"] {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+html[data-shield="1"] .rev-quote {
+  font-family: var(--font-sans);
+}
+
+html[data-shield="1"] input,
+html[data-shield="1"] textarea,
+html[data-shield="1"] select,
+html[data-shield="1"] code,
+html[data-shield="1"] pre {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+html[data-shield="1"] code,
+html[data-shield="1"] pre {
+  font-family: var(--font-mono);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--line-hi); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+code, pre, kbd { font-family: var(--font-mono); }
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--bg-hover);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--ink2);
+}
+
+.serif {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.brand-script {
+  font-family: var(--font-sans) !important;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand);
+  margin-bottom: 4px;
+}

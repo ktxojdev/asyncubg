@@ -1,0 +1,103 @@
+{
+  "server": {
+    "name": "Midnight",
+    "icon": "/assets/midnight-crescent.png",
+    "membersCount": 1420
+  },
+  "categories": [
+    {
+      "id": "info",
+      "name": "INFO",
+      "channels": [
+        { "id": "rules", "name": "rules", "icon": "📖", "type": "text", "topic": "Community guidelines and server rules.", "readOnly": true },
+        { "id": "announcements", "name": "announcements", "icon": "📢", "type": "text", "topic": "Official Midnight announcements, updates, and releases.", "readOnly": true },
+        { "id": "support", "name": "support", "icon": "❓", "type": "text", "topic": "Get assistance with games, proxy, or server questions." },
+        { "id": "suggestions", "name": "suggestions", "icon": "📖", "type": "text", "topic": "Suggest new games, music, movies, or website features." }
+      ]
+    },
+    {
+      "id": "public",
+      "name": "PUBLIC",
+      "channels": [
+        { "id": "link-drops", "name": "link-drops", "icon": "< >", "type": "text", "topic": "Drop game links, proxy mirrors, and cool websites." },
+        { "id": "social-media", "name": "social-media", "icon": "🖼️", "type": "text", "topic": "Share social media handles, TikToks, clips, and tweets." },
+        { "id": "general", "name": "general", "icon": "💬", "type": "text", "topic": "General chat for everyone on Midnight." },
+        { "id": "voice-chat", "name": "voice-chat", "icon": "🔊", "type": "voice", "topic": "Open voice room with microphone audio and screen sharing." },
+        { "id": "use-ai", "name": "use-ai", "icon": "💬", "type": "text", "topic": "Interact with Midnight AI models and prompt sharing." }
+      ]
+    },
+    {
+      "id": "code",
+      "name": "CODE",
+      "channels": [
+        { "id": "hosting", "name": "hosting", "icon": "< >", "type": "text", "topic": "Web hosting tips, Vercel/Netlify deployments, and custom domains." },
+        { "id": "your-code", "name": "your-code", "icon": "< >", "type": "text", "topic": "Showcase your code snippets, GitHub repositories, and projects." }
+      ]
+    },
+    {
+      "id": "event",
+      "name": "EVENT",
+      "channels": [
+        { "id": "applications", "name": "applications", "icon": "📢", "type": "text", "topic": "Staff and tournament application submissions.", "readOnly": true }
+      ]
+    },
+    {
+      "id": "bug-reports",
+      "name": "BUG REPORTS",
+      "channels": [
+        { "id": "bug-reports", "name": "bug-reports", "icon": "📢", "type": "text", "topic": "Report broken games, media issues, or site bugs." }
+      ]
+    }
+  ],
+  "messages": {
+    "rules": [],
+    "announcements": [],
+    "support": [],
+    "suggestions": [],
+    "funding": [],
+    "link-drops": [],
+    "social-media": [],
+    "general": [],
+    "voice-chat": [],
+    "singlefile": [],
+    "use-ai": [],
+    "hosting": [],
+    "your-code": [],
+    "applications": [],
+    "bug-reports": []
+  },
+  "roles": {
+    "Omar Murad": "owner",
+    "Omar": "owner",
+    "ktxoj": "owner"
+  },
+  "roleDefinitions": {
+    "owner": { "name": "Owner", "color": "#ef4444", "shield": "🛡️", "priority": 1 },
+    "manager": { "name": "Manager", "color": "#ef4444", "shield": "👑", "priority": 2 },
+    "co-owner": { "name": "Co-Owner", "color": "#f97316", "shield": "🛡️", "priority": 3 },
+    "admin": { "name": "Admin", "color": "#a855f7", "shield": "🛡️", "priority": 4 },
+    "sr. mod": { "name": "Sr. Mod", "color": "#f59e0b", "shield": "🛡️", "priority": 5 },
+    "mod": { "name": "Mod", "color": "#3b82f6", "shield": "🛡️", "priority": 6 },
+    "verified": { "name": "Verified", "color": "#22c55e", "shield": "🛡️", "priority": 7 }
+  },
+  "bannedUsers": [],
+  "bannedDevices": [],
+  "timeouts": {},
+  "warns": {},
+  "friends": {},
+  "friendRequests": {},
+  "directMessages": {},
+  "groups": {},
+  "recruiters": {},
+  "userCoins": {
+    "Omar Murad": 1000,
+    "Omar": 1000,
+    "Guest": 136
+  },
+  "userStreaks": {
+    "Omar Murad": 1,
+    "Omar": 1,
+    "Guest": 1
+  },
+  "inventory": {}
+}

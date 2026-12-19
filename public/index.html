@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, minimum-scale=1, maximum-scale=5, initial-scale=1">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://cdn.classlink.com/production/launchpad/resources/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="https://cdn.classlink.com/production/launchpad/resources/images/favicon/favicon-32x32.png" sizes="32x32">
+  <link rel="icon" type="image/png" href="https://cdn.classlink.com/production/launchpad/resources/images/favicon/favicon-16x16.png" sizes="16x16">
+  <title>Login</title>
+  <link rel="stylesheet" type="text/css" href="https://cdn.classlink.com/production/launchpad/css/genericlogin/style.css">
+  <link href="https://cdn.classlink.com/beta/framework/stylesheets/clsheet.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800" rel="stylesheet">
+  <link href="https://cdn.classlink.com/production/public/libraries/fontawesome/css/all.min.css" rel="stylesheet" type="text/css">
+  <link rel="prefetch" href="/app">
+  <style>
+    body.lp-login-body { transition: opacity .45s cubic-bezier(.22,1,.36,1), transform .45s cubic-bezier(.22,1,.36,1); }
+    body.lp-login-body.shifting { opacity: 0; transform: scale(1.015); }
+    .lp-veil {
+      position: fixed; inset: 0; z-index: 99999; pointer-events: none; opacity: 0;
+      background: radial-gradient(70% 60% at 50% 45%, #071329 0%, #030408 100%);
+      transition: opacity .42s cubic-bezier(.22,1,.36,1);
+    }
+    .lp-veil.on { opacity: 1; }
+  </style>
+</head>
+<body class="lp-login-body">
+  <div class="lp-login-wrapper">
+    <div class="lp-login-content">
+      <div class="lp-login-left-bar">
+        <div class="lp-login-top-logo-container">
+          <img src="https://cdn.classlink.com/production/launchpad/img/genericlogin/ClassLink-Cloud-White.svg" alt="Classlink Logo" class="lp-login-top-logo-image">
+          <div class="lp-login-top-logo-text">ClassLink</div>
+        </div>
+        <div class="bg-cloud-container">
+          <img src="https://cdn.classlink.com/production/launchpad/img/genericlogin/cloud-bg.svg" alt="cloud logo" class="bg-cloud-image">
+        </div>
+      </div>
+
+      <div class="lp-login-content-main">
+        <div class="lp-login-logo-mobile">
+          <img src="https://cdn.classlink.com/production/launchpad/img/genericlogin/ClassLink-Cloud-White.svg" width="110" alt="Classlink Logo" class="lp-login-logo-mobile-image">
+          <div class="lp-login-logo-mobile-text">ClassLink</div>
+        </div>
+        <div class="search-box" id="generic_login">
+          <div class="lp-login-form-heading">
+            <div class="lp-login-form-header-text">Find your login page</div>
+            <a href="/app" class="button button-primary qc-button" title="Use QuickCard" id="clQuickBtn">
+              <i class="far fa-qrcode qr-icon"></i>
+              <span>Use QuickCard</span>
+            </a>
+          </div>
+          <div class="search-bar">
+            <input type="text" class="search-bar-input" placeholder="Search for your school or organization..." autocomplete="off">
+            <i class="far fa-search fa-lg search-icon"></i>
+            <button class="button-text label default use-location" type="button" title="Use my location">
+              <span class="label-icon"><i class="fas fa-map-marker-alt fa-lg"></i></span>
+              <span>USE MY LOCATION</span>
+            </button>
+          </div>
+          <div class="unable-find-sch">
+            Can't find your login page?
+            <button class="btn-login" type="button" id="clLoginHere">
+              <span><i class="fas fa-sign-in"></i></span>
+              <span class="label-text">Login here</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-login-footer">
+      <div class="lp-login-footer-nav-container">
+        <div class="lp-login-footer-logo-container">
+          <img src="https://cdn.classlink.com/production/launchpad/img/genericlogin/ClassLink-Cloud-White-OL_DS.svg" alt="" class="lp-login-footer-logo-container-image">
+          <div class="lp-login-footer-logo-container-text">&copy; 2026</div>
+        </div>
+        <div class="lp-login-footer-nav-buttons">
+          <a href="https://www.classlink.com/privacy" class="lp-login-footer-link" target="_blank" rel="noopener noreferrer">PRIVACY POLICY</a>
+          <a href="https://www.classlink.com/help" class="lp-login-footer-link" target="_blank" rel="noopener noreferrer">Help</a>
+          <a href="https://www.classlink.com/cdncheck" class="lp-login-footer-link" target="_blank" rel="noopener noreferrer">Browser Check</a>
+          <a href="/app" class="lp-login-footer-link">REMOTE LOGIN</a>
+          <a href="/app" class="lp-login-footer-link">DIRECT LOGIN</a>
+        </div>
+      </div>
+      <div class="lp-login-footer-app-links">
+        <a href="https://apps.apple.com/us/app/classlink-launchpad/id524297631?platform=ipad" target="_blank" rel="noopener noreferrer"><img src="https://cdn.classlink.com/production/launchpad/img/genericlogin/app-store-badge.png" alt="app store logo" class="lp-login-footer-app-links-1"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.classlink.launchpad.android&hl=en_US" target="_blank" rel="noopener noreferrer"><img src="https://cdn.classlink.com/production/launchpad/img/genericlogin/google-play-badge.png" alt="play store logo" class="lp-login-footer-app-links-2"></a>
+      </div>
+    </div>
+  </div>
+  <div class="lp-veil" id="lpVeil"></div>
+  <script>
+    (function () {
+      var done = false;
+      function enterAsync() {
+        if (done) return;
+        done = true;
+        document.body.classList.add('shifting');
+        var v = document.getElementById('lpVeil');
+        if (v) v.classList.add('on');
+        setTimeout(function () { window.location.replace('/app'); }, 420);
+      }
+      var t = setTimeout(enterAsync, 1050);
+      document.getElementById('clLoginHere')?.addEventListener('click', function () { clearTimeout(t); enterAsync(); });
+      document.getElementById('clQuickBtn')?.addEventListener('click', function (e) { e.preventDefault(); clearTimeout(t); enterAsync(); });
+      window.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === 'Escape') { clearTimeout(t); enterAsync(); } }, { once: true });
+    })();
+  </script>
+</body>
+</html>

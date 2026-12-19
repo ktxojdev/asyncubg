@@ -1,0 +1,49 @@
+name: Deploy frontend to S3
+
+# Every push to the main branch rebuilds the React client and syncs it to the S3 bucket
+# (asyncubg by default). You can also run it by hand from the Actions tab.
+#
+# One-time setup on GitHub (Settings -> Secrets and variables -> Actions):
+#   Secrets:   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY       (an IAM user that may write the bucket)
+#   Variables: ASYNC_API_BASE   = public HTTPS URL of the Node backend (e.g. https://async-backend.onrender.com)
+#              S3_BUCKET        = asyncubg            (optional, this is the default)
+#              AWS_REGION       = us-east-1          (optional, the region the bucket lives in)
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-s3-frontend
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+
+      - name: Build client and sync to S3
+        env:
+          S3_BUCKET: ${{ vars.S3_BUCKET || 'asyncubg' }}
+          API_BASE: ${{ vars.ASYNC_API_BASE }}
+          REBUILD: "1"
+        run: bash deploy/deploy-s3.sh

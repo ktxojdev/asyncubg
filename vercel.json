@@ -1,0 +1,101 @@
+{
+  "version": 2,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Service-Worker-Allowed", "value": "/" },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Cross-Origin-Embedder-Policy", "value": "credentialless" }
+      ]
+    },
+    {
+      "source": "/blox/(.*)",
+      "headers": [
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        { "key": "Cross-Origin-Embedder-Policy", "value": "credentialless" },
+        { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" }
+      ]
+    }
+  ],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 60,
+      "includeFiles": "{data/**,*-mirrors.json}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/blox",
+      "destination": "https://webblox-server-production.up.railway.app/blox/"
+    },
+    {
+      "source": "/blox/(.*)",
+      "destination": "https://webblox-server-production.up.railway.app/blox/$1"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js?__rewrite_path=/api/$1"
+    },
+    {
+      "source": "/stream/(.*)",
+      "destination": "/api/index.js?__rewrite_path=/stream/$1"
+    },
+    {
+      "source": "/ugs-files/(.*)",
+      "destination": "/api/index.js?__rewrite_path=/ugs-files/$1"
+    },
+    {
+      "source": "/games/v1/(.*)",
+      "destination": "/api/index.js?__rewrite_path=/games/v1/$1"
+    },
+    {
+      "source": "/cloud-covers/(.*)",
+      "destination": "/api/index.js?__rewrite_path=/cloud-covers/$1"
+    },
+    {
+      "source": "/cloud/v1/(.*)",
+      "destination": "/api/index.js?__rewrite_path=/cloud/v1/$1"
+    },
+    {
+      "source": "/channels/(.*)",
+      "destination": "/api/index.js?__rewrite_path=/channels/$1"
+    },
+    {
+      "source": "/cg/(.*)",
+      "destination": "/api/index.js?__rewrite_path=/cg/$1"
+    },
+    {
+      "source": "/embed/(.*)",
+      "destination": "/api/index.js?__rewrite_path=/embed/$1"
+    },
+    {
+      "source": "/proxy/async.png",
+      "destination": "/api/index.js?__rewrite_path=/proxy/async.png"
+    },
+    {
+      "source": "/assets/(.*)",
+      "destination": "/api/index.js?__rewrite_path=/assets/$1"
+    },
+    {
+      "source": "/bn/(.*)",
+      "destination": "/api/index.js?__rewrite_path=/bn/$1"
+    },
+    {
+      "source": "/app",
+      "destination": "/app-dist/index.html"
+    },
+    {
+      "source": "/app/(.*)",
+      "destination": "/app-dist/index.html"
+    },
+    {
+      "source": "/workspace.html",
+      "destination": "/app-dist/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/public/$1"
+    }
+  ]
+}

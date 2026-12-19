@@ -1,0 +1,230 @@
+{
+  "hero": {
+    "title": "VISIONQUEST",
+    "studio": "MARVEL TELEVISION",
+    "year": "2026",
+    "rating": "9.1",
+    "maturity": "TV-14",
+    "genres": [
+      "Sci-Fi & Fantasy",
+      "Drama"
+    ],
+    "description": "With a bounty on his head, Vision must confront his nature and resist Ultron's influence to survive.",
+    "backdrop": "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1920&q=80",
+    "stream_url": "https://vidsrc.me/embed/tv?imdb=tt13309990",
+    "trailer_id": "dQw4w9WgXcQ"
+  },
+  "services": [
+    {
+      "name": "Netflix",
+      "color": "#E50914",
+      "icon": "film"
+    },
+    {
+      "name": "Marvel",
+      "color": "#ED1D24",
+      "icon": "shield"
+    },
+    {
+      "name": "Disney+",
+      "color": "#113CCF",
+      "icon": "sparkles"
+    },
+    {
+      "name": "HBO Max",
+      "color": "#5822B4",
+      "icon": "tv"
+    },
+    {
+      "name": "Apple TV+",
+      "color": "#333333",
+      "icon": "monitor"
+    },
+    {
+      "name": "Prime Video",
+      "color": "#00A8E1",
+      "icon": "play-circle"
+    },
+    {
+      "name": "Crunchyroll",
+      "color": "#F47521",
+      "icon": "flame"
+    },
+    {
+      "name": "Hulu",
+      "color": "#1CE783",
+      "icon": "layers"
+    }
+  ],
+  "categories": [
+    {
+      "title": "Trending Movies",
+      "items": [
+        {
+          "id": "m1",
+          "title": "Dune: Part Two",
+          "year": "2024",
+          "rating": "8.6",
+          "type": "Movie",
+          "genre": "Sci-Fi",
+          "image": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=500&q=80",
+          "desc": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
+          "stream_url": "https://vidsrc.cc/v2/embed/movie/693134"
+        },
+        {
+          "id": "m2",
+          "title": "Deadpool & Wolverine",
+          "year": "2024",
+          "rating": "7.9",
+          "type": "Movie",
+          "genre": "Action",
+          "image": "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=500&q=80",
+          "desc": "Wolverine is recovering when he crosses paths with the loudmouth Deadpool to defeat a common enemy.",
+          "stream_url": "https://vidsrc.cc/v2/embed/movie/533535"
+        },
+        {
+          "id": "m3",
+          "title": "Oppenheimer",
+          "year": "2023",
+          "rating": "8.9",
+          "type": "Movie",
+          "genre": "Biography / Drama",
+          "image": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80",
+          "desc": "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+          "stream_url": "https://vidsrc.cc/v2/embed/movie/872585"
+        },
+        {
+          "id": "m4",
+          "title": "Interstellar",
+          "year": "2014",
+          "rating": "8.7",
+          "type": "Movie",
+          "genre": "Sci-Fi / Adventure",
+          "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=500&q=80",
+          "desc": "When Earth becomes uninhabitable, a farmer and ex-NASA pilot is tasked with piloting a spacecraft to find a new planet.",
+          "stream_url": "https://vidsrc.cc/v2/embed/movie/157336"
+        },
+        {
+          "id": "m5",
+          "title": "Spider-Man: Across the Spider-Verse",
+          "year": "2023",
+          "rating": "8.7",
+          "type": "Animation",
+          "genre": "Action / Adventure",
+          "image": "https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=500&q=80",
+          "desc": "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People charged with protecting its existence.",
+          "stream_url": "https://vidsrc.cc/v2/embed/movie/569094"
+        },
+        {
+          "id": "m6",
+          "title": "The Batman",
+          "year": "2022",
+          "rating": "7.8",
+          "type": "Movie",
+          "genre": "Action / Crime",
+          "image": "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=500&q=80",
+          "desc": "When a sadistic serial killer begins murdering key political figures in Gotham, Batman is forced to investigate.",
+          "stream_url": "https://vidsrc.cc/v2/embed/movie/414906"
+        }
+      ]
+    },
+    {
+      "title": "Popular TV Shows",
+      "items": [
+        {
+          "id": "s1",
+          "title": "Stranger Things",
+          "year": "2025",
+          "rating": "8.7",
+          "type": "Series",
+          "genre": "Sci-Fi / Horror",
+          "image": "https://images.unsplash.com/photo-1509281373149-e957c6296406?auto=format&fit=crop&w=500&q=80",
+          "desc": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.",
+          "stream_url": "https://vidsrc.cc/v2/embed/tv/66732"
+        },
+        {
+          "id": "s2",
+          "title": "The Last of Us",
+          "year": "2023",
+          "rating": "8.8",
+          "type": "Series",
+          "genre": "Action / Drama",
+          "image": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=500&q=80",
+          "desc": "After a global pandemic destroys civilization, a hardened survivor takes charge of a 14-year-old girl who may be humanity's last hope.",
+          "stream_url": "https://vidsrc.cc/v2/embed/tv/100088"
+        },
+        {
+          "id": "s3",
+          "title": "Arcane",
+          "year": "2024",
+          "rating": "9.0",
+          "type": "Animation",
+          "genre": "Action / Sci-Fi",
+          "image": "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=500&q=80",
+          "desc": "Set in utopian Piltover and the oppressed underground of Zaun, the story follows the origins of two iconic League champions.",
+          "stream_url": "https://vidsrc.cc/v2/embed/tv/94605"
+        },
+        {
+          "id": "s4",
+          "title": "Fallout",
+          "year": "2024",
+          "rating": "8.4",
+          "type": "Series",
+          "genre": "Action / Sci-Fi",
+          "image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=500&q=80",
+          "desc": "In a future, post-apocalyptic Los Angeles brought about by nuclear decimation, citizens must live in underground bunkers to protect themselves from radiation.",
+          "stream_url": "https://vidsrc.cc/v2/embed/tv/106379"
+        }
+      ]
+    },
+    {
+      "title": "Top Anime & Animation",
+      "items": [
+        {
+          "id": "a1",
+          "title": "Attack on Titan",
+          "year": "2023",
+          "rating": "9.1",
+          "type": "Anime",
+          "genre": "Dark Fantasy",
+          "image": "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=500&q=80",
+          "desc": "After his hometown is destroyed and his mother is killed, young Eren Jaeger vows to cleanse the earth of the giant humanoid Titans.",
+          "stream_url": "https://vidsrc.cc/v2/embed/tv/1429"
+        },
+        {
+          "id": "a2",
+          "title": "Jujutsu Kaisen",
+          "year": "2023",
+          "rating": "8.6",
+          "type": "Anime",
+          "genre": "Supernatural / Action",
+          "image": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=500&q=80",
+          "desc": "A boy swallows a cursed talisman and becomes cursed himself. He enters a shaman's school to be able to locate the demon's other body parts.",
+          "stream_url": "https://vidsrc.cc/v2/embed/tv/95479"
+        },
+        {
+          "id": "a3",
+          "title": "Demon Slayer",
+          "year": "2024",
+          "rating": "8.6",
+          "type": "Anime",
+          "genre": "Action / Historical",
+          "image": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=500&q=80",
+          "desc": "A family is attacked by demons and only two members survive - Tanjiro and his sister Nezuko, who is turning into a demon herself.",
+          "stream_url": "https://vidsrc.cc/v2/embed/tv/85937"
+        },
+        {
+          "id": "a4",
+          "title": "Solo Leveling",
+          "year": "2024",
+          "rating": "8.5",
+          "type": "Anime",
+          "genre": "Fantasy / Action",
+          "image": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=500&q=80",
+          "desc": "In a world where hunters must battle deadly monsters to protect humanity, Sung Jinwoo is notoriously known as the weakest hunter of all.",
+          "stream_url": "https://vidsrc.cc/v2/embed/tv/205624"
+        }
+      ]
+    }
+  ]
+}

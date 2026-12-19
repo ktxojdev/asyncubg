@@ -1,0 +1,70 @@
+{
+  "users": [
+    {
+      "id": "usr_1792030529160",
+      "username": "testuser_1792030529132",
+      "email": "testuser_1792030529132@example.com",
+      "passwordHash": "9b887447ba120b521338ab57e6ad80db68c74253616c2d7132b34981f020f58a8971df4b03171f4bdead80280bb4d22b4d52b1fa7e0caed8e3e2323927881d9e",
+      "salt": "86bb21a8de9be0157b83b588ae88848b",
+      "createdAt": 1792030529160,
+      "data": {
+        "bookmarks": [
+          "https://youtube.com"
+        ],
+        "favorites": [],
+        "settings": {
+          "theme": "midnight"
+        },
+        "customTabs": []
+      }
+    },
+    {
+      "id": "usr_1793326986858_198",
+      "username": "omarmurad_test",
+      "email": "",
+      "role": "member",
+      "verified": true,
+      "passwordHash": "7666b52e960e323a9dbf29dda6af3b465edf3d987e09cea35cd5ab3910a59dec88c2dfb57107155b74c012ed811bb698d50e99abe2a3eff90b3b16eea8ce18e4",
+      "salt": "76bb624e8142ce05a947b94b0f654033",
+      "createdAt": 1793326986858,
+      "updatedAt": 1793326986879,
+      "data": {
+        "profile": {
+          "displayName": "Omar",
+          "avatar": "https://api.dicebear.com/7.x/bottts/svg?seed=omarmurad_test",
+          "bannerColor": "#1d4ed8",
+          "bio": "Midnight member",
+          "customStatus": "",
+          "role": "member",
+          "verified": true
+        },
+        "music": {
+          "likedTracks": [],
+          "recentTracks": [],
+          "favoriteArtists": [],
+          "playlists": []
+        },
+        "games": {
+          "favorites": [],
+          "recentlyPlayed": [],
+          "playCount": {}
+        },
+        "movies": {
+          "watchlist": [],
+          "recentlyWatched": []
+        },
+        "bookmarks": [],
+        "favorites": [],
+        "settings": {
+          "theme": "cherri",
+          "bg": "aurora",
+          "proxyEngine": "ultraviolet",
+          "searchEngine": "https://duckduckgo.com/?q=",
+          "bgScene": "aurora"
+        },
+        "customTabs": []
+      }
+    }
+  ],
+  "updatedAt": 1797635091879
+}

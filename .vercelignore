@@ -1,0 +1,26 @@
+node_modules
+.git
+.wrangler
+.netlify
+cloudflare
+cloudflare-worker.js
+cloudflare-mirror-worker.js
+temp_ugs_repo
+scratch_*
+download_ugs_games.js
+public/ugs-files
+downloads
+family-os
+grand-v
+grand-v-launcher
+playgta5
+topic3_extracted
+vm-server
+lifehome
+macified-windows
+netlify-proxy-dist
+*.map
+
+# Never bundle local secrets into deployments
+.env
+.env.*

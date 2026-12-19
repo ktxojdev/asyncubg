@@ -1,0 +1,17 @@
+Firefox VM for Async
+====================
+
+public/firefox-vm/ is an unmodified-build redistribution of the prebuilt
+"chrome-demo" of HeyPuter/firefox-wasm v0.0.1 (Gecko / Firefox compiled to
+WebAssembly), with only branding text changed in index.html and the JS bundle.
+
+  Upstream: https://github.com/HeyPuter/firefox-wasm (release v0.0.1)
+  License:  Mozilla Public License 2.0 - see LICENSE in this folder
+  Engine:   gecko.wasm.zst + chrome-assets.tar.zst (prebuilt release assets)
+
+Serving notes:
+- Must be served by the Node server (not plain S3), because the page needs
+  Cross-Origin-Opener-Policy: same-origin and Cross-Origin-Embedder-Policy:
+  require-corp headers to be cross-origin isolated.
+- Networking goes through a Wisp WebSocket at /firefox-vm/wisp/ on the same
+  server (the wisp-js server is mounted in server.js).

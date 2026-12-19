@@ -1,0 +1,1385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Khan Academy | Free Online Courses, Lessons &amp; Practice</title>
+  <link id="cloak-icon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1L3 8.5v15L16 31l13-7.5v-15L16 1z' fill='%2314bf96'/%3E%3Cpath d='M16 9.5a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2zm-6.5 6.4c3.6 0 6.1 2.2 6.5 5.4v2.7h-.4c-4.4 0-7.6-3.1-7.6-7.6v-.5h1.5zm13 0h1.5v.5c0 4.5-3.2 7.6-7.6 7.6H16v-2.7c.4-3.2 2.9-5.4 6.5-5.4z' fill='%23fff'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var map = {
+          khan: ['Khan Academy | Free Online Courses, Lessons & Practice', "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1L3 8.5v15L16 31l13-7.5v-15L16 1z' fill='%2314bf96'/%3E%3Cpath d='M16 9.5a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2zm-6.5 6.4c3.6 0 6.1 2.2 6.5 5.4v2.7h-.4c-4.4 0-7.6-3.1-7.6-7.6v-.5h1.5zm13 0h1.5v.5c0 4.5-3.2 7.6-7.6 7.6H16v-2.7c.4-3.2 2.9-5.4 6.5-5.4z' fill='%23fff'/%3E%3C/svg%3E"],
+          classroom: ['Home - Classroom', 'https://ssl.gstatic.com/classroom/favicon.png'],
+          drive: ['My Drive - Google Drive', 'https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png'],
+          docs: ['Untitled document - Google Docs', 'https://ssl.gstatic.com/docs/documents/images/kix-favicon7.ico'],
+          canvas: ['Dashboard', 'https://du11hjcvx0uqb.cloudfront.net/dist/images/favicon-e10d657a73.ico'],
+          sheets: ['Untitled spreadsheet - Google Sheets', 'https://ssl.gstatic.com/images/branding/product/1x/sheets_2020q4_32dp.png']
+        };
+        var id = localStorage.getItem('async_tab_cloak') || 'khan';
+        var item = map[id] || map.khan;
+        document.title = item[0];
+        var el = document.getElementById('cloak-icon');
+        if (el) el.href = item[1];
+        if (localStorage.getItem('async_xmas') !== '0') {
+          document.documentElement.classList.add('xmas');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="description" content="Learn for free about math, art, computer programming, economics, physics, chemistry, biology, and more.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06060a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+  <link rel="preconnect" href="https://vidy.st" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/css/async.css?v=88">
+</head>
+<body class="os-body">
+  <div class="os-bg" aria-hidden="true">
+    <canvas id="rbBgCanvas"></canvas>
+    <div class="os-bg__glow"></div>
+    <div class="spot" id="spot"></div>
+  </div>
+  <canvas id="rain" aria-hidden="true"></canvas>
+
+  <!-- TOP MENU BAR + DYNAMIC ISLAND -->
+  <header class="os-top" id="osTopBar">
+    <div class="os-top__left">
+      <button class="os-brand" data-go="home" type="button" aria-label="Async Home">
+        <i class="fa-solid fa-cloud" style="color:var(--brand);font-size:14px;" aria-hidden="true"></i>
+        <span>async</span>
+      </button>
+      <span class="os-top__app" id="osAppTitle">Home</span>
+    </div>
+
+    <div class="os-top__center">
+      <button class="di" id="dynamicIsland" type="button" aria-label="Dynamic Island">
+        <span class="di__pulse"></span>
+        <span class="di__label" id="diText">async</span>
+        <span class="di__wave" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <div class="di-pop" id="diPop" hidden>
+        <div class="di-pop__head">
+          <span>async</span>
+          <span class="di-pop__badge">System</span>
+        </div>
+        <div class="di-pop__row">
+          <button class="di-pop__act" type="button" id="diOpenSiri">Ask Aiden</button>
+          <button class="di-pop__act" type="button" data-go="music">Entertainment</button>
+          <button class="di-pop__act" type="button" data-go="games">Games</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="os-top__right">
+      <button class="os-top__pill" id="siriAiBtn" type="button" title="System AI (⌘J)">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3z"/></svg>
+        <span>AI</span>
+      </button>
+      <button class="os-top__pill" id="palBtn" type="button" aria-label="Spotlight Search">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m21 21-4.34-4.34"/>
+          <circle cx="11" cy="11" r="8"/>
+        </svg>
+        <kbd>⌘K</kbd>
+      </button>
+      <button class="os-top__pill" id="ccBtn" type="button" aria-label="Control Center">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7h16"/><circle cx="9" cy="7" r="2.2" fill="currentColor"/>
+          <path d="M4 17h16"/><circle cx="15" cy="17" r="2.2" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="isl__acct" id="acctBtn" type="button" aria-label="Account">
+        <span class="isl__av" id="acctAv">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <span id="acctName">Sign In</span>
+      </button>
+      <span class="os-batt" id="osBatt" hidden></span>
+      <span class="os-clock" id="osClock">Dec 4 · 12:00</span>
+    </div>
+
+    <!-- CONTROL CENTER POPOVER -->
+    <div class="cc-panel" id="ccPanel" hidden>
+      <div class="cc-panel__title">Control Center</div>
+      <label class="cc-row">
+        <span>Light Mode</span>
+        <input type="checkbox" class="ios-sw" id="ccThemeSw">
+      </label>
+      <label class="cc-row">
+        <span>Animate Background</span>
+        <input type="checkbox" class="ios-sw" id="ccWaveSw" checked>
+      </label>
+      <div class="cc-themes">
+        <span>Layout</span>
+        <div class="cc-themes__pills">
+          <button type="button" class="cc-wp on" data-cclayout="normal">Normal</button>
+          <button type="button" class="cc-wp" data-cclayout="os">OS</button>
+        </div>
+      </div>
+      <div class="cc-themes">
+        <span>Navigation</span>
+        <div class="cc-themes__pills" style="grid-template-columns:repeat(4,1fr);">
+          <button type="button" class="cc-wp on" data-ccnav="top">Top</button>
+          <button type="button" class="cc-wp" data-ccnav="dock">Dock</button>
+          <button type="button" class="cc-wp" data-ccnav="left">Left</button>
+          <button type="button" class="cc-wp" data-ccnav="right">Right</button>
+        </div>
+      </div>
+      <div class="cc-themes">
+        <span>Wallpaper</span>
+        <div class="cc-themes__pills cc-themes__pills--5">
+          <button type="button" class="cc-wp on" data-wp="heatwave">Heatwave</button>
+          <button type="button" class="cc-wp" data-wp="gradient-ascii">ASCII</button>
+          <button type="button" class="cc-wp" data-wp="pattern-waves">Waves</button>
+          <button type="button" class="cc-wp" data-wp="micro-slats">Slats</button>
+          <button type="button" class="cc-wp" data-wp="dot-field">Field</button>
+        </div>
+      </div>
+      <button type="button" class="btn btn--sm" id="ccRunSetup" style="width:100%;">Re-run Onboarding Setup</button>
+    </div>
+  </header>
+
+  <!-- ADAPTIVE NAVIGATION (DOCK / SIDEBAR LEFT / SIDEBAR RIGHT / TOP NAVBAR) -->
+  <header class="mac-dock-wrap" id="isl">
+    <nav class="isl__nav mac-dock" id="nav" aria-label="Navigation">
+      <span class="isl__ghost" id="navGhost"></span>
+      <span class="isl__pill" id="navPill"></span>
+      <button class="isl__b on" data-go="home" type="button" data-tip="Home">
+        <span class="dock-ico">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </span>
+        <span class="dock-lbl">Home</span>
+        <span class="dock-tip">Home</span>
+      </button>
+      <button class="isl__b" data-go="games" type="button" data-tip="Games">
+        <span class="dock-ico">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+        </span>
+        <span class="dock-lbl">Games</span>
+        <span class="dock-tip">Games</span>
+      </button>
+      <button class="isl__b" data-go="web" type="button" data-tip="Browser">
+        <span class="dock-ico">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        </span>
+        <span class="dock-lbl">Browser</span>
+        <span class="dock-tip">Browser</span>
+      </button>
+      <button class="isl__b" data-go="music" type="button" data-tip="Music">
+        <span class="dock-ico">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </span>
+        <span class="dock-lbl">Music</span>
+        <span class="dock-tip">Music</span>
+      </button>
+      <button class="isl__b" data-go="movies" type="button" data-tip="Movies &amp; TV">
+        <span class="dock-ico">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="dock-lbl">Movies &amp; TV</span>
+        <span class="dock-tip">Movies &amp; TV</span>
+      </button>
+      <button class="isl__b" data-go="ai" type="button" data-tip="AI">
+        <span class="dock-ico dock-ico--blue">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+        </span>
+        <span class="dock-lbl">AI</span>
+        <span class="dock-tip">AI</span>
+      </button>
+      <button class="isl__b" data-go="vm" type="button" data-tip="VM">
+        <span class="dock-ico">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+        </span>
+        <span class="dock-lbl">VM</span>
+        <span class="dock-tip">VM</span>
+      </button>
+      <button class="isl__b" data-go="links" type="button" data-tip="Links">
+        <span class="dock-ico">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </span>
+        <span class="dock-lbl">Links</span>
+        <span class="dock-tip">Links</span>
+      </button>
+      <button class="isl__b" data-go="set" type="button" data-tip="Settings">
+        <span class="dock-ico">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <span class="dock-lbl">Settings</span>
+        <span class="dock-tip">Settings</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- ECHO-STYLE HOME -->
+    <section class="view on" id="v-home">
+      <div class="hero" id="hero">
+        <div class="hero-mosaic" id="heroMosaic" aria-hidden="true"></div>
+        <div class="hero__in" id="heroIn">
+          <div class="hero-pill"><i class="hero-pill__dot"></i><span id="heroCountPill">850+ titles ready</span></div>
+          <h1 class="hero-logo hero-logo--gordita" id="mark" aria-label="async">
+            <span class="hero-logo__shimmer">async</span>
+          </h1>
+          <p class="hero-sub">Play anything. Open anywhere. Nothing to install.</p>
+          <button class="sbar sbar--liquid draw" id="homeSearch" type="button">
+            <svg class="sbar__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="sbar__t">Search the library</span>
+            <span class="sbar__k"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+          </button>
+          <div class="hero-ctas" id="cta">
+            <button class="btn btn--white" data-go="games" type="button">Browse the library &rarr;</button>
+            <button class="btn" id="homeSurpriseBtn" type="button"><i class="fa-solid fa-dice"></i> Surprise me</button>
+            <button class="btn" type="button" data-dc><i class="fa-brands fa-discord" style="color:#818cf8"></i> Discord</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HANDPICKED / FEATURED COVERFLOW -->
+      <section class="sec" id="featuredSec">
+        <header class="sec__h sec__h--row">
+          <div>
+            <span class="eyebrow">Handpicked</span>
+            <h2>Featured</h2>
+          </div>
+          <div class="cf-arrows">
+            <button class="ibtn" id="cfPrev" type="button" aria-label="Previous">&lsaquo;</button>
+            <button class="ibtn" id="cfNext" type="button" aria-label="Next">&rsaquo;</button>
+          </div>
+        </header>
+        <div class="cf-stage" id="cfStage"></div>
+        <div class="cf-bar" id="cfBar"></div>
+      </section>
+
+      <!-- BROWSE BY KIND / COLLECTIONS -->
+      <section class="sec" id="collectionsSec">
+        <header class="sec__h sec__h--row">
+          <div>
+            <span class="eyebrow">Browse by kind</span>
+            <h2>Collections</h2>
+          </div>
+          <button class="btn btn--sm" data-go="games" type="button">See everything &rarr;</button>
+        </header>
+        <div class="col-bento" id="collectionsGrid"></div>
+      </section>
+
+      <!-- KEEP EXPLORING / SOMETHING NEW -->
+      <section class="sec" id="exploreSec">
+        <header class="sec__h">
+          <div>
+            <span class="eyebrow">Keep exploring</span>
+            <h2>Something new</h2>
+          </div>
+        </header>
+        <div class="drift-wall" id="homeDriftWall"></div>
+      </section>
+
+      <!-- BOTTOM CTA BANNER -->
+      <section class="cta-banner">
+        <h2 id="ctaBannerCount">850+ titles. One tab.</h2>
+        <p>New titles land on their own. Join the Discord for fresh links, updates and backups if one ever stops working.</p>
+        <div class="hero-ctas">
+          <button class="btn btn--white" data-go="games" type="button">Browse the library &rarr;</button>
+          <button class="btn" type="button" data-dc><i class="fa-brands fa-discord" style="color:#818cf8"></i> Join the Discord</button>
+        </div>
+      </section>
+
+      <footer class="async-foot">
+        <div class="async-foot__glass">
+          <div class="async-foot__brand">
+            <span class="os-brand__dot"></span>
+            <div>
+              <strong>async</strong>
+            </div>
+          </div>
+          <nav class="async-foot__links" aria-label="Footer">
+            <button type="button" data-go="games">Games</button>
+            <button type="button" data-go="web">Apps</button>
+            <button type="button" data-go="music">Entertainment</button>
+            <button type="button" data-go="ai">AI</button>
+            <button type="button" data-go="vm">VM</button>
+            <button type="button" data-go="set">Settings</button>
+            <button type="button" data-dc>Discord</button>
+          </nav>
+        </div>
+      </footer>
+    </section>
+
+    <!-- GAMES LIBRARY -->
+    <section class="view page page--wide" id="v-games">
+      <header class="phead phead--row">
+        <div>
+          <span class="eyebrow">Library</span>
+          <h1 class="h1">Games</h1>
+          <p class="sub"><b id="libCount">0</b> <span id="libCountL"></span></p>
+        </div>
+        <div class="phead__r">
+          <div class="field">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+            <input id="libQ" type="search" placeholder="Search games" autocomplete="off">
+            <button id="libClear" type="button" hidden aria-label="Clear">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <div class="seg" id="sortSeg">
+            <span class="seg__p"></span>
+            <button class="on" data-sort="hot" type="button">Popular</button>
+            <button data-sort="az" type="button">A-Z</button>
+          </div>
+        </div>
+      </header>
+      <section class="cloud-sec" id="cloudSliderSec" aria-label="Async Cloud Gaming">
+        <div class="cloud-head">
+          <div class="cloud-head__l">
+            <span class="cloud-badge"><i class="fa-solid fa-cloud"></i> Async Cloud Gaming</span>
+          </div>
+          <div class="cloud-head__r">
+            <button class="cloud-nav" id="cloudPrev" type="button" aria-label="Previous cloud games"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="cloud-nav" id="cloudNext" type="button" aria-label="Next cloud games"><i class="fa-solid fa-chevron-right"></i></button>
+            <button class="btn cloud-hub-btn" id="cloudHubBtn" type="button"><i class="fa-solid fa-arrow-up-right-from-square"></i> All Cloud</button>
+          </div>
+        </div>
+        <div class="cloud-track" id="cloudTrack"></div>
+      </section>
+      <div class="drift-wall" id="gamesDriftWall" aria-label="Featured Games"></div>
+      <div class="chipbar"><div class="chips" id="libChips"><span class="chips__p" id="chipsP"></span></div></div>
+      <div class="g" id="libGrid"></div>
+      <div class="empty" id="libEmpty" hidden>
+        <p>Nothing matched your search.</p>
+        <button class="btn" id="resetLibBtn" type="button">Reset Filters</button>
+      </div>
+      <div class="more" id="moreRow" hidden>
+        <button class="btn" id="moreBtn" type="button">Show More</button>
+        <button class="link" id="allBtn" type="button">Show All</button>
+      </div>
+    </section>
+
+    <!-- MUSIC STREAMING PLAYER VIEW -->
+    <section class="view" id="v-music">
+      <div class="mus-shell" id="musicRoot"></div>
+    </section>
+
+    <!-- MOVIES & TV TMDB EXPLORER VIEW -->
+    <section class="view" id="v-movies">
+      <div class="mov-shell" id="moviesRoot"></div>
+    </section>
+
+    <!-- AI WORKSPACE VIEW -->
+    <section class="view" id="v-ai">
+      <div class="ai-shell" id="aiRoot"></div>
+    </section>
+
+    <!-- PROFILE & CUSTOMIZATION -->
+    <section class="view page page--wide" id="v-profile">
+      <div id="profileRoot"></div>
+    </section>
+
+    <!-- ROBLOX DISCOVERY & CLOUD / WEBBLOX STAGE -->
+    <section class="view" id="v-roblox">
+      <!-- Library View (Immediate WebBlox / Roblox Discovery UI) -->
+      <div class="page page--wide rbx-catalog" id="robloxCatalog">
+        <header class="phead phead--row">
+          <div>
+            <span class="eyebrow">WebBlox</span>
+            <h1 class="h1">Roblox</h1>
+            <p class="sub">Browse Roblox experiences and launch straight in-browser.</p>
+          </div>
+          <form class="field" id="robloxSearchForm" style="width:min(360px,100%);" autocomplete="off">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+            <input id="robloxSearchIn" type="search" placeholder="Search games, authors, or Place ID..." autocomplete="off">
+          </form>
+        </header>
+
+        <div class="rbx-auth-card">
+          <div class="rbx-auth-card__l">
+            <span class="rbx-logo-box" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M5.4 2 2 18.6 18.6 22 22 5.4 5.4 2Zm8.4 11.7-3.5-.7.7-3.5 3.5.7-.7 3.5Z"/></svg>
+            </span>
+            <div>
+              <h2 id="rbxAccountTitle">WebBlox Ready</h2>
+              <p id="rbxAccountSub">Sign in with Roblox once to play any experience.</p>
+            </div>
+          </div>
+          <div class="rbx-auth-card__r">
+            <button class="btn btn--sm" id="rbxSignInOpenBtn" type="button">Sign in with Roblox</button>
+            <button class="btn btn--sm" id="robloxUnlinkBtn" type="button" hidden>Sign out</button>
+            <button class="btn btn--solid btn--sm" id="robloxLaunchBtn" type="button">
+              <svg class="ic" viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;"><polygon points="6 4 20 12 6 20"/></svg>
+              <span>Open WebBlox</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mus-tabs" id="robloxChips" style="margin-bottom:18px;">
+          <button class="mus-tab on" type="button" data-rq="popular">Trending</button>
+          <button class="mus-tab" type="button" data-rq="anime">Anime</button>
+          <button class="mus-tab" type="button" data-rq="simulator">Simulator</button>
+          <button class="mus-tab" type="button" data-rq="obby">Obby</button>
+          <button class="mus-tab" type="button" data-rq="shooter">FPS</button>
+          <button class="mus-tab" type="button" data-rq="roleplay">Roleplay</button>
+        </div>
+
+        <div class="rbx-grid" id="robloxGrid">
+          <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--ink-3);">Loading Roblox experiences...</div>
+        </div>
+      </div>
+
+      <!-- Experience Details Page (like real Roblox: screenshots, media, description, stats, Play button) -->
+      <div class="page page--wide rbx-detail" id="rbxDetail">
+        <div style="margin-bottom:16px;">
+          <button class="btn btn--sm" id="rbxDetailBackBtn" type="button">&larr; Back to Experiences</button>
+        </div>
+        <div class="rbx-detail__grid">
+          <div class="rbx-detail__media">
+            <div class="rbx-detail__hero" id="rbxDetailHero"></div>
+            <div class="rbx-detail__thumbs" id="rbxDetailThumbs"></div>
+          </div>
+          <div class="rbx-detail__info">
+            <h1 id="rbxDetailTitle" style="font-size:28px;font-weight:760;letter-spacing:-.02em;line-height:1.15;">Experience</h1>
+            <p id="rbxDetailCreator" style="font-size:14px;color:var(--ink-2);margin:6px 0 16px;">by Creator</p>
+            <button class="btn btn--solid" id="rbxDetailPlayBtn" type="button" style="width:100%;height:48px;font-size:15px;margin-bottom:18px;">
+              <svg class="ic" viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px;"><polygon points="6 4 20 12 6 20"/></svg>
+              <span>Play</span>
+            </button>
+            <div class="rbx-detail__stats" id="rbxDetailStats"></div>
+            <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);">
+              <h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin-bottom:8px;">Description</h3>
+              <p id="rbxDetailDesc" style="font-size:13.5px;line-height:1.6;color:var(--ink-2);white-space:pre-wrap;max-height:240px;overflow-y:auto;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live WebBlox Stage (Cloud VM removed) -->
+      <div class="wb-shell rbx-stage-wrap" id="robloxStage">
+        <div class="wb-bar">
+          <button class="btn btn--sm" id="robloxBackBtn" type="button" style="height:34px;padding:0 14px;">&larr; Details</button>
+          <button class="ibtn" id="robloxReloadBtn" type="button" aria-label="Reload Roblox" title="Reload">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          </button>
+          <div class="wb-url" style="justify-content:space-between;padding:0 14px;">
+            <span id="robloxStageTitle" style="font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">AsyncBlox</span>
+            <span id="robloxStageUrl" style="font:500 11px var(--mono);color:var(--ink-3);">/blox/</span>
+          </div>
+          <button class="ibtn" id="robloxPopBtn" type="button" aria-label="Open Full Tab" title="Open Full Tab">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </button>
+          <button class="ibtn" id="robloxFullBtn" type="button" aria-label="Fullscreen" title="Fullscreen">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+        </div>
+        <div class="wb-stage">
+          <div class="wstate" id="robloxBoot" hidden>
+            <div class="spin"></div>
+            <p id="robloxBootText" style="margin:0;color:var(--ink-2);font-size:14px;">Connecting to AsyncBlox...</p>
+          </div>
+          <iframe class="wb-frame on" id="robloxFrame" title="AsyncBlox Web Client" allow="autoplay; fullscreen; gamepad; pointer-lock; clipboard-read; clipboard-write; cross-origin-isolated"></iframe>
+        </div>
+      </div>
+
+      <!-- In-Page WebBlox Sign-In Modal (Truffled-style proxied Roblox login) -->
+      <div class="rbx-modal" id="rbxSignInModal" hidden>
+        <div class="rbx-modal__box">
+          <div class="rbx-modal__hd">
+            <div class="rbx-modal__title">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#7dd3fc"><path d="M5.4 2 2 18.6 18.6 22 22 5.4 5.4 2Zm8.4 11.7-3.5-.7.7-3.5 3.5.7-.7 3.5Z"/></svg>
+              <span>Sign in with Roblox</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="btn btn--sm" id="rbxModalSkipBtn" type="button">Launch Anyway</button>
+              <button class="ibtn" id="rbxModalCloseBtn" type="button" aria-label="Close">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+          </div>
+          <iframe class="rbx-modal__frame" id="rbxSignInFrame" title="Roblox Sign In"></iframe>
+          <div class="rbx-modal__ft">
+            <span id="rbxModalStatus">Sign in above (Email One-Time Code works fastest). Auto-detecting session...</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="link" id="rbxModalCookieToggle" type="button" style="font-size:12px;">Paste cookie</button>
+              <button class="btn btn--solid btn--sm" id="rbxModalDoneBtn" type="button">I signed in &rarr;</button>
+            </div>
+          </div>
+          <form class="rbx-modal__cookie" id="rbxManualLinkForm" hidden autocomplete="off">
+            <input class="pk-input" id="rbxCookieIn" type="password" placeholder="Paste .ROBLOSECURITY cookie" style="flex:1;min-width:0;height:34px;">
+            <button class="btn btn--solid btn--sm" id="rbxVerifyLinkBtn" type="submit">Save</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINIMALIST TOP-TAB GLASS WEB BROWSER -->
+    <section class="view" id="v-web">
+      <div class="wb-shell">
+        <div class="wb-tabstrip">
+          <div class="wb-tabs-row" id="wbTabs"></div>
+          <button class="wb-add" id="wbNewTab" type="button" aria-label="New Tab" title="New Tab">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          </button>
+        </div>
+
+        <div class="wb-bar">
+          <button class="ibtn" id="wBack" type="button" aria-label="Back">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="ibtn" id="wFwd" type="button" aria-label="Forward">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="ibtn" id="wReload" type="button" aria-label="Reload">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+          </button>
+
+          <form class="wb-url" id="wbForm" autocomplete="off">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+            <input id="wbUrlInput" type="text" placeholder="Search Google or enter URL" spellcheck="false" autocomplete="off">
+            <button class="wb-go" type="submit">Go</button>
+          </form>
+
+          <button class="ibtn" id="wPop" type="button" aria-label="Open Popout" title="Open in New Window">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+          </button>
+          <button class="ibtn" id="wLeave" type="button" aria-label="Quick Exit" title="Quick Exit">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>
+          </button>
+          <button class="ibtn" id="wFull" type="button" aria-label="Fullscreen" title="Fullscreen">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+          </button>
+          <div class="wbar" id="wBar"><i></i></div>
+        </div>
+
+        <div class="wb-stage" id="wStage">
+          <div class="wb-frames" id="wbFrames"></div>
+
+          <div class="wb-ntp" id="wbNtp">
+            <div class="wb-ntp__hero">
+              <div class="wb-ntp__logo"><i class="fa-solid fa-cloud" aria-hidden="true"></i><span>async</span></div>
+              <form class="wq" id="webForm" autocomplete="off">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+                <input id="webQ" type="text" placeholder="Search Google or enter URL" autocomplete="off" spellcheck="false">
+                <button class="btn btn--solid mag" type="submit">
+                  <span>Go</span>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </form>
+              <div class="wb-shortcuts" id="wbShortcuts">
+                <button class="wb-sc" type="button" data-sc-url="https://www.google.com"><span class="wb-sc__i"><i class="fa-brands fa-google"></i></span><span>Google</span></button>
+                <button class="wb-sc" type="button" data-sc-url="https://www.youtube.com"><span class="wb-sc__i"><i class="fa-brands fa-youtube"></i></span><span>YouTube</span></button>
+                <button class="wb-sc" type="button" data-sc-url="https://www.instagram.com"><span class="wb-sc__i"><i class="fa-brands fa-instagram"></i></span><span>Instagram</span></button>
+                <button class="wb-sc" type="button" data-sc-url="https://web.snapchat.com"><span class="wb-sc__i"><i class="fa-brands fa-snapchat"></i></span><span>Snapchat</span></button>
+                <button class="wb-sc" type="button" data-sc-url="https://open.spotify.com"><span class="wb-sc__i"><i class="fa-brands fa-spotify"></i></span><span>Spotify</span></button>
+                <button class="wb-sc" type="button" data-sc-url="https://discord.com/app"><span class="wb-sc__i"><i class="fa-brands fa-discord"></i></span><span>Discord</span></button>
+                <button class="wb-sc" type="button" data-sc-url="https://www.tiktok.com"><span class="wb-sc__i"><i class="fa-brands fa-tiktok"></i></span><span>TikTok</span></button>
+                <button class="wb-sc" type="button" data-sc-url="https://github.com"><span class="wb-sc__i"><i class="fa-brands fa-github"></i></span><span>GitHub</span></button>
+              </div>
+            </div>
+            <div class="wrec" id="webRec" hidden>
+              <div class="wrec__h">
+                <span class="eyebrow">Recently Visited</span>
+                <button class="link" id="webRecX" type="button">Clear</button>
+              </div>
+              <div class="wrec__l" id="webRecS"></div>
+            </div>
+          </div>
+
+          <div class="wboot" id="wBoot" hidden>
+            <div class="wboot__c">
+              <div class="wboot__g">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              </div>
+              <span class="eyebrow">Connecting Safely</span>
+            </div>
+          </div>
+
+          <div class="wboot werr" id="wErr" hidden>
+            <div class="wboot__c">
+              <div class="wboot__g">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+              </div>
+              <h3>Could Not Load Page</h3>
+              <p id="wErrT">The routing server could not reach that address right now.</p>
+              <div class="werr__b">
+                <button class="btn btn--solid" id="wRetry" type="button">Try Again</button>
+                <button class="btn" type="button" data-sweng="scramjet">Switch to Scramjet</button>
+                <button class="btn" type="button" data-sweng="rammerhead">Switch to Rammerhead</button>
+                <button class="btn" id="wErrHome" type="button">Back to Start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- XCLOUD VMS -->
+    <section class="view" id="v-vm">
+      <div class="wb-shell vm-shell">
+        <div class="wb-bar vm-bar">
+          <div class="vm-brand">
+            <span class="vm-brand__ico"><i class="fa-solid fa-cloud"></i></span>
+            <div class="vm-brand__txt">
+              <strong>XCloud VMs</strong>
+              <span class="vm-status-pill" id="vmStatusPill"><i class="vm-dot" id="vmStatusDot"></i><span id="vmStatusText">Standby</span></span>
+            </div>
+          </div>
+
+          <div class="vm-controls">
+            <select class="vm-select" id="vmOsSelect" aria-label="Operating System">
+              <option value="linux">Linux (Debian XFCE)</option>
+              <option value="android">Android 14</option>
+            </select>
+            <button class="btn btn--solid btn--sm vm-launch-btn" id="vmActionBtn" type="button">
+              <i class="fa-solid fa-play"></i>
+              <span>Launch VM</span>
+            </button>
+            <button class="ibtn" id="vmStopBtn" type="button" aria-label="Delete VM" title="Delete Active VM" hidden>
+              <i class="fa-solid fa-trash"></i>
+            </button>
+            <button class="ibtn" id="vmLogsBtn" type="button" aria-label="Startup Logs" title="Logs">
+              <i class="fa-solid fa-terminal"></i>
+            </button>
+            <button class="ibtn" id="vmFullBtn" type="button" aria-label="Fullscreen VM" title="Fullscreen">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="wb-stage vm-stage" id="vmStage">
+          <iframe class="vm-frame" id="vmFrame" allow="clipboard-read *; clipboard-write *; autoplay *; fullscreen *; display-capture *; microphone *; gamepad *" allowfullscreen title="XCloud VM"></iframe>
+
+          <div class="vm-overlay" id="vmOverlay">
+            <div class="vm-card">
+              <div class="vm-card__icon">
+                <i class="fa-solid fa-cloud"></i>
+              </div>
+              <h2 class="vm-card__title">XCloud VMs</h2>
+              <p class="vm-card__desc">Cloud Debian Linux &amp; Android 14 virtual machines powered by XCloud Selkies.</p>
+
+              <div class="vm-prog" id="vmProgWrap">
+                <div class="vm-prog__track">
+                  <div class="vm-prog__fill" id="vmProgFill"></div>
+                </div>
+                <div class="vm-prog__meta">
+                  <span id="vmProgPhase">Ready</span>
+                  <span id="vmProgPct"></span>
+                </div>
+                <p class="vm-prog__status" id="vmStatusLine">Choose Linux or Android and click Launch XCloud VM.</p>
+              </div>
+
+              <div class="vm-key-box" id="vmKeyBox" hidden style="display:flex;flex-direction:column;gap:8px;text-align:left;">
+                <label style="font-size:12px;color:var(--ink-2);font-weight:600;">XCloud Developer API Key (<a href="https://xcloud.inknetworks.site/dev#keys" target="_blank" rel="noopener noreferrer" style="color:var(--accent-hi);text-decoration:underline;">Get key</a>)</label>
+                <div style="display:flex;gap:6px;">
+                  <input id="vmXcloudKeyInput" type="password" placeholder="Paste XCloud Developer API key" style="flex:1;min-width:0;height:36px;padding:0 12px;border-radius:9px;background:rgba(6,10,20,.75);border:1px solid var(--line-2);color:#fff;">
+                  <button class="btn btn--sm" id="vmSaveKeyBtn" type="button">Save</button>
+                </div>
+              </div>
+
+              <div class="vm-alert" id="vmJspiAlert" hidden></div>
+
+              <div class="vm-card__actions">
+                <button class="btn btn--solid" id="vmStartOverlayBtn" type="button">
+                  <i class="fa-solid fa-rocket"></i>
+                  <span>Launch XCloud VM</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="vm-log-drawer" id="vmLogDrawer" hidden>
+            <div class="vm-log-drawer__head">
+              <span><i class="fa-solid fa-terminal"></i> XCloud VM Log</span>
+              <button class="ibtn" id="vmLogCloseBtn" type="button" aria-label="Close Logs"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <pre class="vm-log-drawer__pre" id="vmLogBox">Ready for XCloud VM provisioning…</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINKS, MIRROR GENERATOR & FILTER SCANNER -->
+    <section class="view page" id="v-links">
+      <header class="phead">
+        <span class="eyebrow">Mirrors &amp; Community</span>
+        <h1 class="h1">Links</h1>
+        <p class="sub">Fresh mirrors, real-time filter scanner, and the Async Discord server.</p>
+      </header>
+
+      <div class="lgrid">
+        <button class="lt lt--xl lw--xl sp draw" type="button" data-dc style="--tint:88,101,242">
+          <span class="lt__wash" aria-hidden="true"></span>
+          <span class="lt__glyph" aria-hidden="true">
+            <svg class="br" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+          </span>
+          <span class="lt__top">
+            <span class="lt__i"><svg class="br" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>
+          </span>
+          <span class="lt__txt"><b class="lt__n">Async Discord</b><small class="lt__d">Fresh mirrors, updates, and live community chat.</small></span>
+          <span class="lt__cta"><span>Join Server</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+        </button>
+
+        <button class="lt lt--wide sp draw" id="ltQuickWeb" type="button" style="--tint:96,165,250">
+          <span class="lt__wash" aria-hidden="true"></span>
+          <span class="lt__i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+          <span class="lt__go"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          <span class="lt__txt"><b class="lt__n">Open Browser</b><small class="lt__d">Browse any site in-tab</small></span>
+        </button>
+
+        <button class="lt lt--wide sp draw" id="ltQuickDetach" type="button" style="--tint:129,140,248">
+          <span class="lt__wash" aria-hidden="true"></span>
+          <span class="lt__i"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+          <span class="lt__go"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+          <span class="lt__txt"><b class="lt__n">Open Detached</b><small class="lt__d">Launch cloaked inside about:blank</small></span>
+        </button>
+      </div>
+
+      <div class="lg-grid">
+        <div class="panel sp lg-card">
+          <div class="panel__h">
+            <span class="panel__i">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </span>
+            <div>
+              <h2>Domain Checker &amp; Linkgen</h2>
+              <p>Checks connectivity across DuckDNS, FreeDNS, Vercel, and BYOD domains.</p>
+            </div>
+          </div>
+
+          <div class="lg-row">
+            <div>
+              <div class="lg-row__t">Filters</div>
+              <div class="lg-row__d">Choose one or more network profiles to check.</div>
+            </div>
+            <div class="lg-dd" id="lgFilterDd">
+              <button class="lg-dd__btn" id="lgFilterBtn" type="button">
+                <span id="lgFilterLabel">GoGuardian</span>
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="lg-dd__menu" id="lgFilterMenu"></div>
+            </div>
+          </div>
+
+          <div class="lg-row">
+            <div>
+              <div class="lg-row__t">How Many</div>
+              <div class="lg-row__d">1 to 5 links per check.</div>
+            </div>
+            <div class="lg-stepper">
+              <button id="lgCountDec" type="button" aria-label="Decrease">&minus;</button>
+              <span id="lgCount">1</span>
+              <button id="lgCountInc" type="button" aria-label="Increase">+</button>
+            </div>
+          </div>
+
+          <div class="lg-row lg-row--end">
+            <div>
+              <div class="lg-row__t">Custom Domain (BYOD)</div>
+              <div class="lg-row__d">Optional host to verify alongside mirrors.</div>
+            </div>
+            <input class="lg-input" id="lgByodInput" type="text" placeholder="example.com" autocomplete="off">
+          </div>
+
+          <button class="btn btn--solid lg-act" id="lgGenBtn" type="button">
+            <span>Check &amp; Generate Mirrors</span>
+          </button>
+          <div class="lg-res" id="lgResults"></div>
+        </div>
+
+        <div class="panel sp lg-card">
+          <div class="panel__h">
+            <span class="panel__i">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            </span>
+            <div>
+              <h2>Domain Checker</h2>
+              <p>Live DNS, security resolver, TLS, and HTTP reachability check.</p>
+            </div>
+          </div>
+
+          <div class="lg-row lg-row--end">
+            <div>
+              <div class="lg-row__t">Target Address</div>
+              <div class="lg-row__d">Enter any domain or URL to probe live.</div>
+            </div>
+            <input class="lg-input" id="lgScanInput" type="text" value="" placeholder="example.com" autocomplete="off">
+          </div>
+
+          <button class="btn btn--solid lg-act" id="lgScanBtn" type="button">
+            <span>Check Domain</span>
+          </button>
+          <div class="lg-res" id="lgScanResults"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view page" id="v-set">
+      <header class="phead">
+        <span class="eyebrow">Preferences</span>
+        <h1 class="h1">Settings</h1>
+        <p class="sub">Tab disguise, routing engine, panic key, visuals, and saved data.</p>
+      </header>
+
+      <div class="sgrid">
+        <div class="panel sp span2">
+          <div class="panel__h">
+            <span class="panel__i">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <div>
+              <h2>Tab Disguise</h2>
+              <p>Changes the browser tab title and icon immediately on every load.</p>
+            </div>
+          </div>
+          <div class="mock">
+            <div class="mock__tabs">
+              <div class="mock__tab on"><img id="mockIcon" alt="" src=""><span id="mockTitle">Khan Academy</span></div>
+              <div class="mock__tab mock__tab--dim"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>New Tab</span></div>
+            </div>
+          </div>
+          <div class="picks" id="cloakPicks"></div>
+        </div>
+
+        <div class="panel sp">
+          <div class="panel__h">
+            <span class="panel__i">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </span>
+            <div>
+              <h2>Proxy</h2>
+              <p>Choose how websites are loaded.</p>
+            </div>
+          </div>
+          <div class="seg seg--full" id="routeSeg">
+            <span class="seg__p"></span>
+            <button data-eng="scramjet" type="button">Scramjet</button>
+            <button data-eng="rammerhead" type="button">Rammerhead</button>
+          </div>
+          <div class="route-notes" id="routeNotes">
+            <div class="route-note" data-eng-note="scramjet"><b>Scramjet</b> &mdash; Fast default proxy for modern sites and web apps.</div>
+            <div class="route-note" data-eng-note="rammerhead"><b>Rammerhead</b> &mdash; Isolated sessions for sites with separate logins.</div>
+          </div>
+        </div>
+
+        <div class="panel sp">
+          <div class="panel__h">
+            <span class="panel__i">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <div>
+              <h2>Privacy</h2>
+              <p>Keep your browsing private and reduce tracking.</p>
+            </div>
+          </div>
+          <label class="tog"><div><b>Anti-Fingerprinting</b><small>Reduces browser tracking signals</small></div><input id="togFpSpoof" type="checkbox" checked><i></i></label>
+          <label class="tog"><div><b>Hide Referrer</b><small>Strips referrer headers on embedded pages</small></div><input id="togStripRef" type="checkbox" checked><i></i></label>
+        </div>
+
+        <div class="panel sp">
+          <div class="panel__h">
+            <span class="panel__i">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M6 8h.01"/><path d="M10 8h.01"/><path d="M14 8h.01"/></svg>
+            </span>
+            <div>
+              <h2>Panic Key</h2>
+              <p>Type a key below or press any key while focused, then click Save to lock it.</p>
+            </div>
+          </div>
+          <div class="keyrow">
+            <button class="bigkey" id="panicKey" type="button" title="Current Panic Key"></button>
+            <input class="pk-input" id="panicKeyInput" type="text" maxlength="16" placeholder="Type key (e.g. `, Escape, F9)" autocomplete="off">
+            <button class="btn btn--solid btn--sm" id="panicSave" type="button">Save</button>
+          </div>
+          <div class="picks picks--sm" id="escPicks"></div>
+        </div>
+
+        <div class="panel sp">
+          <div class="panel__h">
+            <span class="panel__i">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+            </span>
+            <div>
+              <h2>Hidden Window</h2>
+              <p>Opens inside an empty <code>about:blank</code> frame hidden from browser history.</p>
+            </div>
+          </div>
+          <div class="urlbar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>about:blank</span></div>
+          <button class="btn btn--solid" id="abBtn" type="button"><span>Launch Cloaked Tab</span></button>
+        </div>
+
+        <div class="panel sp span2">
+          <div class="panel__h">
+            <span class="panel__i">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
+            </span>
+            <div>
+              <h2>Appearance</h2>
+              <p>Customize theme, snow, cursor, and background.</p>
+            </div>
+          </div>
+          <label class="tog"><div><b>Winter Theme</b><small>Seasonal caption and winter accents</small></div><input id="togXmas" type="checkbox" checked><i></i></label>
+          <label class="tog"><div><b>Snow Particles</b><small>Subtle falling snow in the background</small></div><input id="togRain" type="checkbox" checked><i></i></label>
+          <label class="tog"><div><b>Subtle Blur</b><small>Light backdrop blur on floating menus</small></div><input id="togSmooth" type="checkbox" checked><i></i></label>
+          <div class="st-row-sel">
+            <div><b>Custom Cursor</b><small>Minimalist pointer style across Async</small></div>
+            <select class="mov-season-sel" id="selCursor">
+              <option value="default">System Default</option>
+              <option value="dot">Baby Blue Dot</option>
+              <option value="ring">Minimal Ring</option>
+              <option value="cross">Precision Crosshair</option>
+            </select>
+          </div>
+          <div class="st-row-sel">
+            <div><b>Backdrop Style</b><small>Clean minimalist canvas background</small></div>
+            <select class="mov-season-sel" id="selBg">
+              <option value="obsidian">Pure Obsidian</option>
+              <option value="grid">Minimal Grid</option>
+              <option value="glow">Subtle Baby Blue Glow</option>
+              <option value="dots">Dot Matrix</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel sp span2">
+          <div class="panel__h">
+            <span class="panel__i">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </span>
+            <div>
+              <h2>Saved Data</h2>
+              <p><b id="dataFav">0</b> favorites &middot; <b id="dataRec">0</b> recent items. Hold for 1.5s to reset everything.</p>
+            </div>
+          </div>
+          <button class="hold" id="wipeBtn" type="button"><i></i><span>Hold to Reset All Data</span></button>
+        </div>
+
+        <div class="panel sp span2 plus-card">
+          <div class="plus-card__in">
+            <div>
+              <span class="plus-eyebrow">ASYNC+</span>
+              <h2 class="plus-title">Upgrade to Async+ — $5.99/mo</h2>
+              <p class="plus-desc">1,500 AI messages/day, Reasoning &amp; Pro models, 100% ad-free, and priority Cloud Gaming.</p>
+            </div>
+            <button class="plus-btn" id="asyncPlusBtn" type="button">View Plans</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASYNC+ PLANS & SUBSCRIPTION PAGE -->
+    <section class="view page" id="v-plus">
+      <header class="phead" style="text-align:center;max-width:620px;margin:0 auto 28px;">
+        <span class="eyebrow">Membership</span>
+        <h1 class="h1">Simple, transparent plans</h1>
+        <p class="sub">Start free forever, or upgrade to Async+ for higher AI limits, zero ads, and priority cloud access.</p>
+      </header>
+
+      <div class="plus-page-grid">
+        <div class="plan-card" id="planCardFree">
+          <div class="plan-head">
+            <span class="plan-badge">Free</span>
+            <h2 class="plan-name">Async Free</h2>
+            <div class="plan-price"><b>$0</b><span>/ month</span></div>
+            <p class="plan-sub">Everything you need for daily browsing, games, music, and casual AI.</p>
+          </div>
+          <ul class="plan-list">
+            <li><i class="fa-solid fa-check"></i><span><b>50 AI messages / day</b> (25/day guest)</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Fast &amp; Thinking AI modes + Work Preview</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Local Python 3.12 WASM Sandbox &amp; Firefox VM</span></li>
+            <li><i class="fa-solid fa-check"></i><span>850+ Games, Music, Movies &amp; Proxy Browser</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Public mirror links &amp; community chat</span></li>
+          </ul>
+          <button class="plan-cta plan-cta--ghost" id="plusFreeBtn" type="button">Current Plan</button>
+        </div>
+
+        <div class="plan-card plan-card--pro" id="planCardPlus">
+          <div class="plan-head">
+            <span class="plan-badge plan-badge--pro">Recommended</span>
+            <h2 class="plan-name">Async+</h2>
+            <div class="plan-price"><b>$5.99</b><span>/ month</span></div>
+            <p class="plan-sub">Built for power users who want higher AI quotas, zero ads, and priority cloud rigs.</p>
+          </div>
+          <ul class="plan-list">
+            <li><i class="fa-solid fa-check"></i><span><b>1,500 AI messages / day</b> across all tiers</span></li>
+            <li><i class="fa-solid fa-check"></i><span><b>Pro &amp; High-Effort Reasoning</b> (Gemma 4 31B, Nemotron Ultra)</span></li>
+            <li><i class="fa-solid fa-check"></i><span><b>100% Ad-Free</b> across all mirrors &amp; loaders</span></li>
+            <li><i class="fa-solid fa-check"></i><span><b>Priority Cloud Gaming</b> &amp; dedicated Linux VM slots</span></li>
+            <li><i class="fa-solid fa-check"></i><span>Exclusive private mirror links &amp; Async+ badge</span></li>
+          </ul>
+          <button class="plan-cta plan-cta--pro" id="plusUpgradeBtn" type="button">Get Async+ — $5.99/mo</button>
+        </div>
+      </div>
+
+      <div class="donate-bar">
+        <div>
+          <b>Want to support Async with a one-time tip?</b>
+          <span>Choose any amount ($1+) to help keep servers, AI models, and mirrors online.</span>
+        </div>
+        <a class="btn btn--sm" id="donateBtn" href="https://donate.stripe.com/5kQ9AS5Yt1Cr8WofF41wY00" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-heart" style="color:#7dd3fc;"></i><span>Donate</span></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ASYNC+ UPGRADE MODAL -->
+  <div class="dc" id="asyncPlusModal" hidden role="dialog" aria-modal="true" aria-label="Async Plus">
+    <div class="dc__scrim" id="asyncPlusScrim"></div>
+    <div class="dc__box" style="width:min(440px,100%);text-align:left;padding:24px;border-radius:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span class="plus-eyebrow" style="margin:0;">ASYNC+</span>
+        <button class="ibtn" id="asyncPlusClose" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <h2 style="font-size:20px;font-weight:700;margin:0 0 8px;">Upgrade to Async+</h2>
+      <p style="font-size:13.5px;color:var(--ink-2);line-height:1.5;margin:0 0 16px;">Support Async servers and unlock all premium perks across your unified Async account:</p>
+      <ul style="margin:0 0 18px;padding-left:18px;font-size:13px;color:var(--ink-2);line-height:1.75;">
+        <li>100% ad-free experience across all mirrors</li>
+        <li>1,500 AI messages/day (DeepSeek, Qwen, Gemma &amp; Shell)</li>
+        <li>Priority Cloud Gaming &amp; Linux VM slots</li>
+        <li>Exclusive private links &amp; Discord Async+ role</li>
+      </ul>
+      <button class="plus-btn" id="asyncPlusJoinDc" type="button" style="width:100%;">Upgrade to Async+</button>
+    </div>
+  </div>
+
+  <!-- PERSISTENT FLOATING MUSIC DOCK -->
+  <div class="mus-dock" id="musicDock" hidden></div>
+
+  <!-- MOVIE / TV DETAILS, TRAILER & WATCH PROVIDERS MODAL -->
+  <div class="dc" id="movieModal" hidden role="dialog" aria-modal="true" aria-label="Title Details">
+    <div class="dc__scrim" id="movieScrim"></div>
+    <div class="mov-modal" id="movieModalBody"></div>
+  </div>
+
+  <!-- INTERACTIVE AVATAR / BANNER CROPPER MODAL -->
+  <div class="dc" id="cropModal" hidden role="dialog" aria-modal="true" aria-label="Crop Image">
+    <div class="dc__scrim" id="cropScrim"></div>
+    <div class="dc__box" id="cropModalBox" style="width:min(480px,100%);text-align:left;"></div>
+  </div>
+
+  <!-- PUBLIC USER PROFILE POPOUT MODAL -->
+  <div class="dc" id="profilePopModal" hidden role="dialog" aria-modal="true" aria-label="User Profile">
+    <div class="dc__scrim" id="profilePopScrim"></div>
+    <div class="dc__box" id="profilePopBody" style="width:min(440px,100%);padding:0;overflow:hidden;text-align:left;"></div>
+  </div>
+
+  <!-- FULLSCREEN GAME PLAYER -->
+  <div class="play" id="play" hidden>
+    <div class="play__bar">
+      <button class="ibtn" id="pBack" type="button" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="play__t"><b id="pTitle"></b><small id="pCat"></small></div>
+      <div class="play__sp"></div>
+      <button class="ibtn" id="pReload" type="button" aria-label="Reload"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button>
+      <button class="ibtn" id="pFav" type="button" aria-label="Favorite"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+      <button class="ibtn" id="pLeave" type="button" aria-label="Quick Exit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="m2 2 20 20"/></svg></button>
+      <button class="ibtn" id="pFull" type="button" aria-label="Fullscreen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+    </div>
+    <div class="play__stage" id="pStage">
+      <div class="play__mount" id="pMount"></div>
+      <div class="play__load" id="pLoad">
+        <canvas class="play__bg" id="pBg" width="32" height="32" aria-hidden="true"></canvas>
+        <div class="play__card">
+          <img id="pCover" alt="" src="">
+          <div class="play__prog"><i></i></div>
+          <div class="play__nm" id="pLoadN"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE -->
+  <div class="pal" id="pal" hidden role="dialog" aria-modal="true" aria-label="Search">
+    <div class="pal__scrim" id="palScrim"></div>
+    <div class="pal__box">
+      <div class="pal__top">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        <input id="palQ" type="search" placeholder="Search games, music, movies, views, or enter a URL" autocomplete="off" spellcheck="false">
+        <kbd>Esc</kbd>
+      </div>
+      <div class="pal__list" id="palRows"><div class="pal__hl" id="palHl"></div></div>
+      <div class="pal__foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Move</span><span><kbd>Enter</kbd> Open</span><span><kbd>Esc</kbd> Close</span></div>
+    </div>
+  </div>
+
+  <!-- SURPRISE ME ROULETTE -->
+  <div class="spin" id="spinBox" hidden>
+    <div class="spin__h"><span class="eyebrow">Feeling Lucky</span><h2 id="spinT">Picking Something Good...</h2></div>
+    <div class="spin__win"><div class="spin__strip" id="spinStrip"></div><div class="spin__mark"></div></div>
+    <span class="spin__hint">Click anywhere to cancel</span>
+  </div>
+
+  <!-- SIGN IN / SIGN UP ACCOUNT MODAL -->
+  <div class="authm" id="authModal" hidden role="dialog" aria-modal="true" aria-label="Account">
+    <div class="dc__scrim" id="authScrim"></div>
+    <div class="dc__box">
+      <button class="ibtn dc__x" id="authClose" type="button" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <div class="dc__body" id="authFormWrap">
+        <span class="dc__glyph dc__glyph--mono"><i class="fa-solid fa-cloud async-bolt-ico" aria-hidden="true"></i></span>
+        <h2 class="dc__h" id="authHeading">Sign In to Async</h2>
+        <p class="dc__p">Use your account across Chat, custom Profiles, and saved customization.</p>
+        <div class="seg seg--full" id="authModeSeg" style="margin-top:16px;">
+          <span class="seg__p"></span>
+          <button class="on" data-mode="login" type="button">Sign In</button>
+          <button data-mode="register" type="button">Sign Up</button>
+        </div>
+        <form class="auth-form" id="authForm" autocomplete="on">
+          <div class="auth-err" id="authErr" hidden></div>
+          <label class="auth-field">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input id="authUser" type="text" placeholder="Username" required minlength="3" maxlength="20" autocomplete="username">
+          </label>
+          <label class="auth-field" id="authEmailRow" hidden>
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <input id="authEmail" type="email" placeholder="Email address" autocomplete="email">
+            <span class="auth-tag">Optional</span>
+          </label>
+          <label class="auth-field">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="authPass" type="password" placeholder="Password" required minlength="4" autocomplete="current-password">
+          </label>
+          <button class="btn btn--solid" id="authSubmit" type="submit" style="width:100%;margin-top:4px;"><span id="authSubmitTxt">Sign In</span></button>
+        </form>
+        <div class="auth-or" id="authOr" hidden>Or Continue With</div>
+        <div class="auth-oauth" id="authOAuth"></div>
+      </div>
+      <div class="dc__body" id="authProfileWrap" hidden>
+        <h2 class="dc__h">Signed In</h2>
+        <div class="auth-card"><img id="authProfImg" alt="" src=""><div class="auth-card__m"><b id="authProfName">User</b><span id="authProfMeta">@user</span></div></div>
+        <div class="dc__acts" style="margin-top:16px;">
+          <button class="btn btn--solid" id="authGoProfile" type="button">Customize Profile</button>
+          <button class="btn" id="authGoChat" type="button">Open Chat</button>
+          <button class="btn" id="authSignOut" type="button">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCORD MODAL -->
+  <div class="dc" id="dc" hidden role="dialog" aria-modal="true" aria-label="Discord Invite">
+    <div class="dc__scrim" id="dcScrim"></div>
+    <div class="dc__box">
+      <button class="ibtn dc__x" id="dcClose" type="button" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <div class="dc__body" id="dcBody">
+        <span class="dc__glyph"><svg class="br" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>
+        <h2 class="dc__h">Join Async Discord</h2>
+        <p class="dc__p">Get fresh mirror links, updates, and live community chat if any link gets blocked.</p>
+        <div class="dc__acts">
+          <a class="btn btn--solid btn--discord" id="dcJoin" href="https://discord.gg/3EtMkSk77A" target="_blank" rel="noopener noreferrer"><span>Open Discord Invite</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <button class="dc__link" id="dcCopy" type="button"><span>https://discord.gg/3EtMkSk77A</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIRI-LIKE SYSTEM-WIDE AI POPUP (STRANDS + GLIDE SELECT + LATTICE LOADER + THOUGHT LINE + PROMPT BAR) -->
+  <div class="siri-ai" id="strandsAiModal" hidden role="dialog" aria-modal="true" aria-label="Aiden System AI">
+    <div class="siri-ai__scrim" id="strandsAiScrim"></div>
+    <div class="siri-ai__sheet">
+      <div class="siri-ai__strands">
+        <canvas id="strandsCanvas"></canvas>
+        <div class="siri-ai__head">
+          <div class="glide-select" id="siriGlideSelect">
+            <button type="button" class="on" data-stier="fast">Fast</button>
+            <button type="button" data-stier="thinking">Thinking</button>
+            <button type="button" data-stier="pro">Pro</button>
+          </div>
+          <div class="siri-ai__acts">
+            <button type="button" class="btn btn--sm" id="siriOpenFull">Open Aiden</button>
+            <button type="button" class="ibtn" id="siriCloseBtn" aria-label="Close">✕</button>
+          </div>
+        </div>
+      </div>
+      <div class="siri-ai__body" id="siriAiBody">
+        <div class="lattice-loader" id="siriLattice" hidden>
+          <span class="lattice-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Aiden is thinking...</span>
+        </div>
+        <details class="thought-line" id="siriThought" hidden>
+          <summary>Thought Line</summary>
+          <div class="thought-line__txt" id="siriThoughtTxt"></div>
+        </details>
+        <div class="siri-ai__reply" id="siriReply">Ask Aiden anything from anywhere in Async.</div>
+      </div>
+      <form class="prompt-bar" id="siriPromptForm" autocomplete="off">
+        <input type="text" id="siriPromptInput" placeholder="Ask Aiden anything..." autocomplete="off">
+        <button type="submit" class="btn btn--solid btn--sm">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MANDATORY FIRST-TIME ONBOARDING WIZARD -->
+  <div class="onb" id="onboardModal" hidden role="dialog" aria-modal="true" aria-label="Welcome to Async">
+    <div class="onb__scrim"></div>
+    <div class="onb__card">
+      <div class="onb__prog"><i id="onbProgBar" style="width:12.5%"></i></div>
+      <div class="onb__steps" id="onbBody">
+        <!-- Step 1: Welcome -->
+        <section class="onb-step on" data-step="1">
+          <span class="eyebrow">Welcome</span>
+          <h2 class="onb__title tech-text" id="onbTechLogo">async</h2>
+          <p class="onb__sub">Games, apps, entertainment, and AI — all in one place. Let&rsquo;s set everything up in under a minute.</p>
+          <div class="onb__ft">
+            <button type="button" class="btn btn--solid" id="onbNext1">Get Started</button>
+          </div>
+        </section>
+
+        <!-- Step 2: Mandatory Account + 6-Digit Email Code Slots -->
+        <section class="onb-step" data-step="2">
+          <span class="eyebrow">Step 2 · Account Required</span>
+          <h2 class="onb__h">Create or Sign In</h2>
+          <p class="onb__sub">A verified Async account is required to continue.</p>
+          <div class="seg seg--full" id="onbAuthMode" style="margin:12px 0;">
+            <button type="button" class="on" data-amode="signup">Create Account</button>
+            <button type="button" data-amode="login">Sign In</button>
+          </div>
+          <div id="onbSignupFields" class="onb-form">
+            <input class="lg-input" id="onbUser" type="text" placeholder="Username (3-20 chars)" autocomplete="username">
+            <input class="lg-input" id="onbEmail" type="email" placeholder="Email address" autocomplete="email">
+            <input class="lg-input" id="onbPass" type="password" placeholder="Password (4+ chars)" autocomplete="new-password">
+            <button type="button" class="btn btn--solid" id="onbSendCodeBtn">Send Email Verification Code</button>
+            <div id="onbOtpWrap" hidden>
+              <p class="onb__hint" id="onbOtpHint">Enter the 6-digit code sent to your email:</p>
+              <div class="code-slots" id="onbCodeSlots">
+                <input maxlength="1" inputmode="numeric" aria-label="Digit 1">
+                <input maxlength="1" inputmode="numeric" aria-label="Digit 2">
+                <input maxlength="1" inputmode="numeric" aria-label="Digit 3">
+                <input maxlength="1" inputmode="numeric" aria-label="Digit 4">
+                <input maxlength="1" inputmode="numeric" aria-label="Digit 5">
+                <input maxlength="1" inputmode="numeric" aria-label="Digit 6">
+              </div>
+              <button type="button" class="btn btn--solid" id="onbVerifyBtn" style="width:100%;margin-top:10px;">Verify &amp; Create Account</button>
+            </div>
+          </div>
+          <div id="onbLoginFields" class="onb-form" hidden>
+            <input class="lg-input" id="onbLoginUser" type="text" placeholder="Username" autocomplete="username">
+            <input class="lg-input" id="onbLoginPass" type="password" placeholder="Password" autocomplete="current-password">
+            <button type="button" class="btn btn--solid" id="onbLoginBtn">Sign In &amp; Continue</button>
+          </div>
+          <div class="onb__err" id="onbAuthErr" hidden></div>
+        </section>
+
+        <!-- Step 3: Theme (Jelly Radio) -->
+        <section class="onb-step" data-step="3">
+          <span class="eyebrow">Step 3 · Appearance</span>
+          <h2 class="onb__h">Choose Your Theme</h2>
+          <div class="jelly-grid" id="onbThemeJelly">
+            <button type="button" class="jelly-opt on" data-theme="dark"><b>Dark</b><small>Easy on the eyes.</small></button>
+            <button type="button" class="jelly-opt" data-theme="light"><b>Light</b><small>Rise and shine!</small></button>
+          </div>
+          <div class="onb__ft">
+            <button type="button" class="btn" data-prev>Back</button>
+            <button type="button" class="btn btn--solid" data-next>Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 4: Default Wallpaper with Live Previews -->
+        <section class="onb-step" data-step="4">
+          <span class="eyebrow">Step 4 · Background</span>
+          <h2 class="onb__h">Pick Your Wallpaper</h2>
+          <div class="jelly-grid jelly-grid--wrap" id="onbWpJelly">
+            <button type="button" class="jelly-opt jelly-opt--wp on" data-wp="heatwave">
+              <canvas class="wp-prev" data-wpprev="heatwave" width="160" height="72"></canvas>
+              <b>Heatwave</b><small>A little burn</small>
+            </button>
+            <button type="button" class="jelly-opt jelly-opt--wp" data-wp="gradient-ascii">
+              <canvas class="wp-prev" data-wpprev="gradient-ascii" width="160" height="72"></canvas>
+              <b>ASCII</b><small>Lots of letters and numbers</small>
+            </button>
+            <button type="button" class="jelly-opt jelly-opt--wp" data-wp="pattern-waves">
+              <canvas class="wp-prev" data-wpprev="pattern-waves" width="160" height="72"></canvas>
+              <b>Waves</b><small>Go with the flow</small>
+            </button>
+            <button type="button" class="jelly-opt jelly-opt--wp" data-wp="micro-slats">
+              <canvas class="wp-prev" data-wpprev="micro-slats" width="160" height="72"></canvas>
+              <b>Slats</b><small>Pick a card, any card</small>
+            </button>
+            <button type="button" class="jelly-opt jelly-opt--wp" data-wp="dot-field">
+              <canvas class="wp-prev" data-wpprev="dot-field" width="160" height="72"></canvas>
+              <b>Field</b><small>Dots here, dots there</small>
+            </button>
+          </div>
+          <div class="onb__ft">
+            <button type="button" class="btn" data-prev>Back</button>
+            <button type="button" class="btn btn--solid" data-next>Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 5: Layout (Normal default or OS) -->
+        <section class="onb-step" data-step="5">
+          <span class="eyebrow">Step 5 · Layout</span>
+          <h2 class="onb__h">Layout</h2>
+          <div class="jelly-grid" id="onbLayoutJelly">
+            <button type="button" class="jelly-opt on" data-layout="normal"><b>Normal</b><small>The default layout</small></button>
+            <button type="button" class="jelly-opt" data-layout="os"><b>OS</b><small>A desktop-style interface</small></button>
+          </div>
+          <div class="onb__ft">
+            <button type="button" class="btn" data-prev>Back</button>
+            <button type="button" class="btn btn--solid" data-next>Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 6: Navigation Setup -->
+        <section class="onb-step" data-step="6">
+          <span class="eyebrow">Step 6 · Navigation</span>
+          <h2 class="onb__h">Where Should Navigation Live?</h2>
+          <div class="jelly-grid jelly-grid--wrap" id="onbNavJelly">
+            <button type="button" class="jelly-opt on" data-navpos="top"><b>Top Navbar</b><small>Single clean top bar</small></button>
+            <button type="button" class="jelly-opt" data-navpos="dock"><b>Dock</b><small>Centered bottom dock</small></button>
+            <button type="button" class="jelly-opt" data-navpos="left"><b>Sidebar Left</b><small>Vertical left rail</small></button>
+            <button type="button" class="jelly-opt" data-navpos="right"><b>Sidebar Right</b><small>Vertical right rail</small></button>
+          </div>
+          <div class="onb__ft">
+            <button type="button" class="btn" data-prev>Back</button>
+            <button type="button" class="btn btn--solid" data-next>Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 7: Favorites & Main Preferences -->
+        <section class="onb-step" data-step="7">
+          <span class="eyebrow">Step 7 · Favorites</span>
+          <h2 class="onb__h">Pick Your Favorites</h2>
+          <p class="onb__sub">Select the places you&rsquo;ll use most:</p>
+          <div class="jelly-grid jelly-grid--wrap" id="onbFavs">
+            <button type="button" class="jelly-opt on" data-fav="Games"><b>Games</b><small>850+ titles</small></button>
+            <button type="button" class="jelly-opt on" data-fav="Aiden"><b>Aiden</b><small>Your intelligent assistant</small></button>
+            <button type="button" class="jelly-opt" data-fav="Apps"><b>Apps</b><small>Made for everyday life</small></button>
+            <button type="button" class="jelly-opt" data-fav="Entertainment"><b>Entertainment</b><small>Movies, TV, &amp; Music</small></button>
+          </div>
+          <div class="onb__ft">
+            <button type="button" class="btn" data-prev>Back</button>
+            <button type="button" class="btn btn--solid" data-next>Finish Setup</button>
+          </div>
+        </section>
+
+        <!-- Step 8: All Set -->
+        <section class="onb-step" data-step="8">
+          <span class="eyebrow">Ready</span>
+          <h2 class="onb__title">You&rsquo;re all set.</h2>
+          <p class="onb__sub" id="onbSummary">Dark · Heatwave · OS · Dock</p>
+          <div class="onb__ft">
+            <button type="button" class="btn btn--solid" id="onbFinishBtn">Enter Async</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb" id="sb" aria-hidden="true"><i></i></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script defer src="/net/bm.js"></script>
+  <script defer src="/net/s.all.js"></script>
+  <script defer src="/js/reactbits-bg.js?v=83"></script>
+  <script defer src="/js/async-bits.js?v=83"></script>
+  <script defer src="/js/async-profile.js?v=48"></script>
+  <script defer src="/js/async-ai.js?v=86"></script>
+  <script defer src="/js/async-music.js?v=71"></script>
+  <script defer src="/js/async-movies.js?v=83"></script>
+  <script defer src="/js/async.js?v=87"></script>
+</body>
+</html>

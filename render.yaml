@@ -1,0 +1,36 @@
+# Render Blueprint for Async's Node backend (server.js).
+# Render dashboard -> New -> Blueprint -> pick this repo. The free plan is enough for a
+# small site; it sleeps after ~15 minutes without traffic, so the first visit afterwards
+# takes ~30-60 s to wake up.
+#
+# Secrets marked sync: false are entered in the Render dashboard (Environment), never here.
+services:
+  - type: web
+    name: async-backend
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev --no-audit --no-fund
+    startCommand: npm start
+    healthCheckPath: /api/providers
+    envVars:
+      - key: NODE_VERSION
+        value: "22.11.0"
+      # Live movie/TV data and posters
+      - key: TMDB_API_KEY
+        sync: false
+      # Admin panel passcode
+      - key: ADMIN_PANEL_SECRET
+        sync: false
+      # Optional: Tako player, Hyperbeam VMs, AI provider
+      - key: TAKO_KEY
+        sync: false
+      - key: HYPERBEAM_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      # Optional: shared chat/profiles/uploads storage (needed on free plan, where the
+      # local disk resets on redeploy/sleep)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false

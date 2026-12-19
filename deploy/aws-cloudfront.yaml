@@ -1,0 +1,174 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Async - S3 bucket + CloudFront distribution. Static frontend folders are served
+  from S3 (private bucket, Origin Access Control); everything else (/, /app, /api/*,
+  /stream/*, /assets/*, /games/*, /cg/*, /bn/* ...) goes to the Node server.
+
+Parameters:
+  ServerOrigin:
+    Type: String
+    Description: >
+      Public origin of the Node server, including scheme and NO port or path.
+      Examples: http://ec2-3-140-12-34.compute-1.amazonaws.com  or  https://api.example.com
+      (CloudFront origins must be DNS names, not IP addresses.)
+  BucketName:
+    Type: String
+    Default: ""
+    Description: Globally unique S3 bucket name. Leave empty to use async-frontend-<account-id>.
+  PriceClass:
+    Type: String
+    Default: PriceClass_All
+    AllowedValues:
+      - PriceClass_All
+      - PriceClass_200
+      - PriceClass_100
+    Description: CloudFront edge locations. PriceClass_All gives the best worldwide coverage.
+
+Conditions:
+  HasCustomBucket: !Not [!Equals [!Ref BucketName, ""]]
+  ServerIsHttps: !Equals [!Select [0, !Split ["://", !Ref ServerOrigin]], "https"]
+
+Resources:
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !If [HasCustomBucket, !Ref BucketName, !Sub "async-frontend-${AWS::AccountId}"]
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  SiteOriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "async-s3-oac-${AWS::AccountId}"
+        Description: CloudFront reads the private Async frontend bucket
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCloudFrontServicePrincipal
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${SiteBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}"
+
+  SiteDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Comment: Async - S3 static frontend + Node server API
+        Enabled: true
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        PriceClass: !Ref PriceClass
+        Origins:
+          - Id: s3-static
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt SiteOriginAccessControl.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+          - Id: async-server
+            DomainName: !Select [1, !Split ["://", !Ref ServerOrigin]]
+            CustomOriginConfig:
+              OriginProtocolPolicy: !If [ServerIsHttps, "https-only", "http-only"]
+              HTTPPort: 80
+              HTTPSPort: 443
+              OriginSSLProtocols:
+                - TLSv1.2
+        # Default: the Node server. It serves /, /app, /app/*, /api/*, /stream/*,
+        # /assets/* (local file or remote fallback), /games/*, /cg/*, /bn/*, /proxy/* ...
+        DefaultCacheBehavior:
+          TargetOriginId: async-server
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+            - PUT
+            - POST
+            - PATCH
+            - DELETE
+          CachedMethods:
+            - GET
+            - HEAD
+            - OPTIONS
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad   # AWS managed: CachingDisabled
+          OriginRequestPolicyId: 216adef6-5c7f-47e4-b989-5492eafa07d3  # AWS managed: AllViewer
+          Compress: true
+        # Pure static folders: straight from S3, cached at the edge.
+        CacheBehaviors:
+          - PathPattern: "/app-dist/*"
+            TargetOriginId: s3-static
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS]
+            CachedMethods: [GET, HEAD, OPTIONS]
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6  # AWS managed: CachingOptimized
+            Compress: true
+          - PathPattern: "/static/*"
+            TargetOriginId: s3-static
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS]
+            CachedMethods: [GET, HEAD, OPTIONS]
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            Compress: true
+          - PathPattern: "/js/*"
+            TargetOriginId: s3-static
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS]
+            CachedMethods: [GET, HEAD, OPTIONS]
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            Compress: true
+          - PathPattern: "/css/*"
+            TargetOriginId: s3-static
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS]
+            CachedMethods: [GET, HEAD, OPTIONS]
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            Compress: true
+          - PathPattern: "/fonts/*"
+            TargetOriginId: s3-static
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS]
+            CachedMethods: [GET, HEAD, OPTIONS]
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            Compress: true
+          - PathPattern: "/icons/*"
+            TargetOriginId: s3-static
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS]
+            CachedMethods: [GET, HEAD, OPTIONS]
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            Compress: true
+          - PathPattern: "/widgetbot/*"
+            TargetOriginId: s3-static
+            ViewerProtocolPolicy: redirect-to-https
+            AllowedMethods: [GET, HEAD, OPTIONS]
+            CachedMethods: [GET, HEAD, OPTIONS]
+            CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+            Compress: true
+
+Outputs:
+  DistributionDomainName:
+    Description: Public HTTPS address of the site (use https://<this>/app)
+    Value: !GetAtt SiteDistribution.DomainName
+  DistributionId:
+    Value: !Ref SiteDistribution
+  BucketName:
+    Description: S3 bucket that holds the static frontend
+    Value: !Ref SiteBucket
