@@ -102,7 +102,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 // engine binaries (gecko.wasm.zst, chrome-assets.tar.zst) are fetched into a
 // cache outside the project by scripts/ensure-firefox-vm.mjs (run by `npm start`).
 // The COOP/COEP headers for /firefox-vm/* are set in the top middleware above.
-const FIREFOX_VM_CACHE_DIR = path.join(os.homedir(), '.cache', 'freecode-deps', 'firefox-vm', 'dist');
+// Same cache directory scripts/ensure-firefox-vm.mjs uses: ASYNC_VM_CACHE_DIR (e.g. a container
+// volume mounted at /data/vm-cache) wins over the default ~/.cache location.
+const FIREFOX_VM_CACHE_ROOT = process.env.ASYNC_VM_CACHE_DIR
+  || path.join(os.homedir(), '.cache', 'freecode-deps', 'firefox-vm');
+const FIREFOX_VM_CACHE_DIR = path.join(FIREFOX_VM_CACHE_ROOT, 'dist');
 app.use('/firefox-vm', express.static(FIREFOX_VM_CACHE_DIR, { fallthrough: true }));
 app.use('/firefox-vm', (req, res, next) => {
   // Unknown VM file: if it is one of the engine binaries, say how to fetch it.
