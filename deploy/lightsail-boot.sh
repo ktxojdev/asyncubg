@@ -17,7 +17,7 @@ export DEBIAN_FRONTEND=noninteractive
 
 REPO="${ASYNC_REPO:-https://github.com/ktxojdev/asyncubg.git}"
 SRC=/opt/async-src
-DEPLOY_PUBKEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHJCM5ESDdXZW65kV7AJJwxTOdVA/oJxt9dxvbbUuLJ5 async-deploy"
+DEPLOY_PUBKEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILBH03qub8ZBlT1bt4q1P1CNw5ypSU783JXlDfDNl3RP async-deploy"
 
 echo "==> [async-boot] packages"
 apt-get update -y
