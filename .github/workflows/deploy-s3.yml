@@ -47,3 +47,48 @@ jobs:
           API_BASE: ${{ vars.ASYNC_API_BASE }}
           REBUILD: "1"
         run: bash deploy/deploy-s3.sh
+
+  # Backend (Node server.js) on the AWS Lightsail / EC2 instance built by deploy/lightsail-boot.sh.
+  # Runs only after the S3 deploy succeeded, and only when the BACKEND_HOST variable (the instance's
+  # public IP) is set. Every push then pulls the code on the instance, reinstalls and restarts it.
+  backend:
+    needs: deploy
+    if: ${{ vars.BACKEND_HOST != '' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-backend
+      cancel-in-progress: false
+    steps:
+      - name: Configure SSH
+        env:
+          BACKEND_SSH_KEY: ${{ secrets.BACKEND_SSH_KEY }}
+          HOST: ${{ vars.BACKEND_HOST }}
+        run: |
+          if [ -z "$BACKEND_SSH_KEY" ]; then echo "BACKEND_SSH_KEY secret is missing"; exit 1; fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$BACKEND_SSH_KEY" > ~/.ssh/async_deploy
+          chmod 600 ~/.ssh/async_deploy
+          ssh-keyscan -T 10 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Pull code and restart the backend on the instance
+        env:
+          HOST: ${{ vars.BACKEND_HOST }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          ADMIN_PANEL_SECRET: ${{ secrets.ADMIN_PANEL_SECRET }}
+        run: |
+          SSH="ssh -i ~/.ssh/async_deploy -o BatchMode=yes -o ConnectTimeout=15 root@$HOST"
+          $SSH 'bash -s' <<'REMOTE'
+          set -euo pipefail
+          cd /opt/async-src
+          git fetch --depth 1 origin main
+          git reset --hard origin/main
+          bash deploy/install-server.sh
+          REMOTE
+          # Runtime secrets live in GitHub Secrets and are written to the instance's .env (never to git).
+          {
+            printf 'NODE_ENV=production\n'
+            if [ -n "$TMDB_API_KEY" ]; then printf 'TMDB_API_KEY=%s\n' "$TMDB_API_KEY"; fi
+            if [ -n "$ADMIN_PANEL_SECRET" ]; then printf 'ADMIN_PANEL_SECRET=%s\n' "$ADMIN_PANEL_SECRET"; fi
+          } | $SSH 'umask 077; cat > /opt/async/.env'
+          $SSH 'systemctl restart async; sleep 4; systemctl is-active async'
+          echo "Backend deployed on $HOST"

@@ -91,15 +91,14 @@ User=async
 Group=async
 WorkingDirectory=/opt/async
 Environment=NODE_ENV=production
-Environment=PORT=80
+# 3000 = Caddy (HTTPS front door, deploy/lightsail-boot.sh) forwards to this port.
+Environment=PORT=3000
 EnvironmentFile=/opt/async/.env
 # npm start runs the prestart hook (scripts/ensure-firefox-vm.mjs) which fetches the
 # Firefox-in-WASM engine files into ~/.cache before the server comes up.
 ExecStart=/usr/bin/npm start --silent
 Restart=always
 RestartSec=3
-# allow the non-root service user to listen on port 80
-AmbientCapabilities=CAP_NET_BIND_SERVICE
 NoNewPrivileges=true
 
 [Install]
@@ -114,5 +113,6 @@ systemctl --no-pager --lines=8 status async || true
 echo
 echo "==> Async is installed."
 echo "    Secret settings live in $APP_DIR/.env (edit with: sudo nano $APP_DIR/.env, then: sudo systemctl restart async)"
-echo "    Make sure your firewall / security group allows inbound TCP 80 (HTTP)."
-echo "    Check locally:  curl -s -o /dev/null -w '%{http_code}\\n' http://localhost/app   (expect 200)"
+echo "    The server listens on 127.0.0.1:3000; Caddy (deploy/lightsail-boot.sh) publishes it on HTTPS."
+echo "    Make sure your firewall / security group allows inbound TCP 80 and 443."
+echo "    Check locally:  curl -s -o /dev/null -w '%{http_code}\\n' http://localhost:3000/app   (expect 200)"
