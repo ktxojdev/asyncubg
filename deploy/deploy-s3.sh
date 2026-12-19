@@ -69,8 +69,18 @@ elif printf '%s' "$head_err" | grep -q "(403)"; then
   echo "  Pick another name: GitHub repo -> Settings -> Secrets and variables -> Actions -> Variables -> S3_BUCKET." >&2
   exit 1
 else
-  echo "ERROR: could not check whether s3://$BUCKET exists: $head_err" >&2
-  exit 1
+  # Not 200/404/403: usually the bucket exists but in another region (e.g. created by hand
+  # in the console's default region). Ask S3 where it lives (no credentials needed) and follow it.
+  found_region="$(curl -s -m 15 -I "https://$BUCKET.s3.amazonaws.com/" 2>/dev/null | tr -d '\r' \
+    | awk -F': ' 'tolower($1)=="x-amz-bucket-region"{print $2}' | head -1)"
+  if [ -n "$found_region" ] && aws s3api head-bucket --bucket "$BUCKET" --region "$found_region" >/dev/null 2>&1; then
+    REGION="$found_region"
+    export AWS_REGION="$REGION" AWS_DEFAULT_REGION="$REGION"
+    echo "==> Bucket s3://$BUCKET is in $REGION (using it from now on)"
+  else
+    echo "ERROR: could not check whether s3://$BUCKET exists: $head_err" >&2
+    exit 1
+  fi
 fi
 if ! aws s3api put-public-access-block --bucket "$BUCKET" \
   --public-access-block-configuration BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=false,RestrictPublicBuckets=false; then
