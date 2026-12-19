@@ -40,14 +40,37 @@ printf 'window.__ASYNC_CONFIG__ = {"apiBase":"%s"};\n' "$API_BASE" > "$TMP/app-c
 echo "==> app-config.js -> apiBase = '${API_BASE}'"
 
 # ---------- bucket must exist and allow public reads ----------
-if ! aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
+# head-bucket: exit 0 = exists and readable, (404) = name is free, (403) = someone else's bucket.
+if head_err="$(aws s3api head-bucket --bucket "$BUCKET" 2>&1 >/dev/null)"; then
+  echo "==> Bucket s3://$BUCKET already exists"
+elif printf '%s' "$head_err" | grep -q "(404)"; then
   echo "==> Creating bucket s3://$BUCKET ($REGION)"
   if [ "$REGION" = "us-east-1" ]; then
-    aws s3api create-bucket --bucket "$BUCKET" --region us-east-1 >/dev/null
+    create_err="$(aws s3api create-bucket --bucket "$BUCKET" --region us-east-1 2>&1 >/dev/null)" || {
+      echo "ERROR: AWS refused to create the bucket s3://$BUCKET." >&2
+      echo "  AWS said: $create_err" >&2
+      echo "  Fix (either one), then re-run this workflow:" >&2
+      echo "   a) create it once by hand: AWS console -> S3 -> Create bucket -> name '$BUCKET'," >&2
+      echo "      region US East (N. Virginia) us-east-1, untick 'Block all public access' -> Create bucket." >&2
+      echo "   b) or attach deploy/github-actions-s3-policy.json (needs s3:CreateBucket) to the IAM user." >&2
+      exit 1
+    }
   else
-    aws s3api create-bucket --bucket "$BUCKET" --region "$REGION" \
-      --create-bucket-configuration LocationConstraint="$REGION" >/dev/null
+    create_err="$(aws s3api create-bucket --bucket "$BUCKET" --region "$REGION" \
+      --create-bucket-configuration LocationConstraint="$REGION" 2>&1 >/dev/null)" || {
+      echo "ERROR: AWS refused to create the bucket s3://$BUCKET." >&2
+      echo "  AWS said: $create_err" >&2
+      echo "  Fix: create it once by hand in the S3 console (region $REGION), then re-run this workflow." >&2
+      exit 1
+    }
   fi
+elif printf '%s' "$head_err" | grep -q "(403)"; then
+  echo "ERROR: the bucket name s3://$BUCKET is already taken by another AWS account, or this user cannot see it." >&2
+  echo "  Pick another name: GitHub repo -> Settings -> Secrets and variables -> Actions -> Variables -> S3_BUCKET." >&2
+  exit 1
+else
+  echo "ERROR: could not check whether s3://$BUCKET exists: $head_err" >&2
+  exit 1
 fi
 if ! aws s3api put-public-access-block --bucket "$BUCKET" \
   --public-access-block-configuration BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=false,RestrictPublicBuckets=false; then
