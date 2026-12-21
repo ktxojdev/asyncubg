@@ -1,13 +1,9 @@
-name: Deploy frontend to S3
+name: Deploy frontend (S3) and API Worker (Cloudflare)
 
-# Every push to the main branch rebuilds the React client and syncs it to the S3 bucket
-# (asyncubg by default). You can also run it by hand from the Actions tab.
-#
-# One-time setup on GitHub (Settings -> Secrets and variables -> Actions):
-#   Secrets:   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY       (an IAM user that may write the bucket)
-#   Variables: ASYNC_API_BASE   = public HTTPS URL of the Node backend (e.g. https://async-backend.onrender.com)
-#              S3_BUCKET        = asyncubg            (optional, this is the default)
-#              AWS_REGION       = us-east-1          (optional, the region the bucket lives in)
+# Replaces the retired Lightsail backend job in .github/workflows/deploy-s3.yml.
+# Every push to main/master deploys:
+#   1. Static React frontend -> S3 bucket (asyncubg, us-east-2) with app-config.js pointing at Worker
+#   2. Serverless API + streams + R2 + Wisp Durable Object -> Cloudflare Workers
 on:
   push:
     branches: [main, master]
@@ -17,11 +13,35 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-s3-frontend
+  group: deploy-asyncubg
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  deploy-worker:
+    runs-on: ubuntu-latest
+    if: ${{ vars.CLOUDFLARE_ENABLED == 'true' }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Worker dependencies
+        working-directory: worker
+        run: npm install --no-audit --no-fund
+
+      - name: Deploy Cloudflare Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          command: deploy
+
+  deploy-s3:
     runs-on: ubuntu-latest
     steps:
       - name: Check out the repository
@@ -39,7 +59,7 @@ jobs:
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-2' }}
 
       - name: Build client and sync to S3
         env:
@@ -47,57 +67,3 @@ jobs:
           API_BASE: ${{ vars.ASYNC_API_BASE }}
           REBUILD: "1"
         run: bash deploy/deploy-s3.sh
-
-  # Backend (Node server.js) on the AWS Lightsail / EC2 instance built by deploy/lightsail-boot.sh.
-  # Runs only after the S3 deploy succeeded, and only when the BACKEND_HOST variable (the instance's
-  # public IP) is set. Every push then pulls the code on the instance, reinstalls and restarts it.
-  backend:
-    needs: deploy
-    if: ${{ vars.BACKEND_HOST != '' }}
-    runs-on: ubuntu-latest
-    concurrency:
-      group: deploy-backend
-      cancel-in-progress: false
-    steps:
-      - name: Configure SSH
-        env:
-          BACKEND_SSH_KEY: ${{ secrets.BACKEND_SSH_KEY }}
-          HOST: ${{ vars.BACKEND_HOST }}
-        run: |
-          if [ -z "$BACKEND_SSH_KEY" ]; then echo "BACKEND_SSH_KEY secret is missing"; exit 1; fi
-          mkdir -p ~/.ssh
-          printf '%s\n' "$BACKEND_SSH_KEY" > ~/.ssh/async_deploy
-          chmod 600 ~/.ssh/async_deploy
-          ssh-keyscan -T 10 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
-
-      - name: Pull code and restart the backend on the instance
-        env:
-          HOST: ${{ vars.BACKEND_HOST }}
-          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          ADMIN_PANEL_SECRET: ${{ secrets.ADMIN_PANEL_SECRET }}
-        run: |
-          sshd="ssh -i ~/.ssh/async_deploy -o BatchMode=yes -o ConnectTimeout=15"
-          # Lightsail Ubuntu logs in as "ubuntu" (needs sudo); plain EC2 images may allow root directly.
-          if $sshd "ubuntu@$HOST" true 2>/dev/null; then
-            LOGIN="ubuntu@$HOST"; SUDO="sudo"
-          else
-            LOGIN="root@$HOST"; SUDO=""
-          fi
-          echo "==> Deploying backend on $LOGIN"
-          $sshd "$LOGIN" "$SUDO bash -s" <<'REMOTE'
-          set -euo pipefail
-          cd /opt/async-src
-          git fetch --depth 1 origin main
-          git reset --hard origin/main
-          # Swap file + Caddy HTTPS front door (idempotent; fixes a half-finished first boot too).
-          bash deploy/provision-host.sh
-          bash deploy/install-server.sh
-          REMOTE
-          # Runtime secrets live in GitHub Secrets and are written to the instance's .env (never to git).
-          {
-            printf 'NODE_ENV=production\n'
-            if [ -n "$TMDB_API_KEY" ]; then printf 'TMDB_API_KEY=%s\n' "$TMDB_API_KEY"; fi
-            if [ -n "$ADMIN_PANEL_SECRET" ]; then printf 'ADMIN_PANEL_SECRET=%s\n' "$ADMIN_PANEL_SECRET"; fi
-          } | $sshd "$LOGIN" "$SUDO sh -c 'umask 077; cat > /opt/async/.env'"
-          $sshd "$LOGIN" "$SUDO systemctl restart async && sleep 5 && $SUDO systemctl is-active async"
-          echo "Backend deployed on $HOST"

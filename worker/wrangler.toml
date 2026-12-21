@@ -1,0 +1,37 @@
+name = "asyncubg-api"
+main = "src/index.js"
+compatibility_date = "2025-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Non-secret defaults (override with wrangler secret put or GitHub Actions)
+VM_FALLBACK_URL = "https://webvm.io/"
+ALLOWED_ORIGINS = "https://asyncubg.s3.us-east-2.amazonaws.com,https://asyncubg.s3.amazonaws.com"
+
+# Phase 3: Cloudflare R2 bucket replacing data/uploads/
+# Create once: npx wrangler r2 bucket create asyncubg-chat-media
+[[r2_buckets]]
+binding = "CHAT_MEDIA"
+bucket_name = "asyncubg-chat-media"
+
+# Phase 4: Durable Object for /firefox-vm/wisp/ WebSocket relay
+[[durable_objects.bindings]]
+name = "WISP_RELAY"
+class_name = "WispRelay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["WispRelay"]
+
+# Secrets to set via `wrangler secret put <NAME>`:
+#   DATABASE_URL               (Neon or Supabase Postgres connection string)
+#   TMDB_API_KEY               (or TMDB_READ_ACCESS_TOKEN)
+#   ADMIN_PANEL_SECRET         (admin passcode or scrypt hash)
+#   MIDNIGHT_AUTH_SECRET       (HMAC secret for session token hashing)
+#   TAKO_KEY                   (optional: Tako relay key for /stream/*)
+#   OPENROUTER_API_KEY         (optional: AI chat proxy)
+#   GIPHY_API_KEY              (optional: falls back to public web key)
+#   HYPERBEAM_API_KEY          (optional: cloud VM launch)
+#   STRIPE_WEBHOOK_SECRET      (optional: /api/stripe/webhook)
+#   SUPABASE_URL               (optional: if using Supabase API directly)
+#   SUPABASE_SERVICE_ROLE_KEY  (optional: if using Supabase API directly)

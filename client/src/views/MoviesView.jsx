@@ -260,17 +260,47 @@ export default function MoviesView() {
   }, [watchParty, player, provider]);
 
   useEffect(() => {
+    const applyHome = (d) => {
+      if (!d) return;
+      setHomeData(d);
+      if (Array.isArray(d.movies) && d.movies.length) {
+        setMovieCatalog(prev => mergeUnique(prev, d.movies));
+      }
+      if (Array.isArray(d.shows) && d.shows.length) {
+        setShowCatalog(prev => mergeUnique(prev, d.shows));
+      }
+    };
     api('/api/tmdb/home')
-      .then(d => {
-        setHomeData(d);
-        if (Array.isArray(d.movies) && d.movies.length) {
-          setMovieCatalog(prev => mergeUnique(prev, d.movies));
-        }
-        if (Array.isArray(d.shows) && d.shows.length) {
-          setShowCatalog(prev => mergeUnique(prev, d.shows));
-        }
-      })
-      .catch(() => {});
+      .then(applyHome)
+      .catch(async () => {
+        try {
+          const r = await fetch('/app-dist/data/movies.json');
+          if (!r.ok) return;
+          const raw = await r.json();
+          const cats = Array.isArray(raw?.categories) ? raw.categories : [];
+          const movies = [];
+          const shows = [];
+          for (const cat of cats) {
+            for (const it of (Array.isArray(cat.items) ? cat.items : [])) {
+              const stream = String(it.stream_url || '');
+              const match = stream.match(/\/(movie|tv)\/(\d+)/);
+              const mediaType = match ? match[1] : (/series|anime/i.test(String(it.type || '')) ? 'tv' : 'movie');
+              const norm = {
+                id: match ? Number(match[2]) : (it.id || it.title),
+                title: it.title || it.name || 'Untitled',
+                poster: it.poster || it.image || '',
+                backdrop: it.backdrop || it.poster || '',
+                rating: it.rating || '',
+                year: it.year || '',
+                mediaType
+              };
+              if (mediaType === 'tv') shows.push(norm);
+              else movies.push(norm);
+            }
+          }
+          applyHome({ hero: raw?.hero || null, movies, shows, source: 'static-bundle' });
+        } catch {}
+      });
   }, []);
 
   const loadMoreDiscover = useCallback(async (mediaType) => {

@@ -1,0 +1,952 @@
+[
+  {
+    "section": "Popular Songs",
+    "tracks": [
+      {
+        "source": "ytm",
+        "id": "RsiuttB-WVs",
+        "title": "Right Now",
+        "artist": "Van Halen",
+        "album": "For Unlawful Carnal Knowledge",
+        "duration": 322,
+        "thumb": "https://yt3.googleusercontent.com/Q5ieK4yzmAmk5xZIgElYd2I6Gjwkklx6ybNKD3GW5vJEUTTjm_kADusvdL3AF-TmZIhMhwyAIaliXdFk=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "BLFGsxijRHg",
+        "title": "Under The Influence",
+        "artist": "Chris Brown",
+        "album": "Indigo (Extended)",
+        "duration": 185,
+        "thumb": "https://yt3.googleusercontent.com/KoChllWiDj_wg7KyRxmV23vBtID3OHM1YAsYxzVfCXprHl5xW6txUCJEjCZSu3RivNCGm78MXrQLlOU=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "VS7KgwYkFow",
+        "title": "To The Top",
+        "artist": "Lil Baby",
+        "album": "Too Hard",
+        "duration": 219,
+        "thumb": "https://yt3.googleusercontent.com/6gZXDd5k4NRISzS5bHfO2ankwO7DXJZm6zggkmbadeJ9VEFmV6r1rL2X8UopSPORNmukrU9Q4aA3iY6o=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "oG20uOE9N1k",
+        "title": "Still",
+        "artist": "Tamia",
+        "album": "More",
+        "duration": 268,
+        "thumb": "https://yt3.googleusercontent.com/TJQyzSDN6qwHL1UhYO9y7cLp8epM8IpfrGJL_ag6qKvDstJmf9KYjRRvysjijdnlDXL6ySBVJsKrnHc=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "foEUtbLVBgw",
+        "title": "Ride It (Kya Yehi Pyaar Hai) (Hindi Version)",
+        "artist": "Jay Sean",
+        "album": "My Own Way (Hindi Version)",
+        "duration": 194,
+        "thumb": "https://yt3.googleusercontent.com/fCdDJdUl6-q_r7o0Pkb6NbaRnna_YrVbxuI7aA6OaZ0RqAaHBFJ-g-thHZ-DPByXxk9gSWoOvYR5r0tz=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "3ICgM0HAaTQ",
+        "title": "Nobody In His Right Mind Would've Left Her",
+        "artist": "George Strait",
+        "album": "#7",
+        "duration": 173,
+        "thumb": "https://yt3.googleusercontent.com/FuUXu2lu32sK_gM8QiJvzJusDdfsxlOKKBP8GMT-WtoSzAe8p4nqwN9yULAbumpZd4RGLawE_xuFWEay=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "tQiNQL-FEgU",
+        "title": "Free Mind",
+        "artist": "Tems",
+        "album": "For Broken Ears",
+        "duration": 248,
+        "thumb": "https://yt3.googleusercontent.com/nk4v05cRNN0Yn_LG3N-PF0Wqa2H-GLTdCB76dYxd5JOb1uQwMhAz2NwaxIXWSdaaV2VEipA7ZQ1IR-V8wA=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "LP6wKYLccKI",
+        "title": "Headlines",
+        "artist": "Drake",
+        "album": "Headlines",
+        "duration": 237,
+        "thumb": "https://yt3.googleusercontent.com/wKJUpNZnoOV0jX3nQ8Jxa8leCOHOleml3-fGjdG3E8bVclorW_C4g2aWkjP7eM-R3x9sd3ubBYjKjHnDiA=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "_CIE041T954",
+        "title": "I'll Wait",
+        "artist": "Van Halen",
+        "album": "",
+        "duration": 281,
+        "thumb": "https://yt3.googleusercontent.com/Km4TEHnp7E7XrNP9fO6Fu_Ps-Vka0Lu4U6cQ9u3hS976b3G6KK5VmZkzm0TJ_RTR7TArlYu3ocJzD6PJ=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "s40BTpfAELs",
+        "title": "Heartless",
+        "artist": "Kanye West",
+        "album": "808s & Heartbreak",
+        "duration": 211,
+        "thumb": "https://yt3.googleusercontent.com/exflW3HncdenT5gT0RFYTF4PfxoC2UIAjC3gdVO9troE_u8bW7g8tqvqas9x_hozALD5wu_rYbm0k1Jk=w226-h226-l90"
+      }
+    ]
+  },
+  {
+    "section": "New Releases",
+    "tracks": [
+      {
+        "source": "ytm",
+        "id": "xRVY1QfwMis",
+        "title": "Oh No",
+        "artist": "Rema",
+        "album": "Oh No",
+        "duration": 196,
+        "thumb": "https://yt3.googleusercontent.com/NHMrkKSRJcjaKbvs1aeKDvZ13g9ecVBDfC82jRouy9D3hy9bAFlhkL9ULlaked7Hi_IkGdZNwKCOHi4k=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "ZqSlV5LmrTg",
+        "title": "Snooze",
+        "artist": "SZA",
+        "album": "SOS",
+        "duration": 202,
+        "thumb": "https://yt3.googleusercontent.com/o3i9-dA34xDjbw1hz4nhJO6LA6V4-ZYjs_kh7aUA0sq1pieJejt_Hnor-Rxl77GA1ugAFqxcmEUwy3c=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "oULNKyPdadc",
+        "title": "New",
+        "artist": "JamWayne",
+        "album": ", ",
+        "duration": 203,
+        "thumb": "https://yt3.googleusercontent.com/dFIN8ngzJfdsAlM_QBZaXJdU9hTgzmWTr5JDoSqYWWo3_OxjE0swCqk8PSsj_M0wSWDqEP-UdFHrO2o=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "NhF1Z40Ua20",
+        "title": "Subdivisions",
+        "artist": "Rush",
+        "album": "Signals",
+        "duration": 334,
+        "thumb": "https://yt3.googleusercontent.com/WFzf_FwmU-7vD65hvYWLJa7cGvqzYc_9hNyKj_C2EwM7n3D56caxuuJeO5sj8FX_ukSRXFI-5vJAB6hlHQ=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "tQiNQL-FEgU",
+        "title": "Free Mind",
+        "artist": "Tems",
+        "album": "For Broken Ears",
+        "duration": 248,
+        "thumb": "https://yt3.googleusercontent.com/nk4v05cRNN0Yn_LG3N-PF0Wqa2H-GLTdCB76dYxd5JOb1uQwMhAz2NwaxIXWSdaaV2VEipA7ZQ1IR-V8wA=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "bj4XataCB5c",
+        "title": "Magic",
+        "artist": "Lalah Hathaway",
+        "album": "Made In Chicago",
+        "duration": 412,
+        "thumb": "https://yt3.googleusercontent.com/DluHun_RYD8kS6IT4rCDlnTNJ5P3ooXQfYOiba1CWGONykATi3kV887aI5fYUV6kWT4ToFEU_M2smOmIvQ=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "YhK2NwPIdt4",
+        "title": "Young Dumb & Broke",
+        "artist": "Khalid",
+        "album": "American Teen",
+        "duration": 203,
+        "thumb": "https://yt3.googleusercontent.com/BUthLhfbO0pqRV151ph0lvSjQOFzmLmPAf9NUPLRws7P19-cV4L041AzFYsOgisAKxPdhJzLGCvExN7n=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "0nF69UTw99E",
+        "title": "Money Trees (feat. Jay Rock)",
+        "artist": "Kendrick Lamar",
+        "album": "good kid, m.A.A.d. city",
+        "duration": 387,
+        "thumb": "https://yt3.googleusercontent.com/Fz9_8koA1VbRz51kyUaOHIVDQu7LCx2W0lDjytEXz4KPGL3VIV5LS2F0uISIHHCvqQpbgHl3oCWIG6I=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "RG-D4bcg54s",
+        "title": "Lush Life",
+        "artist": "Zara Larsson",
+        "album": "So Good",
+        "duration": 202,
+        "thumb": "https://yt3.googleusercontent.com/G0ZLSpmHG_Pwz9g85vwwghnldEcVKmw2uans0G9lnMeW1YS0xR5xBrK23BEB87HNNbM-ul0cA-260atTdA=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "-z2nfin2hiI",
+        "title": "Let You Down",
+        "artist": "NF",
+        "album": "Perception",
+        "duration": 213,
+        "thumb": "https://yt3.googleusercontent.com/E3J-qjxgo0Yumxq7JFNmT2ih57nuZSvSaAyAqf914XoA_XVi0YKaS_c8daa5wNB9KkS-2dMpunGUXEF9Lg=w226-h226-l90"
+      }
+    ]
+  },
+  {
+    "section": "Hip-Hop",
+    "tracks": [
+      {
+        "source": "ytm",
+        "id": "lg2elzfaGXk",
+        "title": "Eazy",
+        "artist": "Nasty C",
+        "album": "Zulu Man With Some Power",
+        "duration": 244,
+        "thumb": "https://yt3.googleusercontent.com/zJrqlMhI3w4-45oonDsXmRVH3pIdao_BEY3et5d7rZAfQthcL0ggpcnMLcfQzZbB7Vdd-BKFJdUhy7lRIg=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "0nF69UTw99E",
+        "title": "Money Trees (feat. Jay Rock)",
+        "artist": "Kendrick Lamar",
+        "album": "good kid, m.A.A.d. city",
+        "duration": 387,
+        "thumb": "https://yt3.googleusercontent.com/Fz9_8koA1VbRz51kyUaOHIVDQu7LCx2W0lDjytEXz4KPGL3VIV5LS2F0uISIHHCvqQpbgHl3oCWIG6I=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "R7JjuceJzFY",
+        "title": "BLUE EYES",
+        "artist": "YO YO HONEY SINGH",
+        "album": " & ",
+        "duration": 221,
+        "thumb": "https://yt3.googleusercontent.com/UR4V8rnlNyhnrJ2tlTGeG01hHeFSs9eJX2QAarkxNGR9mIbguMdvRBTo4jRUbM7psNeZ0sJZBNFLy4o=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "uXpjTRF9piY",
+        "title": "Walk It Talk It (feat. Drake)",
+        "artist": "Migos",
+        "album": "Culture II",
+        "duration": 277,
+        "thumb": "https://yt3.googleusercontent.com/9NMCfn4veWTKeb25l7jPOeEtN1HwqT9aEJTtOf-nKeTKjb4p-e-9yQUAD1CAx2TB9O8q5Y3aJtzN6BY=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "HmW1wIhyCng",
+        "title": "3:59 AM",
+        "artist": "DIVINE",
+        "album": "Punya Paap",
+        "duration": 273,
+        "thumb": "https://yt3.googleusercontent.com/ql-hSv7Guf2Be88QxjFdu_dAwPwbNuRPrTMeBV6_fgjBvj79-bwi_fpd57mB1HsxGiIB9Ln5j_zp2KdyOQ=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "n--Fgsl35EQ",
+        "title": "Ghetto",
+        "artist": "Akon",
+        "album": "Trouble Deluxe Edition",
+        "duration": 236,
+        "thumb": "https://yt3.googleusercontent.com/ngcUlPJHPdRK-45fAbzUFxPZEKSJo5Ve9lKpo0PgWW9x-EGuEpKpQQo3ttm6jCRrf2sFw1IYyHSqqlG-=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "ZYVQAsQ6QmI",
+        "title": "Or Nah (Remix) (feat. The Weeknd, Wiz Khalifa & DJ Mustard)",
+        "artist": "Ty Dolla $ign",
+        "album": "Or Nah (Remix)",
+        "duration": 243,
+        "thumb": "https://yt3.googleusercontent.com/9L2yNmU75ALRIyt1VmeUKSyGZsVnVGyFbskDxUYjMpT-FDOpfOFrrwdmptu6K433vrY0aCaOjUvCCATK=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "sTMgX1PDGAE",
+        "title": "It Wasn't Me (feat. Ricardo Ducent)",
+        "artist": "Shaggy",
+        "album": "Hot Shot",
+        "duration": 228,
+        "thumb": "https://yt3.googleusercontent.com/9iCF54IEuRNu0yULGMBTQGyWn2Y1VhDQ6MpYWCezom6feVnSDrfcint1-jVKncD74X14Q4W3fbJ2XYMD=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "I-zEHyHXpbY",
+        "title": "Crank That (Soulja Boy)",
+        "artist": "Soulja Boy Tell'em",
+        "album": "souljaboytellem.com",
+        "duration": 222,
+        "thumb": "https://yt3.googleusercontent.com/jPOUnBBbavWq_F1o03vNfrF7m3QCMAho3TNTrt7ppLWu6LNwKA5XfFl1eqDyP6MSFvvcKD5IfKo8OaRI=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "DQ514qIthSc",
+        "title": "Down (feat. Lil Wayne)",
+        "artist": "Jay Sean",
+        "album": "All Or Nothing",
+        "duration": 213,
+        "thumb": "https://yt3.googleusercontent.com/N3gzR2e5mxKTpFtgHwGfAXsxxefwze_2g1PvLhZaYXDk4NwCb3F-0S2387YAtj7UbDZJ6d2PfRWJXJ8=w226-h226-l90"
+      }
+    ]
+  },
+  {
+    "section": "Pop Hits",
+    "tracks": [
+      {
+        "source": "ytm",
+        "id": "xXD5tltX9Pg",
+        "title": "Umbrella (feat. JA\u0178-Z)",
+        "artist": "Rihanna",
+        "album": "Good Girl Gone Bad: Reloaded",
+        "duration": 276,
+        "thumb": "https://yt3.googleusercontent.com/Aql9vUYozUQWzZQOuSXf6fq0UKvnbPQMdZobMYbKE-rUsgHbv2CqKxDYgWoPLnrAU2B_JuFVMSs3JvOt=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "AqQuRw0S6b4",
+        "title": "This Love",
+        "artist": "Maroon 5",
+        "album": "Songs About Jane",
+        "duration": 207,
+        "thumb": "https://yt3.googleusercontent.com/b2Qn9rmBW7jWJ3elYCEdk3zXwrlpdH8wCNyHiuHbwzsVTlt8xA2sQSts-qD9U1mIXFYQGTBWtsCwqdgIDg=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "omaynGzketA",
+        "title": "Hero",
+        "artist": "Archie Wonder",
+        "album": "Pop Hits Inna Reggae, Vol. 3",
+        "duration": 225,
+        "thumb": "https://yt3.googleusercontent.com/EX0aB3DhZuYIqOkicNdidXzJ8UmLs2Njc3f4SUXCKXFb68JuEOjVu1-ulEBsd8X6If-sV3iWcs2SSadP=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "48ydDUQ16RE",
+        "title": "Unforgettable (feat. Swae Lee)",
+        "artist": "French Montana",
+        "album": "Jungle Rules",
+        "duration": 234,
+        "thumb": "https://yt3.googleusercontent.com/IGTnzUMdPxzEG0hHKMAwx0AfwBZfKkojWh9sZ8Wr0lR8fS9xALJHFf6FkaPIqsQHI_j6l2oqTQZthFtQ=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "FXovf5dsRTw",
+        "title": "Despacito",
+        "artist": "Luis Fonsi",
+        "album": " & ",
+        "duration": 229,
+        "thumb": "https://yt3.googleusercontent.com/1Z53Q5KyKUB8AcpnO9eCoow2iA-y_8yBIQyKW1dT2Y24Ss98JHxE4zGD2mpdRddmO8pFfyIeYUdVmQs45A=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "Ht2O3xYjJik",
+        "title": "Kiss It Better",
+        "artist": "Rihanna",
+        "album": "ANTI",
+        "duration": 254,
+        "thumb": "https://yt3.googleusercontent.com/8QEyIbLAIDvPszzL7fuTM1UdhYfhJPaqfXKirqylIGLmO8JSKSwaDfZEkcu_FPQv7qF3FSS-htFZNG1YGQ=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "YhK2NwPIdt4",
+        "title": "Young Dumb & Broke",
+        "artist": "Khalid",
+        "album": "American Teen",
+        "duration": 203,
+        "thumb": "https://yt3.googleusercontent.com/BUthLhfbO0pqRV151ph0lvSjQOFzmLmPAf9NUPLRws7P19-cV4L041AzFYsOgisAKxPdhJzLGCvExN7n=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "C7T4aQMxTTM",
+        "title": "Sugar Sugar",
+        "artist": "The Archies",
+        "album": "Everything's Archie",
+        "duration": 168,
+        "thumb": "https://yt3.googleusercontent.com/pilt4qkTQG5PDu3iFfFq8Xlpfh0_3w5A5jwv5H9MOl_3G7JUSbFI03vTKahdzaLTdUND7wb9-efFDiM=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "SZ_I0KZvezw",
+        "title": "Nothing's Gonna Stop Us Now",
+        "artist": "Starship",
+        "album": "No Protection",
+        "duration": 271,
+        "thumb": "https://yt3.googleusercontent.com/U0lxzJAMq69GrleMbzYiRFCyIaCKb9wVJQ5wL0LWDWaWXDpwJCmbdeIgBl5gfUgLSh13dwaAq0H86VoW=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "ZqYGW8uXL0I",
+        "title": "New Rules",
+        "artist": "Dua Lipa",
+        "album": "Dua Lipa (Deluxe)",
+        "duration": 210,
+        "thumb": "https://yt3.googleusercontent.com/DAMVezymoY4RlzZWQiddgnKVZ-BxHF4_GdHEn7nz4YDUD_dZA2ndqsoAFpjJ9vAccsTYsRNacdzingE=w226-h226-l90"
+      }
+    ]
+  },
+  {
+    "section": "R&B Essentials",
+    "tracks": [
+      {
+        "source": "ytm",
+        "id": "EUWj4JAs1jE",
+        "title": "Gara Ndichauya",
+        "artist": "Nox",
+        "album": "Nox Essentials",
+        "duration": 215,
+        "thumb": "https://yt3.googleusercontent.com/v5YyjuIfS9HhrxjJd3hLDJKKKCWpcOYX_zzE6qFCWypEVbnH0DnrKDQuJI6h27z6t9k9yOANFr1eCeRvtA=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "n_zmgnvlSyo",
+        "title": "Say You Will",
+        "artist": "Ray, Goodman & Brown",
+        "album": "All About Love, Who's Gonna Make the First Move? (Digitally Remastered)",
+        "duration": 262,
+        "thumb": "https://yt3.googleusercontent.com/iTOyxdZE0VphRqI3S2v8ZmczIAeoN-SK0ScLQ8lS1waC6PBcO3EwVXaxkZf77jeulyirgt28zTTzTFhK=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "GU6c34kuf5Q",
+        "title": "Running in and out of My Life",
+        "artist": "Tyrone Davis",
+        "album": "Essentials",
+        "duration": 283,
+        "thumb": "https://yt3.googleusercontent.com/S_WpWzOIsNNsTdcpjxwlWEgYCDeeEkJPCCJ3Bv57zlcBEiyCL-TEFVoEr1lgY90yLOWu0HlXYZbdT3dv=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "cD8b8PEtW7w",
+        "title": "I've Been Good to You",
+        "artist": "Ray, Goodman and Brown",
+        "album": "Intimate Moments",
+        "duration": 284,
+        "thumb": "https://yt3.googleusercontent.com/ylqdF3u42JtSGnJgIuXngAISzaivcnzrGgFMxU4dnGV2F_vw7D-HKKoeic__OXnqLZFYSK2uVYUgtdZf=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "VmILDWRsTeU",
+        "title": "Insatiable Woman (12\" Version)",
+        "artist": "The Isley Brothers",
+        "album": "The Vaults, Vol. 2",
+        "duration": 376,
+        "thumb": "https://yt3.googleusercontent.com/Je3jiBlQ_DCx9143T_AHL1gLXzpbRAKLSPfeC_zkveQnNdupEO-dfXyV62fSdjGa1wZnWpbDxlJSYJI5=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "j2FFf7Dwcp8",
+        "title": "Me",
+        "artist": "Tamia",
+        "album": "Between Friends",
+        "duration": 264,
+        "thumb": "https://yt3.googleusercontent.com/vdFG4Foah4M9C-tDbuEIqQBaIcktYw7zmucXfTTsKuUxoaX0fQrEbWGN9U-7-Q0c0Sth7p88HsqsYHcRjw=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "Ewg1LTLBGkE",
+        "title": "How Much I Feel (Remastered Version)",
+        "artist": "Ambrosia",
+        "album": "The Essentials: Ambrosia",
+        "duration": 283,
+        "thumb": "https://yt3.googleusercontent.com/d_JJ6rlVdLcM21_-VMHhdslOiNsbmI_Ny3Gl0dai1SrjQEwDNs2wbcGGCQx5lC_lPtgOLaycvblEReCdow=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "K4eCjzDg3sA",
+        "title": "My Little Lady (Single Version)",
+        "artist": "Bloodstone",
+        "album": "The Essentials: Bloodstone",
+        "duration": 160,
+        "thumb": "https://yt3.googleusercontent.com/Ollpkw1YP8IFIQKy48Xb5T9zCxFHE71yw9ZWTI3vB3Z2Ja7kLv9GUEWATaqYUrYXR7cy849S_YxcIWs=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "5qnZYFsIiqg",
+        "title": "Big Apple Boogaloo",
+        "artist": "Brooklyn Funk Essentials",
+        "album": "Cool And Steady And Easy",
+        "duration": 381,
+        "thumb": "https://yt3.googleusercontent.com/8e_htPrr5yfnSDS3x8jT7iiFQ5Kfo0q8YiwbMElCJP8BmTFMQVIj5BgsVoM4tJpdUxphfZiGKWYLVJY=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "_rkBVzyhtWg",
+        "title": "She's A Bad Mama Jama (She's Built, She's Stacked)",
+        "artist": "Carl Carlton",
+        "album": "Funk Funk - The Best Of Funk Essentials 2",
+        "duration": 353,
+        "thumb": "https://yt3.googleusercontent.com/rDqCXKd7RGfss4N2_NMLa8-T9YxLkRp5xVIXTkdwihYHCKP8pfgTMLHgfLmS51KhZx8nvQ44C4JTc68=w226-h226-l90"
+      }
+    ]
+  },
+  {
+    "section": "Rock Classics",
+    "tracks": [
+      {
+        "source": "ytm",
+        "id": "B_HSa1dEL9s",
+        "title": "For Whom The Bell Tolls",
+        "artist": "Metallica",
+        "album": "Ride The Lightning",
+        "duration": 310,
+        "thumb": "https://yt3.googleusercontent.com/HKr9WCd9tdKApTcdOBIo6VYPSsXMQ-JxUhDbKodbQS67J-fLUtWQYRWjtXrGo6jBYTCgmiusWRjzIUBWZA=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "RIdfPBmUAXc",
+        "title": "Waiting for a Girl like You",
+        "artist": "Foreigner",
+        "album": "4 (Expanded)",
+        "duration": 293,
+        "thumb": "https://yt3.googleusercontent.com/3Q4ThsfjfXPaqHSzrZ9Jgfud64qQWirmjFsPTTzp5VPFy7t5Nn_ykUVKsOxIy04LzKzCdT7rojLD7xw2=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "g_9rnnkRX0g",
+        "title": "Hurts So Good",
+        "artist": "John Mellencamp",
+        "album": "American Fool",
+        "duration": 219,
+        "thumb": "https://yt3.googleusercontent.com/ihdGQSc5BLvoc5fJyNwa-jgZs57h2hM28VRbZ2Caxr1-3Ir_3u9YVv6gG0AHiLpl8q8TAUFqw25dj44=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "RCN6eRVav5k",
+        "title": "Rock and Roll (Remaster)",
+        "artist": "Led Zeppelin",
+        "album": "Mothership",
+        "duration": 221,
+        "thumb": "https://yt3.googleusercontent.com/VTIbtcsYRXaGIotLbtxZgb3Gy0O97DDL8kUlQ4BADUb74pa1gySO9JgajuQAvZ-473YIbvWlr5dN2vVW=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "q3mfENm6VJc",
+        "title": "The Joker",
+        "artist": "Steve Miller Band",
+        "album": "Greatest Hits 1974-78",
+        "duration": 218,
+        "thumb": "https://yt3.googleusercontent.com/zpM9A7G-nXIBOFGWjnTDZxCnDkqxfyIH9TrxX3jwpxtJsK8pxZn0sm9wOuVrkc3wS2k5c0VNoMm37lo=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "RN-lFvg7fVI",
+        "title": "\"Rock Classics\" Volume I",
+        "artist": "Rin\u00f4\u00e7\u00e9r\u00f4se",
+        "album": "Installation Sonore",
+        "duration": 322,
+        "thumb": "https://yt3.googleusercontent.com/-Tb6g5-pryTO-k_Km8qYM7oSc0AQFGxOyDtr1fRv2TPIzEM6NtducKbJYDFuec74Sts6uW5dJgjL2nwP=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "BciS5krYL80",
+        "title": "Hotel California",
+        "artist": "Eagles",
+        "album": "Legacy",
+        "duration": 392,
+        "thumb": "https://yt3.googleusercontent.com/s8QFRo91FYOkY2M1967AtulxiQpHXC7pEjWtsGzCQ4ZN25wnvhasHO0S4e_MWm04-HVfmBRvy8jmbq2-ZA=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "Efa6BAWPm9o",
+        "title": "Losing My Religion",
+        "artist": "R.E.M.",
+        "album": "Out Of Time",
+        "duration": 269,
+        "thumb": "https://yt3.googleusercontent.com/ffw_lnNxwXq9LeeaEDIB7j0YZq-6-6MKRpKFuzMJ0WJGxu0onp4AH06Nj82wyDBv-HAK-dH1sin64s-Dsg=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "bY3vXr7fm8k",
+        "title": "It's My Life",
+        "artist": "Bon Jovi",
+        "album": "Crush",
+        "duration": 225,
+        "thumb": "https://yt3.googleusercontent.com/yoETujnSXc5KVgp6RvFQLkoaUknI0ygPW7o9T8Z9MedeBfM9q6nDY0t2I4LPn90MjQbXeHubqOcGKy4=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "kygpGMA84qE",
+        "title": "I'll Stand By You",
+        "artist": "Rod Stewart",
+        "album": "Still The Same... Great Rock Classics Of Our Time",
+        "duration": 270,
+        "thumb": "https://yt3.googleusercontent.com/i9v4uYOtSs5lPW7OQyKH_EOxJMz7KHs4i1oj1fMACyM4QHoNWM3wyzYXC8h8coQr-qRNh5nBR0DT7wv8=w226-h226-l90"
+      }
+    ]
+  },
+  {
+    "section": "Chill Vibes",
+    "tracks": [
+      {
+        "source": "ytm",
+        "id": "OOcPv_AGVhA",
+        "title": "Positive Chill Vibes | Relaxing Chillout & Deep House Playlist",
+        "artist": "Smooth Vibez",
+        "album": "Positive Chill Vibes | Relaxing Chillout & Deep House Playlist",
+        "duration": null,
+        "thumb": "https://yt3.googleusercontent.com/sA980cHROInUPeC39s2YwrMVNNObiT5a8i7SJA6snAhmPveX04gyOLjfOE2A31JSk0Qd8IcO5IyNBj2k7Q=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "eXRwXLks8DY",
+        "title": "Chill Vibes",
+        "artist": "Lamar Azul",
+        "album": "Chill Vibes",
+        "duration": 140,
+        "thumb": "https://yt3.googleusercontent.com/F3TzkyxO4rkTLzPDD5pp63SMU47JncjrqUbflPEpDJUX0AHWSNF3pOvW3ODBVH1KgWWLjezT5qqllHwq=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "OnlCNSSMPBY",
+        "title": "Warmth We Share",
+        "artist": "Chill Soul Radio",
+        "album": "Chill Vibes Playlist: Smooth Vocals & Deep Soul Grooves",
+        "duration": 234,
+        "thumb": "https://yt3.googleusercontent.com/GrPL5PTRGdlmeEKSkDYCGrO4aTLdMU_9M3xlWOP6S38RCMiuqxapxjL_N9sjR7dK-2JPHmYVahTu17Aa=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "Wzn4BLtE73o",
+        "title": "Who Knows",
+        "artist": "Daniel Caesar",
+        "album": "Son Of Spergy",
+        "duration": 227,
+        "thumb": "https://yt3.googleusercontent.com/geWLWl5Qe5z9oD38UbwlsGD4nHD10cT7aglW08XSWXNhD9NxF1OMTA_xyaBWpQwqxso8GVgbe8P-sgYX=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "P0sZDyAlNj8",
+        "title": "Melodic Chill Vibes",
+        "artist": "Calming Lofi Symphony",
+        "album": ", ",
+        "duration": 222,
+        "thumb": "https://yt3.googleusercontent.com/fYBJJA5wEK0xMFXwLoawr90emZimIOhsQnU-6eNF8pr-zCKYcJl1T6ZgsFjbw54BKr5rUD7GajAQD_V_=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "3zAicZJiaMU",
+        "title": "Soft as Grace",
+        "artist": "Chill Soul Radio",
+        "album": "Chill Vibes Playlist: Smooth Vocals & Deep Soul Grooves",
+        "duration": 240,
+        "thumb": "https://yt3.googleusercontent.com/GrPL5PTRGdlmeEKSkDYCGrO4aTLdMU_9M3xlWOP6S38RCMiuqxapxjL_N9sjR7dK-2JPHmYVahTu17Aa=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "k8bhRTmQwPk",
+        "title": "Modern Ambience for Chill Vibes",
+        "artist": "Downtempo Tropical Beach",
+        "album": "Music for Summer Vibes (Caribbean Music)",
+        "duration": 171,
+        "thumb": "https://yt3.googleusercontent.com/s-hIwXXnLRhomf0UvM8IgVhJSWWfjK4OPT19XC6x0aqU1WiFhusXKdv5tOmmJTRhsdwAxibft5iqdbI=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "fEC95Ke6bvI",
+        "title": "Your Light, My Calm",
+        "artist": "Chill Soul Radio",
+        "album": "Chill Vibes Playlist: Smooth Vocals & Deep Soul Grooves",
+        "duration": 225,
+        "thumb": "https://yt3.googleusercontent.com/GrPL5PTRGdlmeEKSkDYCGrO4aTLdMU_9M3xlWOP6S38RCMiuqxapxjL_N9sjR7dK-2JPHmYVahTu17Aa=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "mitA8-X0hRA",
+        "title": "Chill Vibes",
+        "artist": "Dj Vibes EDM",
+        "album": "Electronic Ambient Mood: Work & Study Playlist",
+        "duration": 436,
+        "thumb": "https://yt3.googleusercontent.com/byxYFfZj9XkQQJFs40GjnR-_bRfAHTUYuUa7YTlx378H_IQEcb5xojxCnTpEH2Gsh0bD7xEqK5NofaE=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "U9-f4Mosb_A",
+        "title": "Sunday Morning",
+        "artist": "Maroon 5",
+        "album": "Songs About Jane",
+        "duration": 245,
+        "thumb": "https://yt3.googleusercontent.com/b2Qn9rmBW7jWJ3elYCEdk3zXwrlpdH8wCNyHiuHbwzsVTlt8xA2sQSts-qD9U1mIXFYQGTBWtsCwqdgIDg=w226-h226-l90"
+      }
+    ]
+  },
+  {
+    "section": "Throwback Jams",
+    "tracks": [
+      {
+        "source": "ytm",
+        "id": "8IjOQmwlGmk",
+        "title": "Neon Moon",
+        "artist": "Brooks & Dunn",
+        "album": "Brand New Man",
+        "duration": 262,
+        "thumb": "https://yt3.googleusercontent.com/uGkf3mkpjQyWqyO375GbwEYV6WBXC_ZUnoeRUA44NtnZlXTb6cMkZRCaZxoLym31ly_9TYEP-JG-2qE=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "dzuQ5ustJVM",
+        "title": "Super Bass",
+        "artist": "Nicki Minaj",
+        "album": "Pink Friday (Complete Edition)",
+        "duration": 201,
+        "thumb": "https://yt3.googleusercontent.com/33ngy1BCaviRpU7UiSdTE_xC6UzZpahqFZ4ng4_ia9takMIcwsQxOUfmDDuVJC_X7nQqqvnvKGVpZ-XT=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "UY2V5LZw4WI",
+        "title": "Southside (feat. Ashanti)",
+        "artist": "Lloyd",
+        "album": "Southside",
+        "duration": 278,
+        "thumb": "https://yt3.googleusercontent.com/VBTrcmpdO4qegvhRqYGoa9TiOY8Xwy2w8NVAVPgt2lX9Soh9NEDZ_sn6C_EL_U4hye15iyIUC5qjvTk7=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "sTMgX1PDGAE",
+        "title": "It Wasn't Me (feat. Ricardo Ducent)",
+        "artist": "Shaggy",
+        "album": "Hot Shot",
+        "duration": 228,
+        "thumb": "https://yt3.googleusercontent.com/9iCF54IEuRNu0yULGMBTQGyWn2Y1VhDQ6MpYWCezom6feVnSDrfcint1-jVKncD74X14Q4W3fbJ2XYMD=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "g4eA2YuVhnA",
+        "title": "The Storm Is Over Now",
+        "artist": "R.Kelly",
+        "album": "TP-2.com",
+        "duration": 273,
+        "thumb": "https://yt3.googleusercontent.com/dm4IZKbv20AnzjjcypiXo-YGNouq0vXb4Y3vsSKYh4EEUjTx9nS-_dYyBzvVS5skl7RUqAjciRT3g_bX=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "2r5j9mbePPI",
+        "title": "Knockin' da Boots",
+        "artist": "H-TOWN",
+        "album": "Fever for da Flavor",
+        "duration": 331,
+        "thumb": "https://yt3.googleusercontent.com/6_0sCC1nczq4aGlIMKqPhveGBRZAy3GfY_8aUQHm20mqBOeFndTbsQ2F9CrF8XMzCOppEY_CdoQCWadWJA=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "JjuLy7r1hOg",
+        "title": "No Hands (feat. Roscoe Dash & Wale)",
+        "artist": "Waka Flocka Flame",
+        "album": "Flockaveli",
+        "duration": 264,
+        "thumb": "https://yt3.googleusercontent.com/U81yFJskoH-AYYc_mTqpr4uk-bmzL1IF6xIhWcz4v-SwZYXCZ_Qz2udapheIfv3ruyXLaDiiaEyLfn8=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "APQlR5qC2PM",
+        "title": "Rompe",
+        "artist": "Daddy Yankee",
+        "album": "Rompe",
+        "duration": 190,
+        "thumb": "https://yt3.googleusercontent.com/VJjbMM-kO3GmX7l-i8Zj5n4P7fMU4kNtuGntHuUygFx9enK800wb76dTGM88644OkJeuvC7AjDEmchKO=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "0U3ynirmsOQ",
+        "title": "Into You (feat. Fabolous)",
+        "artist": "Tamia",
+        "album": "More",
+        "duration": 295,
+        "thumb": "https://yt3.googleusercontent.com/TJQyzSDN6qwHL1UhYO9y7cLp8epM8IpfrGJL_ag6qKvDstJmf9KYjRRvysjijdnlDXL6ySBVJsKrnHc=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "QH0zo6AcP6g",
+        "title": "Suavemente",
+        "artist": "Elvis Crespo",
+        "album": "Suavemente",
+        "duration": 267,
+        "thumb": "https://yt3.googleusercontent.com/ScIMX0aE8piYXiHP1sTdDdRQsq6SubxJrS3CMBoljiRuCuHQFpB34JtzFW2J6EJqSgdE6CVdLvyso5d9=w226-h226-l90"
+      }
+    ]
+  },
+  {
+    "section": "Workout Energy",
+    "tracks": [
+      {
+        "source": "ytm",
+        "id": "H03IbSzl3Lw",
+        "title": "The Gym Beats Vol.4-NONSTOP-MEGAMIX",
+        "artist": "THE GYM BEATS",
+        "album": "The Gym Beats Vol. 4 (128 Bpm) (Music for Workout)",
+        "duration": 3522,
+        "thumb": "https://yt3.googleusercontent.com/1-wYCQg6PLN2MzRWNANTN7Ys2WIulkz7o6VNbUPzVubyKbD_b3Agum4dXo93qaQGW-1hRg9AJEci9ac=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "WbM0EeNehxQ",
+        "title": "Aggressive Hip Hop Motivation Music #1 (Instrumental Mix)",
+        "artist": "RTTWLR",
+        "album": "Aggressive Hip Hop Motivation Music #1",
+        "duration": 3420,
+        "thumb": "https://yt3.googleusercontent.com/054GaRnWQ01crxMKPlK69VMnCbzXttQEjnBADgi5UYKVhxp_1txkPMQprrK5Kpqw81n1e0uEu83cPCe-qw=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "2kqzTUrC5B4",
+        "title": "Aggressive Fight Epic Hip Hop Motivation Music #3 (Instrumental Mix)",
+        "artist": "RTTWLR",
+        "album": "Aggressive Fight Epic Hip Hop Motivation Music #3",
+        "duration": null,
+        "thumb": "https://yt3.googleusercontent.com/kIHXQCTM5QauC58mf8JOolps0v6VuQNvTkSdn0Cmi19BlT5wZcifzPw5cc-MuMyMekjEUclP6onnqdf8=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "sQnq-lYDFmE",
+        "title": "Aggressive Phonk Supernova (GYM Mix)",
+        "artist": "NOMINAL",
+        "album": "Aggressive Phonk Supernova",
+        "duration": 2837,
+        "thumb": "https://yt3.googleusercontent.com/s-box9-A1RSbtQl5H5wP_Wug7z4ipyXUlLfQuqWYSuXoMUXXYTFHo2GTA3Ewf3jj8udfBHod4DPm9uXy=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "TJLFT_2qcp0",
+        "title": "Pavement's hot under the soles",
+        "artist": "Bluecoco",
+        "album": "Boost your energy (Hype Gym Playlist)",
+        "duration": 184,
+        "thumb": "https://yt3.googleusercontent.com/Agnvs-g5i6Ji5RxgvbaoPoWkTuiL-NllMB-JZHE_YWaOQVaSjuYqRjsFIyKNbsts28gfMkbXKe3W-djyIQ=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "VJugCVbcFRc",
+        "title": "I'll never let them down",
+        "artist": "Bluecoco",
+        "album": "Boost your energy (Hype Gym Playlist)",
+        "duration": 184,
+        "thumb": "https://yt3.googleusercontent.com/Agnvs-g5i6Ji5RxgvbaoPoWkTuiL-NllMB-JZHE_YWaOQVaSjuYqRjsFIyKNbsts28gfMkbXKe3W-djyIQ=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "XuOxK8Jwgn4",
+        "title": "My heartbeat sounds like thunder now",
+        "artist": "Bluecoco",
+        "album": "Boost your energy (Hype Gym Playlist)",
+        "duration": 197,
+        "thumb": "https://yt3.googleusercontent.com/Agnvs-g5i6Ji5RxgvbaoPoWkTuiL-NllMB-JZHE_YWaOQVaSjuYqRjsFIyKNbsts28gfMkbXKe3W-djyIQ=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "HBQS9gadt7I",
+        "title": "Power Hype Energy",
+        "artist": "AndyVans",
+        "album": "Power Hype Energy",
+        "duration": 145,
+        "thumb": "https://yt3.googleusercontent.com/unhNwhbIICtwGi3VxnWrRjAuuDHgpkqMCIVsylAWZ_2ElXFEoWo0LTgErm4kuIBOawY6Jvgdm01gVFHy=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "HvjSIH1JHro",
+        "title": "Here We Go (Hype Version)",
+        "artist": "MAYTRIBU",
+        "album": "ENERGY UP",
+        "duration": 63,
+        "thumb": "https://yt3.googleusercontent.com/JWauSfngcvHmLzUxFt3Lyymv2i5RnHUbF9nP6pxlh9FOkpU5BnoP3e_dmnPVJjTyTkXqDBXaSu0KVadZtw=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "mcXCnhr1-ZU",
+        "title": "Energy Hype",
+        "artist": "Future Synth",
+        "album": "Drone",
+        "duration": 381,
+        "thumb": "https://yt3.googleusercontent.com/7ctnZIoA1miq4ZmarPmCvBVmvs_MkTY2I6O_j-6uTjCqJWJJ2nA0Si1dzw6xZ3ux9ZtB-KaUAZX_KjXU=w226-h226-l90"
+      }
+    ]
+  },
+  {
+    "section": "Electronic & Dance",
+    "tracks": [
+      {
+        "source": "ytm",
+        "id": "8TrVEL8ZSxo",
+        "title": "Electronic Dance Music Hits in the Mix (Continuous DJ Mix)",
+        "artist": "DJ Mix",
+        "album": "EDM Festival Hits XXL (Electronic Dance Music)",
+        "duration": null,
+        "thumb": "https://yt3.googleusercontent.com/ptOxKhsrUmRyEh4ISNElPq6XJV9DWbh9u2JhVgTBNZhKb8nPfVzPen6Fp9ktuKJeXpOt4wNkX7PWxBE7gA=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "N5SC0seO8jg",
+        "title": "Middle",
+        "artist": "DJ Snake",
+        "album": " & ",
+        "duration": 221,
+        "thumb": "https://yt3.googleusercontent.com/hChcdJkpKRDaaowWQhFxc4ZK7_jcDqQydpG8NUXbyPQUxMNYzpgLhVdU-csAFhcGhi-mYPiFZGR3cQmK=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "OWHr3zxaOLA",
+        "title": "With or Without You Dance",
+        "artist": "Claudio Souza Mattos",
+        "album": "Love Mixes",
+        "duration": 261,
+        "thumb": "https://yt3.googleusercontent.com/5SQkDGv0XT1-TmhquG2QajE36XkmkccGqdnhXa2a-mJtIq02LcO1kaoWfIyMM7v_DiCCLjAGvDWhC-YWCA=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "3ZLp7QIdNqw",
+        "title": "In A Dream",
+        "artist": "Rockell",
+        "album": "What Are You Lookin' At?",
+        "duration": 242,
+        "thumb": "https://yt3.googleusercontent.com/EHXy7FRYV4aqBTpXFh-dL2xHODZTiLLEA-wOs6Z3jeWKPBkpPdBc0DzDwDejwUSzfTcwNCSSM34RL4c=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "Ck0LO6b6OQc",
+        "title": "Better Off Alone",
+        "artist": "Alice Deejay",
+        "album": "Who Needs Guitars Anyway?",
+        "duration": 219,
+        "thumb": "https://yt3.googleusercontent.com/n-7pAG3CDqFr9FelNhH7hrAZKJWBxiLlVcT_NKb0u9n1cUFydw1nQk5PahMOWbnR4Wm6GbvnMnwjrpI=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "xCwAriSmaFI",
+        "title": "What Is Love (12\" Mix)",
+        "artist": "Haddaway",
+        "album": "What Is Love",
+        "duration": 403,
+        "thumb": "https://yt3.googleusercontent.com/kBDl-Fq1ZrEN3NE9bSg7NCGo0rVZE7ArLFxYSHiD-85EUgsUgHD1GKNKjWNOOX6iwmfs6bb4fDTGm6EbCw=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "Bhk7PLr5ekU",
+        "title": "It's My Life (Remix)",
+        "artist": "Dr. Alban",
+        "album": "One Love",
+        "duration": 274,
+        "thumb": "https://yt3.googleusercontent.com/4fvOyxb5iDqp91Ztmo6uIuzc-aym1m1XfkPkZTcE2p3unsZNDvYHYYc7jqoLnEy_9BHAbWijGEB2YEs=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "P4UnrmPFPA4",
+        "title": "Naal Nachna (From \"Dhurandhar\")",
+        "artist": "Shashwat Sachdev",
+        "album": ", ",
+        "duration": 156,
+        "thumb": "https://yt3.googleusercontent.com/_ksaFVK9w3isUnNm7VD9XbRRHbyS_f7GgqDNIEZnnyw9B8FOKdkhhWC_-_QLeJqDuuDWDuwunrZ5xGOQ=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "mPmoojB54xI",
+        "title": "Friendships",
+        "artist": "Pascal Letoublon",
+        "album": "Friendships",
+        "duration": 243,
+        "thumb": "https://yt3.googleusercontent.com/otwwczTX31gv_qswBQN-DBgbtI2z9AzrjSMOnJRSxr1etB62P3qUZqPMgpoh8VnSQdmmfccQyooUoUU=w226-h226-l90"
+      },
+      {
+        "source": "ytm",
+        "id": "OsfAnsMY21M",
+        "title": "Levitating",
+        "artist": "Dua Lipa",
+        "album": "Future Nostalgia",
+        "duration": 204,
+        "thumb": "https://yt3.googleusercontent.com/UpJ_IhBqyhQV9b2UGcDxxWDm14kRQ2eY1o9S96AGsbE7Ol8isbpbPA0Yefvg8S8ZGAX9L1g4xaj21zVJ=w226-h226-l90"
+      }
+    ]
+  }
+]

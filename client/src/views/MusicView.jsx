@@ -57,7 +57,14 @@ export default function MusicView() {
     setLoadError('');
     try {
       if (cat === 'home') {
-        const d = await api('/api/music/home');
+        let d;
+        try {
+          d = await api('/api/music/home');
+        } catch {
+          const r = await fetch('/app-dist/data/music_home.json');
+          if (!r.ok) throw new Error('Could not load bundled music home.');
+          d = await r.json();
+        }
         if (Array.isArray(d) && d[0]?.tracks) {
           setSections(d.map(s => ({ title: s.section, tracks: normalizeTracks(s.tracks) })));
           setTracks(normalizeTracks(d));

@@ -216,37 +216,52 @@ export function AppProvider({ children }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [panicKey]);
 
-  // Load all synced game libraries + provider counts
+  // Load all synced game libraries + provider counts (falls back to bundled /app-dist/data/*.json)
   useEffect(() => {
+    const STATIC_LIBRARIES = [
+      { key: 'gnmath', label: 'GN Math', file: 'gnmath_clean.json', limit: 1200 },
+      { key: 'ckv', label: 'ChickenKingsVault', file: 'ckv-games.json', limit: 1200 },
+      { key: 'selenite', label: 'Selenite', file: 'selenite-games.json', limit: 1200 },
+      { key: 'seraph', label: 'Seraph', file: 'seraph-games.json', limit: 800 },
+      { key: 'truffled', label: 'Truffled', file: 'truffled_clean.json', limit: 800 },
+      { key: 'velara', label: 'Velara', file: 'velara_clean.json', limit: 800 },
+      { key: 'ugs', label: 'UGS', file: 'ugs-games.json', limit: 3500 }
+    ];
+
+    const loadStaticLibrary = async (lib) => {
+      const res = await fetch(`/app-dist/data/${lib.file}`);
+      if (!res.ok) throw new Error(`Static catalog missing: ${lib.file}`);
+      const rows = await res.json();
+      return { items: Array.isArray(rows) ? rows.slice(0, lib.limit) : [] };
+    };
+
+    const loadLibrary = async (lib) => {
+      try {
+        const d = await api(`/api/games?provider=${lib.key}&limit=${lib.limit}`);
+        if (Array.isArray(d?.items) && d.items.length > 0) return d;
+      } catch {}
+      return loadStaticLibrary(lib);
+    };
+
+    Promise.allSettled(STATIC_LIBRARIES.map(loadLibrary)).then((results) => {
+      const merged = [];
+      const counts = [];
+      results.forEach((resObj, idx) => {
+        const lib = STATIC_LIBRARIES[idx];
+        const items = resObj?.status === 'fulfilled' && Array.isArray(resObj.value?.items) ? resObj.value.items : [];
+        if (items.length > 0) counts.push({ id: lib.key, name: lib.label, count: items.length });
+        for (const g of items) {
+          merged.push({ ...g, provider: g.provider || lib.label, group: g.group || g.provider || lib.label });
+        }
+      });
+      setGames(merged);
+      setGameProviders(prev => (Array.isArray(prev) && prev.length > 0 ? prev : counts));
+    });
+
     api('/api/games/providers')
-      .then(d => { if (Array.isArray(d?.providers)) setGameProviders(d.providers); })
+      .then(d => { if (Array.isArray(d?.providers) && d.providers.length > 0) setGameProviders(d.providers); })
       .catch(() => {});
 
-    Promise.allSettled([
-      api('/api/games?provider=gnmath&limit=1200'),
-      api('/api/games?provider=ckv&limit=1200'),
-      api('/api/games?provider=selenite&limit=1200'),
-      api('/api/games?provider=seraph&limit=800'),
-      api('/api/games?provider=truffled&limit=800'),
-      api('/api/games?provider=velara&limit=800'),
-      api('/api/games?provider=ugs&limit=3500')
-    ]).then(([gmRes, ckvRes, selRes, serRes, trRes, velRes, ugsRes]) => {
-      const merged = [];
-      const pushList = (resObj, provLabel) => {
-        if (resObj?.status !== 'fulfilled') return;
-        for (const g of resObj.value.items || []) {
-          merged.push({ ...g, provider: g.provider || provLabel, group: g.group || g.provider || provLabel });
-        }
-      };
-      pushList(gmRes, 'GN Math');
-      pushList(ckvRes, 'ChickenKingsVault');
-      pushList(selRes, 'Selenite');
-      pushList(serRes, 'Seraph');
-      pushList(trRes, 'Truffled');
-      pushList(velRes, 'Velara');
-      pushList(ugsRes, 'UGS');
-      setGames(merged);
-    });
     api('/api/cloud-games')
       .then(d => setCloudGames(Array.isArray(d.items) ? d.items : []))
       .catch(() => {});
