@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft, Calendar, Check, ChevronDown, ChevronLeft, ChevronRight,
-  Clock, Film, Heart, Info, ListVideo, Play, Search, Star, Users, X
+  Clock, Film, Heart, Info, ListVideo, Play, RotateCw, Search, Star, Users, X
 } from 'lucide-react';
-import { api } from '../lib/api';
+import { api, apiUrl } from '../lib/api';
 import { useApp } from '../context/AppContext';
 import YouTubeSection from '../components/YouTubeSection';
 import WatchPartySidebar, { getWatchPartyClientId, getWatchPartyUserName } from '../components/WatchPartySidebar';
@@ -23,10 +23,11 @@ const DEFAULT_PROVIDER = 'tako';
 
 function buildStreamUrl(provider, type, id, season = 1, ep = 1) {
   if (provider === 'tako') {
-    // Tako (tako.lyra.zip) relayed through our own /stream/* proxy
-    return type === 'tv'
+    // Tako (tako.lyra.zip) relayed through our own /stream/* proxy (must use apiUrl on S3!)
+    const rel = type === 'tv'
       ? `/stream/play/tv/${id}/${season}/${ep}?color=f4f4f5&autoplay=true`
       : `/stream/play/movie/${id}?color=f4f4f5&autoplay=true`;
+    return apiUrl(rel);
   }
   if (provider === 'cinesrc') {
     return type === 'tv'
@@ -120,6 +121,7 @@ export default function MoviesView() {
   const provRef = useRef(null);
   const [resolvedSrc, setResolvedSrc] = useState('');
   const [resolvingEmbed, setResolvingEmbed] = useState(false);
+  const [streamReloadKey, setStreamReloadKey] = useState(0);
 
   const [selectedSeason, setSelectedSeason] = useState(1);
   const [seasonData, setSeasonData] = useState(null);
@@ -366,7 +368,12 @@ export default function MoviesView() {
 
   useEffect(() => {
     const onMsg = (event) => {
-      if (event.origin !== window.location.origin) return;
+      let apiOrigin = '';
+      try {
+        const base = apiUrl('/stream/');
+        if (/^https?:\/\//i.test(base)) apiOrigin = new URL(base).origin;
+      } catch {}
+      if (event.origin !== window.location.origin && (!apiOrigin || event.origin !== apiOrigin)) return;
       const d = event.data;
       if (!d || d.tako !== 1 || d.kind !== 'event') return;
       if (d.name === 'episode' && d.data) {
@@ -576,6 +583,31 @@ export default function MoviesView() {
             >
               <Heart size={15} fill={savedNow ? 'currentColor' : 'none'} />
             </button>
+            <button
+              type="button"
+              className="ibtn"
+              title="Reload stream"
+              aria-label="Reload stream"
+              onClick={() => setStreamReloadKey(k => k + 1)}
+            >
+              <RotateCw size={14} />
+            </button>
+            <button
+              type="button"
+              className="btn btn--sm"
+              title="Switch to next stream provider"
+              onClick={() => {
+                const list = takoReady === false ? PROVIDERS.filter(p => !p.main) : PROVIDERS;
+                const idx = list.findIndex(p => p.id === provider);
+                const next = list[(idx + 1) % list.length];
+                if (next) {
+                  setProvider(next.id);
+                  showToast(`Switched to ${next.name}`);
+                }
+              }}
+            >
+              Next Source
+            </button>
             <div className="dd-wrap" ref={provRef} style={{ width: 152 }}>
               <button
                 type="button"
@@ -630,7 +662,7 @@ export default function MoviesView() {
               </div>
             )}
             <iframe
-              key={`${provider}-${player.type}-${player.id}-${player.season}-${player.ep}-${src}`}
+              key={`${provider}-${player.type}-${player.id}-${player.season}-${player.ep}-${src}-${streamReloadKey}`}
               src={src}
               title={player.title}
               style={{ flex: 1, width: '100%', height: '100%', border: 0, background: '#000' }}

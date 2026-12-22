@@ -251,16 +251,22 @@ export default function AiView() {
   const [workSteps, setWorkSteps] = useState([]);
   const [workSources, setWorkSources] = useState([]);
   const [workArtifacts, setWorkArtifacts] = useState([]);
-  const [vmMode, setVmMode] = useState('browser');
+  const [vmMode, setVmMode] = useState('reader');
   const [vmRawUrl, setVmRawUrl] = useState('');
   const [vmProxiedUrl, setVmProxiedUrl] = useState('');
+  const [vmSnapshot, setVmSnapshot] = useState(null);
 
   // MCP State
   const [mcpUrl, setMcpUrl] = useState(() => localStorage.getItem('async_mcp_url') || '');
   const [mcpAuth, setMcpAuth] = useState(() => localStorage.getItem('async_mcp_auth') || '');
+  const [mcpSessionId, setMcpSessionId] = useState(() => localStorage.getItem('async_mcp_sid') || '');
   const [mcpTools, setMcpTools] = useState([]);
   const [mcpBusy, setMcpBusy] = useState(false);
   const [mcpStatus, setMcpStatus] = useState('');
+  const [mcpTestTool, setMcpTestTool] = useState('');
+  const [mcpTestArgs, setMcpTestArgs] = useState('{}');
+  const [mcpTestResult, setMcpTestResult] = useState('');
+  const [mcpTestBusy, setMcpTestBusy] = useState(false);
 
   useEffect(() => {
     try { localStorage.setItem('async_ai_chats_v2', JSON.stringify(chats.slice(0, 30))); } catch {}
@@ -299,13 +305,34 @@ export default function AiView() {
   const activeThink = THINK_STOPS[thinkIdx] || THINK_STOPS[0];
   const thinkFrac = thinkIdx / 2;
 
-  const openUrlInWorkBrowser = async (targetUrl) => {
+  const openUrlInWorkBrowser = async (targetUrl, opts = {}) => {
     const s = String(targetUrl || '').trim();
     if (!s) return;
     const normalized = /^https?:\/\//i.test(s) ? s : 'https://' + s;
     setVmRawUrl(normalized);
-    setVmMode('browser');
     setVmProxiedUrl(normalized);
+    if (opts.switchTab !== false) setWorkTab('vm');
+    setVmSnapshot({ loading: true, url: normalized, title: normalized, status: null, text: '', error: '' });
+    try {
+      const d = await api('/api/ai/scrape', { method: 'POST', body: { url: normalized } });
+      setVmSnapshot({
+        loading: false,
+        url: d?.url || normalized,
+        title: d?.title || normalized,
+        status: d?.status || 200,
+        text: d?.text || '',
+        error: ''
+      });
+    } catch (err) {
+      setVmSnapshot({
+        loading: false,
+        url: normalized,
+        title: normalized,
+        status: null,
+        text: '',
+        error: err.message || 'Could not load reader view'
+      });
+    }
   };
 
   const connectMcp = async (e) => {
@@ -319,19 +346,68 @@ export default function AiView() {
         body: { serverUrl: mcpUrl.trim(), authHeader: mcpAuth.trim() }
       });
       const tools = Array.isArray(res.tools) ? res.tools : [];
+      const sid = String(res.sessionId || '');
       setMcpTools(tools);
+      setMcpSessionId(sid);
       setMcpStatus(`Connected · ${tools.length} tool${tools.length === 1 ? '' : 's'} ready`);
       try {
         localStorage.setItem('async_mcp_url', mcpUrl.trim());
         localStorage.setItem('async_mcp_auth', mcpAuth.trim());
+        if (sid) localStorage.setItem('async_mcp_sid', sid);
+        else localStorage.removeItem('async_mcp_sid');
       } catch {}
       showToast(`MCP connected (${tools.length} tools)`);
     } catch (err) {
       setMcpTools([]);
+      setMcpSessionId('');
       setMcpStatus(`Failed: ${err.message}`);
       showToast(err.message);
     } finally {
       setMcpBusy(false);
+    }
+  };
+
+  const disconnectMcp = () => {
+    setMcpTools([]);
+    setMcpSessionId('');
+    setMcpStatus('');
+    setMcpTestTool('');
+    setMcpTestResult('');
+    try { localStorage.removeItem('async_mcp_sid'); } catch {}
+    showToast('MCP disconnected');
+  };
+
+  const runMcpTestTool = async (toolName) => {
+    if (!mcpUrl.trim() || !toolName) return;
+    let parsedArgs = {};
+    try {
+      parsedArgs = mcpTestArgs.trim() ? JSON.parse(mcpTestArgs) : {};
+    } catch {
+      setMcpTestResult('Invalid JSON arguments');
+      return;
+    }
+    setMcpTestBusy(true);
+    setMcpTestResult('');
+    try {
+      const res = await api('/api/mcp/call', {
+        method: 'POST',
+        body: {
+          serverUrl: mcpUrl.trim(),
+          authHeader: mcpAuth.trim(),
+          sessionId: mcpSessionId,
+          name: toolName,
+          arguments: parsedArgs
+        }
+      });
+      if (res?.sessionId) {
+        setMcpSessionId(res.sessionId);
+        try { localStorage.setItem('async_mcp_sid', res.sessionId); } catch {}
+      }
+      setMcpTestResult(typeof res.result === 'string' ? res.result : JSON.stringify(res.result, null, 2));
+    } catch (err) {
+      setMcpTestResult(`Error: ${err.message}`);
+    } finally {
+      setMcpTestBusy(false);
     }
   };
 
@@ -419,10 +495,21 @@ export default function AiView() {
       } else if (call.tool === 'mcp_call') {
         const name = String(call.args?.name || '');
         title = `MCP: ${name}`;
+        if (!mcpUrl.trim()) throw new Error('No MCP server connected. Open the MCP tab to connect one.');
         const d = await api('/api/mcp/call', {
           method: 'POST',
-          body: { serverUrl: mcpUrl.trim(), authHeader: mcpAuth.trim(), name, arguments: call.args?.arguments || {} }
+          body: {
+            serverUrl: mcpUrl.trim(),
+            authHeader: mcpAuth.trim(),
+            sessionId: mcpSessionId,
+            name,
+            arguments: call.args?.arguments || {}
+          }
         });
+        if (d?.sessionId) {
+          setMcpSessionId(d.sessionId);
+          try { localStorage.setItem('async_mcp_sid', d.sessionId); } catch {}
+        }
         outputStr = typeof d.result === 'string' ? d.result : JSON.stringify(d.result, null, 2);
       } else {
         status = 'error';
@@ -539,29 +626,36 @@ export default function AiView() {
         const sourcesAcc = [];
         const artifactsAcc = [];
         const mcpDesc = mcpUrl.trim() && mcpTools.length
-          ? `\nMCP Tools: ${mcpTools.map(t => `mcp_call(${t.name})`).join(', ')}`
+          ? `\nConnected MCP Server tools (call with {"tool":"mcp_call","args":{"name":"<tool>","arguments":{...}}}):\n` +
+            mcpTools.slice(0, 15).map(t => {
+              const schemaHint = t.inputSchema ? ` | schema: ${JSON.stringify(t.inputSchema).slice(0, 240)}` : '';
+              return `- ${t.name}: ${t.description || 'No description'}${schemaHint}`;
+            }).join('\n')
           : '';
         const workSys = {
           role: 'system',
-          content: `You can use tools by replying ONLY with JSON {"tool":"...","args":{...}}:
+          content: `You are Async Work Agent. You can call live tools by replying ONLY with a single JSON object {"tool":"...","args":{...}} (no extra prose outside JSON):
 - web_search: {"query":"..."}
 - web_scrape: {"url":"https://..."}
-- vm_open: {"url":"https://..."}
+- vm_open: {"url":"https://..."} (opens the URL in the user's Browser/VM preview pane)
 - create_artifact: {"title":"...","language":"markdown","content":"..."}
 ${mcpDesc}
-Otherwise reply in Markdown.`
+Otherwise reply clearly in Markdown citing real observed results.`
         };
         const convo = [workSys, ...apiMsgs];
         let finalReply = '';
 
-        for (let stepIdx = 0; stepIdx < 3; stepIdx++) {
+        for (let stepIdx = 0; stepIdx < 4; stepIdx++) {
           const out = await callOpenRouterStream(
             convo,
             selectedModelId,
             activeThink.id,
             stepIdx === 0 ? sentAttachments : [],
             (txt) => {
-              if (!txt.trim().startsWith('{')) updateAssistantMsg(chatId, aiMsgId, txt);
+              const trimmed = txt.trim();
+              if (!trimmed.startsWith('{') && !trimmed.startsWith('```json')) {
+                updateAssistantMsg(chatId, aiMsgId, txt);
+              }
             }
           );
           const call = extractToolCall(out);
@@ -575,7 +669,10 @@ Otherwise reply in Markdown.`
           setWorkSources([...sourcesAcc]);
           setWorkArtifacts([...artifactsAcc]);
           convo.push({ role: 'assistant', content: out });
-          convo.push({ role: 'user', content: `[Tool Result ${call.tool}]\n${outputStr.slice(0, 4000)}\n\nSummarize findings in Markdown now.` });
+          convo.push({
+            role: 'user',
+            content: `[Tool Result ${call.tool}]\n${outputStr.slice(0, 4500)}\n\nContinue with another tool JSON if needed, or write your final Markdown answer now.`
+          });
         }
 
         if (!finalReply) {
@@ -988,7 +1085,7 @@ Otherwise reply in Markdown.`
 
                       {workSteps.length === 0 && !sending ? (
                         <div style={{ color: 'var(--ink2)', fontSize: 13, lineHeight: 1.55 }}>
-                          Run any task in Work mode with WebLLM. Executes live <strong>web search</strong>, <strong>page scraping</strong>, <strong>Browser/VM navigation</strong>, and connected <strong>MCP tools</strong>.
+                          Run any task in Work mode with <strong>Async Work Agent</strong>. Executes live <strong>web search</strong>, <strong>page scraping</strong>, <strong>Browser/VM preview</strong>, and connected <strong>MCP tools</strong>.
                         </div>
                       ) : (
                         workSteps.map(st => (
@@ -1051,31 +1148,97 @@ Otherwise reply in Markdown.`
                   )}
 
                   {workTab === 'vm' && (
-                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8, minHeight: 280 }}>
-                      <form style={{ display: 'flex', gap: 6 }} onSubmit={e => { e.preventDefault(); openUrlInWorkBrowser(vmRawUrl); }}>
-                        <input
-                          className="input"
-                          style={{ height: 32, fontSize: 12.5 }}
-                          placeholder="https://example.com"
-                          value={vmRawUrl}
-                          onChange={e => setVmRawUrl(e.target.value)}
-                        />
-                        <button type="submit" className="btn btn--brand btn--sm">Go</button>
-                      </form>
-                      {vmProxiedUrl ? (
+                    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8, minHeight: 320 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6, flexWrap: 'wrap' }}>
+                        <div className="seg">
+                          <button type="button" className={vmMode === 'reader' ? 'on' : ''} onClick={() => setVmMode('reader')}>
+                            <FileText size={12} /> Reader
+                          </button>
+                          <button type="button" className={vmMode === 'embed' ? 'on' : ''} onClick={() => setVmMode('embed')}>
+                            <Globe size={12} /> Embed
+                          </button>
+                          <button type="button" className={vmMode === 'vm' ? 'on' : ''} onClick={() => setVmMode('vm')}>
+                            <Monitor size={12} /> Firefox VM
+                          </button>
+                        </div>
+                        {vmProxiedUrl && (
+                          <a
+                            href={vmProxiedUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn--sm"
+                            style={{ height: 28, fontSize: 11.5 }}
+                          >
+                            <ExternalLink size={12} /> Open
+                          </a>
+                        )}
+                      </div>
+
+                      {vmMode !== 'vm' && (
+                        <form style={{ display: 'flex', gap: 6 }} onSubmit={e => { e.preventDefault(); openUrlInWorkBrowser(vmRawUrl, { switchTab: false }); }}>
+                          <input
+                            className="input"
+                            style={{ height: 34, fontSize: 12.5 }}
+                            placeholder="https://example.com"
+                            value={vmRawUrl}
+                            onChange={e => setVmRawUrl(e.target.value)}
+                          />
+                          <button type="submit" className="btn btn--brand btn--sm" style={{ height: 34 }}>Go</button>
+                        </form>
+                      )}
+
+                      {vmMode === 'vm' ? (
                         <iframe
-                          key={`vmxo-${vmProxiedUrl}`}
-                          ref={el => { if (el) el.credentialless = true; }}
-                          credentialless=""
-                          src={vmProxiedUrl}
-                          title="Agent Preview"
-                          style={{ flex: 1, minHeight: 240, width: '100%', borderRadius: 8, border: '1px solid var(--line)', background: '#000' }}
+                          src={apiUrl('/firefox-vm/index.html')}
+                          title="Async Firefox VM"
+                          style={{ flex: 1, minHeight: 320, width: '100%', borderRadius: 10, border: '1px solid var(--line)', background: '#000' }}
                           allowFullScreen
-                          allow="autoplay; fullscreen"
+                          allow="autoplay; fullscreen; clipboard-read; clipboard-write"
                         />
+                      ) : vmMode === 'embed' ? (
+                        vmProxiedUrl ? (
+                          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6, minHeight: 280 }}>
+                            <iframe
+                              key={`vmxo-${vmProxiedUrl}`}
+                              ref={el => { if (el) el.credentialless = true; }}
+                              credentialless=""
+                              src={vmProxiedUrl}
+                              title="Agent Preview"
+                              style={{ flex: 1, minHeight: 260, width: '100%', borderRadius: 10, border: '1px solid var(--line)', background: '#000' }}
+                              allowFullScreen
+                              allow="autoplay; fullscreen"
+                            />
+                            <div style={{ fontSize: 11, color: 'var(--ink3)' }}>
+                              If a site refuses to embed (X-Frame-Options), switch to <strong>Reader</strong> or <strong>Firefox VM</strong>.
+                            </div>
+                          </div>
+                        ) : (
+                          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 10, border: '1px dashed var(--line-hi)', color: 'var(--ink3)', fontSize: 12.5, padding: 16, textAlign: 'center' }}>
+                            Enter a URL above or let the agent open one here.
+                          </div>
+                        )
+                      ) : vmSnapshot?.loading ? (
+                        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 10, border: '1px solid var(--line)', color: 'var(--ink2)', fontSize: 13 }}>
+                          Loading readable page view...
+                        </div>
+                      ) : vmSnapshot?.error ? (
+                        <div className="work-step" style={{ fontSize: 12.5, color: 'var(--danger)' }}>
+                          Failed to load {vmSnapshot.url}: {vmSnapshot.error}
+                        </div>
+                      ) : vmSnapshot?.url ? (
+                        <div className="work-step" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8, overflow: 'auto' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                            <strong style={{ fontSize: 13.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{vmSnapshot.title}</strong>
+                            {vmSnapshot.status && <span className="badge">{vmSnapshot.status}</span>}
+                          </div>
+                          <div style={{ fontSize: 11.5, color: 'var(--ink3)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{vmSnapshot.url}</div>
+                          <div style={{ fontSize: 12.5, color: 'var(--ink2)', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>
+                            {vmSnapshot.text || 'No readable text extracted from this page.'}
+                          </div>
+                        </div>
                       ) : (
-                        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 8, border: '1px dashed var(--line-hi)', color: 'var(--ink3)', fontSize: 12.5, padding: 16, textAlign: 'center' }}>
-                          Enter a URL above or let the agent preview here.
+                        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: 10, border: '1px dashed var(--line-hi)', color: 'var(--ink3)', fontSize: 12.5, padding: 16, textAlign: 'center' }}>
+                          Enter a URL above to view it in Reader mode, or switch to <strong>Firefox VM</strong> for a full browser.
                         </div>
                       )}
                     </div>
@@ -1101,18 +1264,66 @@ Otherwise reply in Markdown.`
                           onChange={e => setMcpAuth(e.target.value)}
                         />
                       </div>
-                      <button type="submit" className="btn btn--brand btn--sm" disabled={mcpBusy}>
-                        <Plug size={13} /> {mcpBusy ? 'Connecting...' : 'Connect & Discover Tools'}
-                      </button>
+                      <div style={{ display: 'flex', gap: 8 }}>
+                        <button type="submit" className="btn btn--brand btn--sm" disabled={mcpBusy} style={{ flex: 1 }}>
+                          <Plug size={13} /> {mcpBusy ? 'Connecting...' : 'Connect & Discover Tools'}
+                        </button>
+                        {mcpTools.length > 0 && (
+                          <button type="button" className="btn btn--sm" onClick={disconnectMcp}>
+                            Disconnect
+                          </button>
+                        )}
+                      </div>
                       {mcpStatus && <div style={{ fontSize: 12, color: mcpTools.length ? 'var(--ok)' : 'var(--danger)' }}>{mcpStatus}</div>}
+                      {mcpSessionId && <div style={{ fontSize: 11, color: 'var(--ink3)' }}>Session: {mcpSessionId.slice(0, 18)}{mcpSessionId.length > 18 ? '…' : ''}</div>}
                       {mcpTools.length > 0 && (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                          {mcpTools.map((t, i) => (
-                            <div key={i} className="work-step">
-                              <strong style={{ fontSize: 12.5 }}>{t.name}</strong>
-                              {t.description && <div style={{ fontSize: 11.5, color: 'var(--ink3)', marginTop: 2 }}>{t.description}</div>}
-                            </div>
-                          ))}
+                          {mcpTools.map((t, i) => {
+                            const testing = mcpTestTool === t.name;
+                            return (
+                              <div key={i} className="work-step" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                                  <strong style={{ fontSize: 12.5 }}>{t.name}</strong>
+                                  <button
+                                    type="button"
+                                    className="btn btn--sm"
+                                    style={{ height: 24, fontSize: 11, padding: '0 9px' }}
+                                    onClick={() => {
+                                      setMcpTestTool(testing ? '' : t.name);
+                                      setMcpTestResult('');
+                                    }}
+                                  >
+                                    {testing ? 'Close' : 'Test'}
+                                  </button>
+                                </div>
+                                {t.description && <div style={{ fontSize: 11.5, color: 'var(--ink3)' }}>{t.description}</div>}
+                                {testing && (
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 2 }}>
+                                    <textarea
+                                      className="textarea"
+                                      style={{ minHeight: 58, fontSize: 11.5, fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace', padding: '8px 10px', borderRadius: 8 }}
+                                      value={mcpTestArgs}
+                                      onChange={e => setMcpTestArgs(e.target.value)}
+                                      placeholder='{"query": "hello"}'
+                                    />
+                                    <button
+                                      type="button"
+                                      className="btn btn--brand btn--sm"
+                                      disabled={mcpTestBusy}
+                                      onClick={() => runMcpTestTool(t.name)}
+                                    >
+                                      {mcpTestBusy ? 'Running...' : `Run ${t.name}`}
+                                    </button>
+                                    {mcpTestResult && (
+                                      <pre style={{ margin: 0, padding: 8, borderRadius: 6, background: '#141414', fontSize: 11, color: 'var(--ink2)', overflow: 'auto', maxHeight: 160, whiteSpace: 'pre-wrap' }}>
+                                        {mcpTestResult}
+                                      </pre>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       )}
                     </form>

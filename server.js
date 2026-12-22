@@ -1485,18 +1485,64 @@ async function callMcpEndpoint(serverUrl, authHeader, method, params = {}, sessi
   return { result: parsed?.result ?? parsed ?? txt, sessionId: sid };
 }
 
+async function sendMcpNotification(serverUrl, authHeader, method, params = {}, sessionId = '') {
+  try {
+    const headers = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json, text/event-stream'
+    };
+    if (authHeader && String(authHeader).trim()) {
+      headers['Authorization'] = String(authHeader).trim();
+    }
+    if (sessionId) headers['mcp-session-id'] = sessionId;
+    await fetch(serverUrl, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ jsonrpc: '2.0', method, params }),
+      signal: AbortSignal.timeout(5000)
+    });
+  } catch {}
+}
+
+async function initMcpSession(serverUrl, authHeader) {
+  const init = await callMcpEndpoint(serverUrl, authHeader, 'initialize', {
+    protocolVersion: '2024-11-05',
+    capabilities: {},
+    clientInfo: { name: 'AsyncWorkAgent', version: '1.0.0' }
+  });
+  const sid = init.sessionId || '';
+  await sendMcpNotification(serverUrl, authHeader, 'notifications/initialized', {}, sid);
+  return sid;
+}
+
 app.post('/api/mcp/call', async (req, res) => {
   try {
     const serverUrl = String(req.body?.serverUrl || '').trim();
     const authHeader = String(req.body?.authHeader || '').trim();
     const name = String(req.body?.name || '').trim();
     const args = req.body?.arguments || {};
-    const sessionId = String(req.body?.sessionId || '').trim();
+    let sessionId = String(req.body?.sessionId || '').trim();
     if (!isSafePublicUrl(serverUrl)) {
       return res.status(400).json({ error: 'Valid MCP server URL required.' });
     }
     if (!name) return res.status(400).json({ error: 'Tool name required.' });
-    const rpc = await callMcpEndpoint(serverUrl, authHeader, 'tools/call', { name, arguments: args }, sessionId);
+    let rpc;
+    try {
+      rpc = await callMcpEndpoint(serverUrl, authHeader, 'tools/call', { name, arguments: args }, sessionId);
+    } catch (firstErr) {
+      // Retry once with a fresh session if the server expects initialization or expired the session.
+      const msg = String(firstErr?.message || '');
+      if (!sessionId || /session|404|400|init/i.test(msg)) {
+        try {
+          sessionId = await initMcpSession(serverUrl, authHeader);
+          rpc = await callMcpEndpoint(serverUrl, authHeader, 'tools/call', { name, arguments: args }, sessionId);
+        } catch {
+          throw firstErr;
+        }
+      } else {
+        throw firstErr;
+      }
+    }
     res.json({ ok: true, result: rpc.result, sessionId: rpc.sessionId });
   } catch (err) {
     res.status(400).json({ ok: false, error: err.message });
@@ -1538,12 +1584,7 @@ app.post('/api/mcp/tools', async (req, res) => {
     }
     let sid = '';
     try {
-      const init = await callMcpEndpoint(serverUrl, authHeader, 'initialize', {
-        protocolVersion: '2024-11-05',
-        capabilities: {},
-        clientInfo: { name: 'AsyncWorkAgent', version: '1.0.0' }
-      });
-      sid = init.sessionId || '';
+      sid = await initMcpSession(serverUrl, authHeader);
     } catch {}
 
     const list = await callMcpEndpoint(serverUrl, authHeader, 'tools/list', {}, sid);
