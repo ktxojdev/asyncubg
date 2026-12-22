@@ -59,6 +59,7 @@ export function AppProvider({ children }) {
 
   // Shared Audio Engine for Music + Persistent Mini Dock
   const audioRef = useRef(null);
+  const skipErrorsRef = useRef(0);
   const [queue, setQueue] = useState([]);
   const [currentTrack, setCurrentTrack] = useState(null);
   const [playing, setPlaying] = useState(false);
@@ -258,7 +259,10 @@ export function AppProvider({ children }) {
     el.volume = volume;
     audioRef.current = el;
     const onTime = () => setProgress({ cur: el.currentTime || 0, dur: el.duration || 0 });
-    const onPlay = () => setPlaying(true);
+    const onPlay = () => {
+      skipErrorsRef.current = 0;
+      setPlaying(true);
+    };
     const onPause = () => setPlaying(false);
     el.addEventListener('timeupdate', onTime);
     el.addEventListener('loadedmetadata', onTime);
@@ -347,13 +351,17 @@ export function AppProvider({ children }) {
       return;
     }
     if (shuffle && queue.length > 1) {
-      const rand = queue[Math.floor(Math.random() * queue.length)];
+      const curId = currentTrack.videoId || currentTrack.id;
+      const pool = queue.filter(t => (t.videoId || t.id) !== curId);
+      const srcPool = pool.length ? pool : queue;
+      const rand = srcPool[Math.floor(Math.random() * srcPool.length)];
       if (rand) playTrack(rand, queue);
       return;
     }
-    const idx = queue.findIndex(t => (t.videoId || t.id) === (currentTrack.videoId || currentTrack.id));
-    if (idx < 0) return;
-    const next = queue[(idx + dir + queue.length) % queue.length];
+    const curId = currentTrack.videoId || currentTrack.id;
+    const idx = queue.findIndex(t => (t.videoId || t.id) === curId);
+    const nextIdx = idx < 0 ? 0 : (idx + dir + queue.length) % queue.length;
+    const next = queue[nextIdx];
     if (next) playTrack(next, queue);
   }, [queue, currentTrack, playTrack, loop, shuffle]);
 
@@ -361,9 +369,23 @@ export function AppProvider({ children }) {
     const el = audioRef.current;
     if (!el) return;
     const onEnded = () => stepTrack(1);
+    const onError = () => {
+      if (!queue.length || queue.length < 2) return;
+      if (skipErrorsRef.current >= 4) {
+        skipErrorsRef.current = 0;
+        showToast('Could not stream track right now.');
+        return;
+      }
+      skipErrorsRef.current += 1;
+      stepTrack(1);
+    };
     el.addEventListener('ended', onEnded);
-    return () => el.removeEventListener('ended', onEnded);
-  }, [stepTrack]);
+    el.addEventListener('error', onError);
+    return () => {
+      el.removeEventListener('ended', onEnded);
+      el.removeEventListener('error', onError);
+    };
+  }, [stepTrack, queue.length, showToast]);
 
   const toggleFavoriteGame = useCallback((game) => {
     if (!game) return;

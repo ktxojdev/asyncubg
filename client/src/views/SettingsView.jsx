@@ -73,7 +73,7 @@ export default function SettingsView() {
           <div>
             <h2 style={{ fontSize: 16, margin: 0 }}>Themes &amp; Gradients</h2>
             <p style={{ margin: '2px 0 0', fontSize: 13, color: 'var(--ink2)' }}>
-              Each theme changes Async&apos;s background layout, ambient effect, and accent palette. Default is the main theme.
+              Every theme keeps the clean rounded Async layout and layers an animated ReactBits Aurora gradient, ambient effect, and accent palette on top.
             </p>
           </div>
           <div className="theme-grid">

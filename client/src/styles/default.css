@@ -599,15 +599,21 @@ html[data-theme-variant] .theme-swatch__check {
 /* ---------- Home hero ---------- */
 html[data-theme-variant] .hero {
   min-height: calc(100svh - var(--top-h));
-  gap: 22px;
-  padding: 24px 24px 96px;
+  gap: 18px;
+  padding: 28px 24px 96px;
 }
 
-html[data-theme-variant] .hero__title { gap: 22px !important; }
+html[data-theme-variant] .hero__title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2vw, 24px) !important;
+  margin: 0;
+}
 
 html[data-theme-variant] .hero__cloud {
-  width: clamp(52px, 5.6vw, 70px);
-  height: clamp(52px, 5.6vw, 70px);
+  width: clamp(60px, 6.6vw, 84px);
+  height: clamp(60px, 6.6vw, 84px);
   flex: 0 0 auto;
   display: block;
   padding: 0;
@@ -617,24 +623,54 @@ html[data-theme-variant] .hero__cloud {
   border: 0;
   color: var(--rk-text);
   box-shadow: none;
-  transform: none;
+  transform: translateY(4px);
   align-self: center;
 }
 
 html[data-theme-variant] .hero__title .brand-script {
-  font-size: clamp(54px, 7.4vw, 92px);
+  font-size: clamp(56px, 7.6vw, 94px);
   font-weight: 600;
-  letter-spacing: -0.058em;
-  line-height: 1;
+  letter-spacing: -0.055em;
+  line-height: 0.96;
   text-shadow: none;
 }
 
 html[data-theme-variant] .hero__tagline {
-  margin: -4px 0 0;
-  font-size: 15px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 450;
+  letter-spacing: -0.012em;
   color: var(--ink2);
+}
+
+html[data-theme-variant] .hero__gif {
+  width: 96px;
+  height: auto;
+  max-height: 96px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--rk-line-hi);
+  box-shadow: var(--shadow-sm);
+  margin: 2px 0 4px;
+  display: block;
+}
+
+html[data-theme-variant] .hero__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+html[data-theme-variant] .hero__actions .hero__discord {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 550;
+  margin: 0;
 }
 
 html[data-theme-variant] .hero__partner-link {
@@ -828,28 +864,98 @@ html[data-theme-variant] a:focus-visible {
   html[data-theme-variant] *::after { transition-duration: 1ms !important; }
 }
 
-/* ---------- Themed backdrop (non-default variants keep the exact same layout) ---------- */
-/* The gradient layer sits at the bottom of .bg-stage, under the Aurora + particle canvases. */
+/* ---------- Themed backdrop (ReactBits Aurora + ambient effects) ---------- */
+/* The gradient layer sits at the bottom of .bg-stage, under the ReactBits Aurora + particle canvases. */
 .bg-gradient {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.62;
-  transition: opacity 500ms var(--ease);
+  opacity: 0.56;
+  transition: opacity 560ms var(--ease);
 }
 .bg-gradient::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.42) 48%, rgba(0, 0, 0, 0.2) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.36) 50%, rgba(0, 0, 0, 0.16) 100%);
 }
 html[data-theme="light"] .bg-gradient { opacity: 0.4; }
 html[data-theme="light"] .bg-gradient::after {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0) 100%);
 }
 
-/* Themed variants: drop the default white top halo and let the gradient show, smooth on switch. */
+/* Themed variants: drop the default white top halo, use soft translucent dark surfaces so Aurora shows through cleanly. */
 html[data-theme-variant]:not([data-theme-variant="default"]) body { background-image: none; }
+html[data-theme-variant]:not([data-theme-variant="default"]) .card,
+html[data-theme-variant]:not([data-theme-variant="default"]) .topbar-capsule,
+html[data-theme-variant]:not([data-theme-variant="default"]) .sidebar {
+  background: rgba(14, 14, 16, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+html[data-theme-variant]:not([data-theme-variant="default"])[data-theme="light"] .card,
+html[data-theme-variant]:not([data-theme-variant="default"])[data-theme="light"] .topbar-capsule,
+html[data-theme-variant]:not([data-theme-variant="default"])[data-theme="light"] .sidebar {
+  background: rgba(248, 248, 250, 0.8);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* ---------- Smooth rounded UI system & animations (all themes) ---------- */
+@keyframes uiPanelIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes uiBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html[data-theme-variant] .view-wrap {
+  animation: uiPanelIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-theme-variant] .modal-backdrop {
+  animation: uiBackdropIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-theme-variant] .modal-box {
+  border-radius: 20px;
+  animation: uiPanelIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-theme-variant] .card {
+  border-radius: 18px;
+}
+
+html[data-theme-variant] .btn,
+html[data-theme-variant] .pill-btn,
+html[data-theme-variant] .nav-item,
+html[data-theme-variant] .dd-item,
+html[data-theme-variant] .chip,
+html[data-theme-variant] .theme-swatch {
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme-variant] .btn:active,
+html[data-theme-variant] .pill-btn:active,
+html[data-theme-variant] .hero__nudge:active,
+html[data-theme-variant] .hero__discord:active {
+  transform: scale(0.975);
+}
+
+html[data-theme-variant] .theme-swatch {
+  border-radius: 14px;
+}
+html[data-theme-variant] .theme-swatch:hover {
+  transform: translateY(-2px);
+}
 
 html[data-theme-variant] body,
 html[data-theme-variant] #root {

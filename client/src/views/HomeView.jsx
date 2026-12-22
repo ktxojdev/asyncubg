@@ -91,33 +91,34 @@ export default function HomeView() {
   return (
     <div className="view-wrap">
       <section className="hero">
-        <a
-          className="hero__discord"
-          href="https://discord.gg/3EtMkSk77A"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <DiscordIcon size={18} />
-          <span>Join our Discord</span>
-        </a>
         <h1 className="hero__title">
           <Cloud className="hero__cloud" strokeWidth={2} />
           <span className="brand-script" data-no-shield="1">async</span>
         </h1>
-        <p className="hero__tagline">partner site: funfri :)</p>
-        <a
-          className="hero__partner-link"
-          href="https://tinyurl.com/funfri3"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          tinyurl.com/funfri3
-        </a>
+        <p className="hero__tagline">shut up, i&apos;m dooming</p>
+        <img
+          className="hero__gif"
+          src="https://files.catbox.moe/lg76mv.gif"
+          alt="doom"
+          loading="lazy"
+        />
 
-        <button type="button" className="hero__nudge" onClick={scrollToReviews}>
-          <span>See what people say about Async</span>
-          <ChevronDown size={14} className="hero__nudge-ic" />
-        </button>
+        <div className="hero__actions">
+          <a
+            className="hero__discord"
+            href="https://discord.gg/3EtMkSk77A"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <DiscordIcon size={17} />
+            <span>Join our Discord</span>
+          </a>
+
+          <button type="button" className="hero__nudge" onClick={scrollToReviews}>
+            <span>See what people say about Async</span>
+            <ChevronDown size={14} className="hero__nudge-ic" />
+          </button>
+        </div>
       </section>
 
       <section id="async-reviews" className="reviews-sec">

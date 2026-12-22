@@ -16,20 +16,26 @@ function fmtTime(sec) {
 function normalizeTracks(raw) {
   if (!Array.isArray(raw)) return [];
   const out = [];
+  const seen = new Set();
+  const pushUnique = (t, section) => {
+    if (!t || !(t.title || t.id)) return;
+    const idKey = t.videoId || t.id;
+    const titleKey = `${String(t.title || '').trim().toLowerCase()}__${String(t.artist || '').trim().toLowerCase()}`;
+    const key = idKey ? `id:${idKey}` : `t:${titleKey}`;
+    if (seen.has(key) || (t.title && seen.has(`t:${titleKey}`))) return;
+    seen.add(key);
+    if (t.title) seen.add(`t:${titleKey}`);
+    out.push({
+      ...t,
+      ...(section ? { section } : {}),
+      thumbnail: t.thumbnail || t.thumb || ''
+    });
+  };
   for (const item of raw) {
     if (Array.isArray(item?.tracks)) {
-      for (const t of item.tracks) {
-        out.push({
-          ...t,
-          section: item.section,
-          thumbnail: t.thumbnail || t.thumb || ''
-        });
-      }
-    } else if (item && (item.title || item.id)) {
-      out.push({
-        ...item,
-        thumbnail: item.thumbnail || item.thumb || ''
-      });
+      for (const t of item.tracks) pushUnique(t, item.section);
+    } else {
+      pushUnique(item);
     }
   }
   return out;

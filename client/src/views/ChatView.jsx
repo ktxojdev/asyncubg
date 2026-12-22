@@ -1167,8 +1167,8 @@ export default function ChatView() {
               <button type="button" className="wa-iconbtn wa-iconbtn--accent" onClick={() => { setAddTab(onlineMembers.length ? 'online' : 'everyone'); setAddQuery(''); setAddOpen(true); }} aria-label="Add people" title="Add people">
                 <UserPlus size={17} />
               </button>
-              <button type="button" className="wa-iconbtn" onClick={() => { setGroupQuery(''); setGroupOpen(true); }} aria-label="New group" title="New group">
-                <Plus size={18} />
+              <button type="button" className="wa-iconbtn" onClick={() => { setGroupQuery(''); setGroupOpen(true); }} aria-label="New group chat" title="New group chat">
+                <Users size={17} />
               </button>
             </div>
           </header>

@@ -45,6 +45,7 @@ export default function YouTubeSection({ joinedParty = null, onClearJoinedParty 
   const [topic, setTopic] = useState('trending');
   const [searchInput, setSearchInput] = useState('');
   const [videos, setVideos] = useState([]);
+  const [shorts, setShorts] = useState([]);
   const [channels, setChannels] = useState([]);
   const [subscriptions, setSubscriptions] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -72,20 +73,35 @@ export default function YouTubeSection({ joinedParty = null, onClearJoinedParty 
     setLoading(true);
     try {
       if (customQ.trim()) {
-        const d = await api(`/api/youtube/search?q=${encodeURIComponent(customQ.trim())}&type=videos`);
-        setVideos(d.videos || []);
-        setChannels(d.channels || []);
+        // Fetch unfiltered search (videos + channels + shorts) and a dedicated channels lookup in parallel
+        const q = customQ.trim();
+        const [allRes, chRes] = await Promise.all([
+          api(`/api/youtube/search?q=${encodeURIComponent(q)}`),
+          api(`/api/youtube/search?q=${encodeURIComponent(q)}&type=channels`).catch(() => ({ channels: [] }))
+        ]);
+        const seenCh = new Set();
+        const mergedCh = [];
+        for (const c of [...(allRes.channels || []), ...(chRes.channels || [])]) {
+          if (!c?.id || seenCh.has(c.id)) continue;
+          seenCh.add(c.id);
+          mergedCh.push(c);
+        }
+        setVideos(allRes.videos || []);
+        setShorts(allRes.shorts || []);
+        setChannels(mergedCh);
       } else if (nextTopic === 'subs') {
         const d = await api('/api/youtube/subscriptions');
         setSubscriptions(d.subscriptions || []);
       } else if (nextTopic === 'trending') {
         const d = await api('/api/youtube/trending');
         setVideos(d.videos || []);
+        setShorts(d.shorts || []);
         setChannels(d.channels || []);
       } else {
         const tObj = TOPICS.find(t => t.id === nextTopic);
-        const d = await api(`/api/youtube/search?q=${encodeURIComponent(tObj?.q || nextTopic)}&type=videos`);
+        const d = await api(`/api/youtube/search?q=${encodeURIComponent(tObj?.q || nextTopic)}`);
         setVideos(d.videos || []);
+        setShorts(d.shorts || []);
         setChannels(d.channels || []);
       }
     } catch {
@@ -322,7 +338,7 @@ export default function YouTubeSection({ joinedParty = null, onClearJoinedParty 
     const channelId = activeVideo.channelId || videoInfo?.channelId || '';
     const channelName = activeVideo.channelTitle || videoInfo?.author || 'AsyncTube Channel';
     const channelAvatar = activeVideo.channelAvatar || '';
-    const embedSrc = `https://www.youtube.com/embed/${encodeURIComponent(activeVideo.id)}?autoplay=1&rel=0&modestbranding=1`;
+    const embedSrc = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(activeVideo.id)}?autoplay=1&rel=0&modestbranding=1`;
 
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -645,28 +661,53 @@ export default function YouTubeSection({ joinedParty = null, onClearJoinedParty 
         )
       ) : loading ? (
         <div className="card" style={{ padding: 42, textAlign: 'center', color: 'var(--ink2)' }}>Loading AsyncTube feed...</div>
-      ) : videos.length === 0 ? (
-        <div className="card" style={{ padding: 42, textAlign: 'center', color: 'var(--ink2)' }}>No videos matched your search.</div>
+      ) : videos.length === 0 && channels.length === 0 && shorts.length === 0 ? (
+        <div className="card" style={{ padding: 42, textAlign: 'center', color: 'var(--ink2)' }}>No videos, channels, or shorts matched your search.</div>
       ) : (
         <>
           {channels.length > 0 && (
-            <div style={{ display: 'flex', gap: 10, overflowX: 'auto', paddingBottom: 4 }}>
-              {channels.slice(0, 6).map(c => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className="yt-chan-pill"
-                  style={{ flexShrink: 0, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 999, padding: '6px 12px 6px 6px' }}
-                  onClick={() => openChannel(c.id, c.title, c.avatar)}
-                >
-                  {c.avatar ? <img src={c.avatar} alt={c.title} /> : <span className="yt-chan-pill__fb">{(c.title || 'C')[0].toUpperCase()}</span>}
-                  <span style={{ fontSize: 12.5, fontWeight: 600 }}>{c.title}</span>
-                </button>
-              ))}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--ink3)' }}>Channels</div>
+              <div style={{ display: 'flex', gap: 10, overflowX: 'auto', paddingBottom: 4 }}>
+                {channels.slice(0, 8).map(c => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className="yt-chan-pill"
+                    style={{ flexShrink: 0, background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 999, padding: '6px 14px 6px 6px' }}
+                    onClick={() => openChannel(c.id, c.title, c.avatar)}
+                  >
+                    {c.avatar ? <img src={c.avatar} alt={c.title} /> : <span className="yt-chan-pill__fb">{(c.title || 'C')[0].toUpperCase()}</span>}
+                    <span style={{ fontSize: 12.5, fontWeight: 600 }}>{c.title}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 
-          <div className="yt-grid">
+          {shorts.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--ink3)' }}>Shorts</div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 12 }}>
+                {shorts.slice(0, 8).map(s => (
+                  <div key={s.id} className="yt-card" onClick={() => openVideo(s)}>
+                    <div className="yt-thumb" style={{ aspectRatio: '9 / 14' }}>
+                      <img src={s.thumbnail} alt={s.title} loading="lazy" />
+                      <span className="yt-thumb__dur">Short</span>
+                      <span className="yt-thumb__play"><Play size={18} fill="currentColor" /></span>
+                    </div>
+                    <div style={{ padding: 10 }}>
+                      <div className="yt-card__title" style={{ fontSize: 12.5 }}>{s.title}</div>
+                      {s.views && <div style={{ fontSize: 11.5, color: 'var(--ink3)', marginTop: 3 }}>{s.views}</div>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {videos.length > 0 && (
+            <div className="yt-grid">
             {videos.map(v => (
               <div key={v.id} className="yt-card" onClick={() => openVideo(v)}>
                 <div className="yt-thumb">
@@ -694,6 +735,7 @@ export default function YouTubeSection({ joinedParty = null, onClearJoinedParty 
               </div>
             ))}
           </div>
+          )}
         </>
       )}
     </div>
