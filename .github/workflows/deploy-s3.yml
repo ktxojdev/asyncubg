@@ -101,3 +101,35 @@ jobs:
           } | $sshd "$LOGIN" "$SUDO sh -c 'umask 077; cat > /opt/async/.env'"
           $sshd "$LOGIN" "$SUDO systemctl restart async && sleep 5 && $SUDO systemctl is-active async"
           echo "Backend deployed on $HOST"
+
+      - name: Configure AWS credentials (S3 config sync)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-2' }}
+
+      # Public HTTPS without opening Lightsail port 443: a Cloudflare quick tunnel made by
+      # deploy/cloudflare-tunnel.sh on the instance. Its URL is written into the S3
+      # app-config.js (apiBase) so the S3-hosted app talks to the backend over HTTPS.
+      - name: Open HTTPS tunnel and point the S3 app at it
+        env:
+          HOST: ${{ vars.BACKEND_HOST }}
+          S3_BUCKET: ${{ vars.S3_BUCKET || 'asyncubg' }}
+        run: |
+          set -euo pipefail
+          sshd="ssh -i ~/.ssh/async_deploy -o BatchMode=yes -o ConnectTimeout=15"
+          if $sshd "ubuntu@$HOST" true 2>/dev/null; then LOGIN="ubuntu@$HOST"; SUDO="sudo"; else LOGIN="root@$HOST"; SUDO=""; fi
+          URL="$($sshd "$LOGIN" "$SUDO bash /opt/async-src/deploy/cloudflare-tunnel.sh" | tail -1 | tr -d '\r')"
+          case "$URL" in https://*.trycloudflare.com) ;; *) echo "Unexpected tunnel URL: $URL"; exit 1;; esac
+          echo "==> Backend HTTPS URL: $URL"
+          TMPCFG="$(mktemp)"
+          printf 'window.__ASYNC_CONFIG__ = {"apiBase":"%s"};\n' "$URL" > "$TMPCFG"
+          CUR="$(curl -fsS -m 20 "https://$S3_BUCKET.s3.amazonaws.com/app-config.js" 2>/dev/null || true)"
+          if [ "$CUR" = "$(cat "$TMPCFG")" ]; then
+            echo "==> app-config.js already up to date"
+          else
+            aws s3 cp "$TMPCFG" "s3://$S3_BUCKET/app-config.js" \
+              --content-type "application/javascript; charset=utf-8" --cache-control "no-store" --only-show-errors
+            echo "==> app-config.js updated -> apiBase = $URL"
+          fi

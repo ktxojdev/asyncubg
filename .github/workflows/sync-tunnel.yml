@@ -1,0 +1,66 @@
+name: Keep backend HTTPS tunnel URL in sync
+
+# The backend is published through a Cloudflare "quick tunnel" (see deploy/cloudflare-tunnel.sh)
+# because Lightsail's firewall blocks port 443 until someone adds the HTTPS rule in the console.
+# A quick tunnel gets a new https://<random>.trycloudflare.com hostname whenever cloudflared
+# restarts (reboot, crash, redeploy). This job re-reads the live hostname from the instance and,
+# when it changed, rewrites app-config.js in the S3 bucket so the site keeps working - no manual
+# step needed.
+#
+# Runs every 15 minutes and on demand (Actions tab -> Run workflow).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-tunnel
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    if: ${{ vars.BACKEND_HOST != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure SSH
+        env:
+          BACKEND_SSH_KEY: ${{ secrets.BACKEND_SSH_KEY }}
+          HOST: ${{ vars.BACKEND_HOST }}
+        run: |
+          if [ -z "$BACKEND_SSH_KEY" ]; then echo "BACKEND_SSH_KEY secret is missing"; exit 1; fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$BACKEND_SSH_KEY" > ~/.ssh/async_deploy
+          chmod 600 ~/.ssh/async_deploy
+          ssh-keyscan -T 10 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Configure AWS credentials (S3 config sync)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-2' }}
+
+      - name: Make sure the tunnel is up and sync app-config.js
+        env:
+          HOST: ${{ vars.BACKEND_HOST }}
+          S3_BUCKET: ${{ vars.S3_BUCKET || 'asyncubg' }}
+        run: |
+          set -euo pipefail
+          sshd="ssh -i ~/.ssh/async_deploy -o BatchMode=yes -o ConnectTimeout=15"
+          if $sshd "ubuntu@$HOST" true 2>/dev/null; then LOGIN="ubuntu@$HOST"; SUDO="sudo"; else LOGIN="root@$HOST"; SUDO=""; fi
+          # Idempotent: reuses the running tunnel when it still answers, otherwise restarts it.
+          URL="$($sshd "$LOGIN" "$SUDO bash /opt/async-src/deploy/cloudflare-tunnel.sh" | tail -1 | tr -d '\r')"
+          case "$URL" in https://*.trycloudflare.com) ;; *) echo "Unexpected tunnel URL: $URL"; exit 1;; esac
+          TMPCFG="$(mktemp)"
+          printf 'window.__ASYNC_CONFIG__ = {"apiBase":"%s"};\n' "$URL" > "$TMPCFG"
+          CUR="$(curl -fsS -m 20 "https://$S3_BUCKET.s3.amazonaws.com/app-config.js" 2>/dev/null || true)"
+          if [ "$CUR" = "$(cat "$TMPCFG")" ]; then
+            echo "==> app-config.js already points at $URL"
+          else
+            aws s3 cp "$TMPCFG" "s3://$S3_BUCKET/app-config.js" \
+              --content-type "application/javascript; charset=utf-8" --cache-control "no-store" --only-show-errors
+            echo "==> app-config.js updated -> apiBase = $URL"
+          fi
