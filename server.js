@@ -2475,15 +2475,15 @@ app.post('/api/stripe/webhook', async (req, res) => {
 app.get('/api/providers', (req, res) => {
   res.json({
     movies: [
-      { id: 'tako', name: 'Tako', default: true },
-      { id: 'vidy', name: 'Vidy' },
-      { id: 'cinesrc', name: 'CineSrc' },
-      { id: 'vidlink', name: 'VidLink' },
-      { id: 'vidsrc', name: 'VidSrc' },
-      { id: 'vidsrcxyz', name: 'VidSrc.xyz' },
-      { id: 'autoembed', name: 'AutoEmbed' },
-      { id: '2embed', name: '2Embed' },
-      { id: 'multiembed', name: 'MultiEmbed' }
+      { id: 'tako', name: 'Tako', default: true, role: 'main', origin: 'tako.lyra.zip' },
+      { id: 'vidy', name: 'Vidy', role: 'secondary' },
+      { id: 'cinesrc', name: 'CineSrc', role: 'secondary' },
+      { id: 'vidlink', name: 'VidLink', role: 'secondary' },
+      { id: 'vidsrc', name: 'VidSrc', role: 'secondary' },
+      { id: 'vidsrcxyz', name: 'VidSrc.xyz', role: 'secondary' },
+      { id: 'autoembed', name: 'AutoEmbed', role: 'secondary' },
+      { id: '2embed', name: '2Embed', role: 'secondary' },
+      { id: 'multiembed', name: 'MultiEmbed', role: 'secondary' }
     ],
     tako: Boolean(String(process.env.TAKO_KEY || '').trim()),
     tmdb: tmdbConfigured,
@@ -8276,8 +8276,32 @@ function getAdminSigningKey() {
   return crypto.createHash('sha256').update('async-adm-v2:' + secret).digest('hex');
 }
 
+// Extra admin passcodes accepted on top of the main ADMIN_PANEL_SECRET passcode.
+// Comma-separated list in ADMIN_PANEL_EXTRA_PASSCODES (defaults to the secondary owner passcode).
+const DEFAULT_EXTRA_ADMIN_PASSCODES = ['secondaryadmin13579'];
+
+function safeEqualString(a, b) {
+  const ha = crypto.createHash('sha256').update(String(a), 'utf8').digest();
+  const hb = crypto.createHash('sha256').update(String(b), 'utf8').digest();
+  return crypto.timingSafeEqual(ha, hb);
+}
+
+function verifyExtraAdminPasscode(pass) {
+  const raw = String(process.env.ADMIN_PANEL_EXTRA_PASSCODES || '').trim();
+  const list = raw
+    ? raw.split(',').map(s => s.trim()).filter(Boolean)
+    : DEFAULT_EXTRA_ADMIN_PASSCODES;
+  let ok = false;
+  for (const candidate of list) {
+    if (safeEqualString(pass, candidate)) ok = true;
+  }
+  return ok;
+}
+
 function verifyAdminPasscode(pass, storedSecret) {
-  if (!pass || !storedSecret) return false;
+  if (!pass) return false;
+  if (verifyExtraAdminPasscode(pass)) return true;
+  if (!storedSecret) return false;
   if (storedSecret.startsWith('scrypt$')) {
     const parts = storedSecret.split('$');
     if (parts.length !== 3) return false;

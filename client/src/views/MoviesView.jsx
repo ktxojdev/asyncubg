@@ -9,7 +9,7 @@ import YouTubeSection from '../components/YouTubeSection';
 import WatchPartySidebar, { getWatchPartyClientId, getWatchPartyUserName } from '../components/WatchPartySidebar';
 
 const PROVIDERS = [
-  { id: 'tako', name: 'Tako' },
+  { id: 'tako', name: 'Tako', main: true },
   { id: 'vidy', name: 'Vidy' },
   { id: 'cinesrc', name: 'CineSrc' },
   { id: 'vidlink', name: 'VidLink' },
@@ -114,6 +114,8 @@ export default function MoviesView() {
   const [detail, setDetail] = useState(null);
   const [player, setPlayer] = useState(null);
   const [provider, setProvider] = useState(DEFAULT_PROVIDER);
+  // null = unknown, true = Tako relay configured on the server, false = missing TAKO_KEY.
+  const [takoReady, setTakoReady] = useState(null);
   const [provMenuOpen, setProvMenuOpen] = useState(false);
   const provRef = useRef(null);
   const [resolvedSrc, setResolvedSrc] = useState('');
@@ -132,7 +134,9 @@ export default function MoviesView() {
     api('/api/providers')
       .then(d => {
         if (!alive || !d) return;
-        if (d.tako === false) setProvider(cur => (cur === 'tako' ? 'vidsrc' : cur));
+        const ready = d.tako !== false;
+        setTakoReady(ready);
+        if (!ready) setProvider(cur => (cur === 'tako' ? 'vidsrc' : cur));
       })
       .catch(() => {});
     return () => { alive = false; };
@@ -584,7 +588,20 @@ export default function MoviesView() {
               </button>
               {provMenuOpen && (
                 <div className="dd-menu">
-                  {PROVIDERS.map(p => (
+                  <div className="dd-group">Main provider</div>
+                  {PROVIDERS.filter(p => p.main).map(p => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className={`dd-item${provider === p.id ? ' on' : ''}`}
+                      onClick={() => { setProvider(p.id); setProvMenuOpen(false); }}
+                    >
+                      <span>{p.name}{takoReady === false ? ' (relay key missing)' : ''}</span>
+                      {provider === p.id && <Check size={13} />}
+                    </button>
+                  ))}
+                  <div className="dd-group">Secondary providers</div>
+                  {PROVIDERS.filter(p => !p.main).map(p => (
                     <button
                       key={p.id}
                       type="button"
@@ -602,6 +619,11 @@ export default function MoviesView() {
         </div>
         <div className="wp-layout" style={{ flex: 1, minHeight: 0 }}>
           <div style={{ flex: 1, position: 'relative', background: '#000', display: 'flex', minWidth: 0 }}>
+            {takoReady === false && provider !== 'tako' && (
+              <div style={{ position: 'absolute', top: 10, left: '50%', transform: 'translateX(-50%)', zIndex: 6, padding: '6px 12px', borderRadius: 8, background: 'rgba(14,14,14,0.86)', border: '1px solid var(--line-hi)', color: 'var(--ink2)', fontSize: 12, whiteSpace: 'nowrap' }}>
+                Tako is the main provider but its relay key isn&apos;t set on the server — using {PROVIDERS.find(p => p.id === provider)?.name || provider} instead
+              </div>
+            )}
             {resolvingEmbed && (
               <div style={{ position: 'absolute', inset: 0, zIndex: 5, background: 'rgba(14,14,14,0.92)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ink2)', fontSize: 13.5 }}>
                 Loading stream...

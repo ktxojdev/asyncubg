@@ -27,6 +27,11 @@ function Shell() {
   const preset = getThemeVariant(themeVariant);
   const aurora = preset.aurora || {};
   const auroraStops = isLight ? preset.lightStops : preset.darkStops;
+  // Smooth full-page gradient for the themed variants (default keeps its plain surface).
+  const themeStops = auroraStops && auroraStops.length >= 2 ? auroraStops : null;
+  const gradientBg = preset.id !== 'default' && themeStops
+    ? `radial-gradient(135% 105% at 50% 116%, ${themeStops[themeStops.length - 1]} 0%, ${themeStops[themeStops.length - 2]} 26%, ${themeStops[Math.max(themeStops.length - 3, 1)]} 52%, ${themeStops[0]} 100%)`
+    : null;
 
   const renderView = () => {
     switch (view) {
@@ -47,6 +52,7 @@ function Shell() {
   return (
     <>
       <div className="bg-stage" aria-hidden="true">
+        {gradientBg && <div className="bg-gradient" style={{ background: gradientBg }} />}
         {preset.showAurora !== false && (
           <Aurora
             colorStops={auroraStops}

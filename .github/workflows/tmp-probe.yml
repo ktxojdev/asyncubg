@@ -1,0 +1,26 @@
+name: tmp probe aws perms
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-2
+      - name: Probe
+        run: |
+          echo "== caller =="; aws sts get-caller-identity 2>&1 | head -8
+          echo "== attached user policies =="; aws iam list-attached-user-policies --user-name async-github-deploy 2>&1 | head -20
+          echo "== inline user policies =="; aws iam list-user-policies --user-name async-github-deploy 2>&1 | head -10
+          echo "== lightsail instances =="; aws lightsail get-instances --region us-east-2 2>&1 | head -40
+          echo "== cloudfront =="; aws cloudfront list-distributions 2>&1 | head -10
+          echo "== ec2 sgs =="; aws ec2 describe-security-groups --region us-east-2 2>&1 | head -10
+          echo "== lightsail open ports (try) =="; aws lightsail open-instance-public-ports --region us-east-2 --instance-name async-server --port-info fromPort=443,toPort=443,protocol=TCP 2>&1 | head -10
