@@ -75,6 +75,8 @@ jobs:
           HOST: ${{ vars.BACKEND_HOST }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           ADMIN_PANEL_SECRET: ${{ secrets.ADMIN_PANEL_SECRET }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          TAKO_KEY: ${{ secrets.TAKO_KEY }}
         run: |
           sshd="ssh -i ~/.ssh/async_deploy -o BatchMode=yes -o ConnectTimeout=15"
           # Lightsail Ubuntu logs in as "ubuntu" (needs sudo); plain EC2 images may allow root directly.
@@ -98,6 +100,8 @@ jobs:
             printf 'NODE_ENV=production\n'
             if [ -n "$TMDB_API_KEY" ]; then printf 'TMDB_API_KEY=%s\n' "$TMDB_API_KEY"; fi
             if [ -n "$ADMIN_PANEL_SECRET" ]; then printf 'ADMIN_PANEL_SECRET=%s\n' "$ADMIN_PANEL_SECRET"; fi
+            if [ -n "$OPENROUTER_API_KEY" ]; then printf 'OPENROUTER_API_KEY=%s\n' "$OPENROUTER_API_KEY"; fi
+            if [ -n "$TAKO_KEY" ]; then printf 'TAKO_KEY=%s\n' "$TAKO_KEY"; fi
           } | $sshd "$LOGIN" "$SUDO sh -c 'umask 077; cat > /opt/async/.env'"
           $sshd "$LOGIN" "$SUDO systemctl restart async && sleep 5 && $SUDO systemctl is-active async"
           echo "Backend deployed on $HOST"
