@@ -7,16 +7,13 @@ import {
 import { api, apiUrl, getAuthToken } from '../lib/api';
 import { useApp } from '../context/AppContext';
 
-const DEFAULT_OPENROUTER_MODELS = [
-  { id: 'google/gemma-4-26b-a4b-it:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'Gemma 4 26B', desc: 'Fast everyday chat model' },
-  { id: 'google/gemma-4-31b-it:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'Gemma 4 31B', desc: 'Strong writing and coding' },
-  { id: 'nvidia/nemotron-3.5-lightning:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'Nemotron 3.5 Lightning', desc: 'Quick instant replies' },
-  { id: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'Nemotron 3 Nano', desc: 'Step-by-step logical reasoning' },
-  { id: 'nvidia/nemotron-3-ultra-550b-a55b:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'Nemotron 3 Ultra 550B', desc: 'Massive open flagship model' },
-  { id: 'baidu/ernie-5.5-flash-preview:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'ERNIE 5.5 Flash', desc: 'Balanced speed and clarity' },
-  { id: 'navy:gpt-4o', provider: 'navy', providerLabel: 'NavyAI · 8/day', name: 'ChatGPT 4o', desc: 'Flagship all-around OpenAI model' },
-  { id: 'navy:claude-sonnet-4', provider: 'navy', providerLabel: 'NavyAI · 8/day', name: 'Claude Sonnet', desc: 'Top writing and coding' },
-  { id: 'navy:deepseek-r1', provider: 'navy', providerLabel: 'NavyAI · 8/day', name: 'DeepSeek R1', desc: 'Deep multi-step reasoning' }
+const DEFAULT_CLOUDFLARE_MODELS = [
+  { id: '@cf/meta/llama-4-scout-17b-16e-instruct', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'Llama 4 Scout', desc: 'Fast everyday multimodal model' },
+  { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'Llama 3.3 70B', desc: 'Strong all-around chat' },
+  { id: '@cf/meta/llama-3.1-8b-instruct', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'Llama 3.1 8B', desc: 'Ultra-fast lightweight replies' },
+  { id: '@cf/mistralai/mistral-small-3.1-24b-instruct', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'Mistral Small 3.1', desc: 'Balanced speed and writing' },
+  { id: '@cf/qwen/qwen2.5-coder-32b-instruct', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'Qwen 2.5 Coder 32B', desc: 'Top coding and debugging' },
+  { id: '@cf/deepseek-ai/deepseek-r1-distill-qwen-32b', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'DeepSeek R1 32B', desc: 'Deep step-by-step reasoning' }
 ];
 
 const STARTERS = [
@@ -234,8 +231,8 @@ export default function AiView() {
   const [sideOpen, setSideOpen] = useState(true);
   const [mode, setMode] = useState('chat');
 
-  const [models, setModels] = useState(DEFAULT_OPENROUTER_MODELS);
-  const [selectedModelId, setSelectedModelId] = useState(DEFAULT_OPENROUTER_MODELS[0].id);
+  const [models, setModels] = useState(DEFAULT_CLOUDFLARE_MODELS);
+  const [selectedModelId, setSelectedModelId] = useState(DEFAULT_CLOUDFLARE_MODELS[0].id);
   const [modelMenuOpen, setModelMenuOpen] = useState(false);
 
   const [usage, setUsage] = useState(null);
@@ -826,7 +823,7 @@ Otherwise reply clearly in Markdown citing real observed results.`
                       <div key={m.id} className={`ai-msg ai-msg--${isUser ? 'user' : 'ai'}`}>
                         {!isUser && (
                           <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--ink3)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                            {m.model || 'OpenRouter'}
+                            {m.model || 'Cloudflare'}
                           </span>
                         )}
                         {parsed.thought && (

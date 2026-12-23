@@ -833,115 +833,99 @@ app.get(['/stream/yt/:id', '/api/stream/yt/:id'], (req, res) => {
   res.send(renderStreamPage(target, 'YouTube Stream'));
 });
 
-// ==================== OPENROUTER AI, FLUX & DUCKDUCKGO WEB SEARCH ====================
+// ==================== CLOUDFLARE WORKERS AI & DUCKDUCKGO WEB SEARCH ====================
+const CLOUDFLARE_ACCOUNT_ID = String(process.env.CLOUDFLARE_ACCOUNT_ID || process.env.CF_ACCOUNT_ID || '').trim();
+const CLOUDFLARE_API_TOKEN = String(process.env.CLOUDFLARE_API_TOKEN || process.env.CF_API_TOKEN || '').trim();
+
+function isCloudflareAiConfigured() {
+  return Boolean(CLOUDFLARE_ACCOUNT_ID && CLOUDFLARE_API_TOKEN);
+}
+
+function cloudflareAiUrl() {
+  return `https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions`;
+}
+
+const DEFAULT_CF_MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
+
 const AI_TIERS = [
   {
     id: 'fast',
     tier: 'Fast',
     name: 'Fast',
-    modelId: 'google/gemma-4-26b-a4b-it:free',
-    modelLabel: 'Gemma 4 26B',
+    modelId: '@cf/meta/llama-4-scout-17b-16e-instruct',
+    modelLabel: 'Llama 4 Scout',
     description: 'Low-latency everyday responses',
     thinking: false,
     chain: [
-      'google/gemma-4-26b-a4b-it:free',
-      'liquid/lfm-3-1.7b:free',
-      'nvidia/nemotron-3.5-lightning:free',
-      'openrouter/free'
+      '@cf/meta/llama-4-scout-17b-16e-instruct',
+      '@cf/meta/llama-3.1-8b-instruct',
+      '@cf/mistralai/mistral-small-3.1-24b-instruct'
     ]
   },
   {
     id: 'thinking',
     tier: 'Thinking',
     name: 'Thinking',
-    modelId: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
-    modelLabel: 'Nemotron 3 Nano Reasoning',
+    modelId: '@cf/deepseek-ai/deepseek-r1-distill-qwen-32b',
+    modelLabel: 'DeepSeek R1 32B',
     description: 'Step-by-step reasoning for code & math',
     thinking: true,
     chain: [
-      'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free',
-      'nvidia/nemotron-3.5-lightning:free',
-      'google/gemma-4-31b-it:free',
-      'openrouter/free'
+      '@cf/deepseek-ai/deepseek-r1-distill-qwen-32b',
+      '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+      '@cf/meta/llama-4-scout-17b-16e-instruct'
     ]
   },
   {
     id: 'pro',
     tier: 'Pro',
     name: 'Pro',
-    modelId: 'google/gemma-4-31b-it:free',
-    modelLabel: 'Gemma 4 31B',
-    description: 'Flagship dense model for complex tasks',
+    modelId: '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+    modelLabel: 'Llama 3.3 70B',
+    description: 'Flagship model for complex tasks',
     thinking: false,
     chain: [
-      'google/gemma-4-31b-it:free',
-      'nvidia/nemotron-3.5-super-vl:free',
-      'nvidia/nemotron-3-ultra-550b-a55b:free',
-      'openrouter/free'
+      '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+      '@cf/qwen/qwen2.5-coder-32b-instruct',
+      '@cf/mistralai/mistral-small-3.1-24b-instruct',
+      '@cf/meta/llama-4-scout-17b-16e-instruct'
     ]
   }
 ];
 
 const MODEL_LABELS = {
-  'google/gemma-4-26b-a4b-it:free': 'Gemma 4 26B',
-  'google/gemma-4-31b-it:free': 'Gemma 4 31B',
-  'nvidia/nemotron-3-ultra-550b-a55b:free': 'Nemotron 3 Ultra 550B',
-  'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free': 'Nemotron 3 Nano Reasoning',
-  'nvidia/nemotron-3.5-lightning:free': 'Nemotron 3.5 Lightning',
-  'nvidia/nemotron-3.5-super-vl:free': 'Nemotron 3.5 Super VL',
-  'baidu/ernie-5.5-flash-preview:free': 'ERNIE 5.5 Flash',
-  'liquid/lfm-3-1.7b:free': 'Liquid LFM-3 1.7B',
-  'recursive/flint-v1.0:free': 'Flint v1.0',
-  'inclusionai/ling-3.2-flash:free': 'Ling 3.2 Flash',
-  'particle-ai/particle-1:free': 'Particle-1',
-  'openrouter/free': 'OpenRouter Auto',
-  'openai-fast': 'GPT Fast',
-  'openai': 'Pollinations OpenAI Fallback'
+  '@cf/meta/llama-4-scout-17b-16e-instruct': 'Llama 4 Scout',
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast': 'Llama 3.3 70B',
+  '@cf/meta/llama-3.1-8b-instruct': 'Llama 3.1 8B',
+  '@cf/mistralai/mistral-small-3.1-24b-instruct': 'Mistral Small 3.1',
+  '@cf/qwen/qwen2.5-coder-32b-instruct': 'Qwen 2.5 Coder 32B',
+  '@cf/deepseek-ai/deepseek-r1-distill-qwen-32b': 'DeepSeek R1 32B'
 };
 
 const SELECTABLE_AI_MODELS = [
-  // OpenRouter (Default)
-  { id: 'google/gemma-4-26b-a4b-it:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'Gemma 4 26B', desc: 'Fast everyday chat model' },
-  { id: 'google/gemma-4-31b-it:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'Gemma 4 31B', desc: 'Strong writing and coding' },
-  { id: 'nvidia/nemotron-3.5-lightning:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'Nemotron 3.5 Lightning', desc: 'Quick instant replies' },
-  { id: 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'Nemotron 3 Nano', desc: 'Step-by-step logical reasoning' },
-  { id: 'nvidia/nemotron-3-ultra-550b-a55b:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'Nemotron 3 Ultra 550B', desc: 'Massive open flagship model' },
-  { id: 'liquid/lfm-3-1.7b:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'Liquid LFM-3 1.7B', desc: 'Ultra-fast reliable replies' },
-  { id: 'z-ai/glm-5.3:free', provider: 'openrouter', providerLabel: 'OpenRouter', name: 'GLM 5.3', desc: 'Strong coding and structure' },
-
-  // NavyAI (Capped per user)
-  { id: 'navy:gpt-4o', provider: 'navy', providerLabel: 'NavyAI · 8/day', name: 'ChatGPT 4o', desc: 'Flagship all-around OpenAI model' },
-  { id: 'navy:claude-sonnet-4', provider: 'navy', providerLabel: 'NavyAI · 8/day', name: 'Claude Sonnet', desc: 'Top writing and coding' },
-  { id: 'navy:deepseek-r1', provider: 'navy', providerLabel: 'NavyAI · 8/day', name: 'DeepSeek R1', desc: 'Deep multi-step reasoning' }
+  { id: '@cf/meta/llama-4-scout-17b-16e-instruct', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'Llama 4 Scout', desc: 'Fast everyday multimodal model' },
+  { id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'Llama 3.3 70B', desc: 'Strong all-around chat' },
+  { id: '@cf/meta/llama-3.1-8b-instruct', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'Llama 3.1 8B', desc: 'Ultra-fast lightweight replies' },
+  { id: '@cf/mistralai/mistral-small-3.1-24b-instruct', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'Mistral Small 3.1', desc: 'Balanced speed and writing' },
+  { id: '@cf/qwen/qwen2.5-coder-32b-instruct', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'Qwen 2.5 Coder 32B', desc: 'Top coding and debugging' },
+  { id: '@cf/deepseek-ai/deepseek-r1-distill-qwen-32b', provider: 'cloudflare', providerLabel: 'Cloudflare', name: 'DeepSeek R1 32B', desc: 'Deep step-by-step reasoning' }
 ];
 
 function friendlyModelName(modelId) {
-  if (!modelId) return 'Gemma 4 26B';
+  if (!modelId) return 'Llama 4 Scout';
   const match = SELECTABLE_AI_MODELS.find(m => m.id === modelId);
   if (match) return match.name;
   if (MODEL_LABELS[modelId]) return MODEL_LABELS[modelId];
-  return String(modelId).replace(/^navy:/, '').split('/').pop().replace(/:free$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-}
-
-const NAVY_USER_DAILY_CAP = 8;
-const navyDailyUsage = new Map();
-
-function getNavyDayKey(req) {
-  const day = new Date().toISOString().slice(0, 10);
-  const ip = String(req.headers['x-forwarded-for'] || req.ip || 'anon').split(',')[0].trim();
-  const tok = extractBearerToken(req);
-  const idPart = tok ? crypto.createHash('sha256').update(tok).digest('hex').slice(0, 12) : ip;
-  return `${idPart}:${day}`;
+  return String(modelId).split('/').pop().replace(/[-_]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
 app.get('/api/ai/models', async (req, res) => {
   res.json({
-    default: 'google/gemma-4-26b-a4b-it:free',
+    default: DEFAULT_CF_MODEL,
     models: AI_TIERS,
     selectableModels: SELECTABLE_AI_MODELS,
     providerStatus: {
-      openrouter: true,
-      navy: Boolean(process.env.NAVY_API_KEY)
+      cloudflare: isCloudflareAiConfigured()
     }
   });
 });
@@ -1223,153 +1207,47 @@ app.post('/api/ai/chat', async (req, res) => {
     }
   }
 
-  async function callOpenRouter(targetModel) {
-    const headers = {
-      'HTTP-Referer': 'https://asyncubg.vercel.app',
-      'X-Title': 'Async'
-    };
-    const bodyExtra = isThinkingActive ? { reasoning: { effort: thinkingEffort } } : {};
-    let resOr = await callOpenAICompat('https://openrouter.ai/api/v1/chat/completions', OPENROUTER_API_KEY, targetModel, headers, bodyExtra);
-    if (!resOr.ok && isThinkingActive && resOr.status === 400) {
-      resOr = await callOpenAICompat('https://openrouter.ai/api/v1/chat/completions', OPENROUTER_API_KEY, targetModel, headers);
+  async function callCloudflare(targetModel) {
+    if (!isCloudflareAiConfigured()) {
+      return { ok: false, status: 0, data: null, error: 'Cloudflare Workers AI is not configured yet (missing CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN).' };
     }
-    return resOr;
+    return callOpenAICompat(cloudflareAiUrl(), CLOUDFLARE_API_TOKEN, targetModel);
   }
 
   try {
     const rawModel = String(model || '').trim();
-    const isPrefixed = /^(navy|groq|cerebras|gemini):/.test(rawModel);
     const startModel = tierObj
       ? tierObj.modelId
-      : (isPrefixed || rawModel.includes(':free') || rawModel === 'openrouter/free')
-      ? rawModel
-      : 'google/gemma-4-26b-a4b-it:free';
+      : (rawModel.startsWith('@cf/') ? rawModel : DEFAULT_CF_MODEL);
 
     let chosenModel = startModel;
     let chosenContent = null;
     let chosenReasoning = null;
-
-    if (startModel.startsWith('navy:')) {
-      const dayKey = getNavyDayKey(req);
-      const usedToday = navyDailyUsage.get(dayKey) || 0;
-      if (usedToday >= NAVY_USER_DAILY_CAP) {
-        return res.status(429).json({
-          error: `Daily NavyAI flagship limit reached (${usedToday}/${NAVY_USER_DAILY_CAP}). Switch to an OpenRouter model to keep chatting!`
-        });
-      }
-      const navyKey = String(process.env.NAVY_API_KEY || '').trim();
-      const baseSlug = startModel.slice(5);
-      const navyCandidates = baseSlug === 'claude-sonnet-4'
-        ? ['claude-sonnet-4', 'claude-3-7-sonnet', 'claude-3-5-sonnet']
-        : baseSlug === 'gpt-4o'
-        ? ['gpt-4o', 'gpt-4.1', 'gpt-4o-mini']
-        : ['deepseek-r1', 'deepseek-chat'];
-
-      if (navyKey) {
-        for (const nm of navyCandidates) {
-          const result = await callOpenAICompat('https://api.navy/v1/chat/completions', navyKey, nm);
-          if (result.data?.choices && result.data.choices[0]?.message?.content) {
-            chosenModel = startModel;
-            chosenContent = result.data.choices[0].message.content;
-            chosenReasoning = result.data.choices[0].message.reasoning || result.data.choices[0].message.reasoning_details?.[0]?.text;
-            navyDailyUsage.set(dayKey, usedToday + 1);
-            break;
-          }
-        }
-      }
-    } else if (startModel.startsWith('groq:')) {
-      const groqKey = String(process.env.GROQ_API_KEY || '').trim();
-      if (groqKey) {
-        const result = await callOpenAICompat('https://api.groq.com/openai/v1/chat/completions', groqKey, startModel.slice(5));
-        if (result.data?.choices && result.data.choices[0]?.message?.content) {
-          chosenModel = startModel;
-          chosenContent = result.data.choices[0].message.content;
-          chosenReasoning = result.data.choices[0].message.reasoning;
-        }
-      }
-    } else if (startModel.startsWith('cerebras:')) {
-      const cerebrasKey = String(process.env.CEREBRAS_API_KEY || '').trim();
-      if (cerebrasKey) {
-        const result = await callOpenAICompat('https://api.cerebras.ai/v1/chat/completions', cerebrasKey, startModel.slice(9));
-        if (result.data?.choices && result.data.choices[0]?.message?.content) {
-          chosenModel = startModel;
-          chosenContent = result.data.choices[0].message.content;
-        }
-      }
-    } else if (startModel.startsWith('gemini:')) {
-      const geminiKey = String(process.env.GEMINI_API_KEY || '').trim();
-      if (geminiKey) {
-        const result = await callOpenAICompat('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', geminiKey, startModel.slice(7));
-        if (result.data?.choices && result.data.choices[0]?.message?.content) {
-          chosenModel = startModel;
-          chosenContent = result.data.choices[0].message.content;
-        }
-      }
-    }
+    let upstreamError = '';
 
     const fallbackChain = tierObj
       ? tierObj.chain
       : [...new Set([
-          (!isPrefixed ? startModel : ''),
-          'google/gemma-4-26b-a4b-it:free',
-          'liquid/lfm-3-1.7b:free',
-          'nvidia/nemotron-3.5-lightning:free',
-          'openrouter/free'
-        ].filter(Boolean))];
+          startModel,
+          '@cf/meta/llama-4-scout-17b-16e-instruct',
+          '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+          '@cf/meta/llama-3.1-8b-instruct'
+        ])];
 
-    if (!chosenContent) {
+    if (isCloudflareAiConfigured()) {
       for (const fbModel of fallbackChain) {
-        const result = await callOpenRouter(fbModel);
+        const result = await callCloudflare(fbModel);
         if (result.data?.choices && result.data.choices[0]?.message?.content) {
           chosenModel = result.data.model || fbModel;
           chosenContent = result.data.choices[0].message.content;
-          chosenReasoning = result.data.choices[0].message.reasoning || result.data.choices[0].message.reasoning_details?.[0]?.text;
+          chosenReasoning = result.data.choices[0].message.reasoning_content || result.data.choices[0].message.reasoning;
           break;
         }
+        const errMsg = result.data?.errors?.[0]?.message || result.data?.error?.message || result.error || '';
+        if (errMsg) upstreamError = errMsg;
       }
-    }
-
-    // 2. Resilient zero-key fallback via Pollinations AI
-    //    Free tier: 1 reply every 45 seconds per network, so surface its real
-    //    message (e.g. "Free limit reached... Retry after 19s") to the user.
-    let upstreamError = '';
-    if (!chosenContent) {
-      const pollinationsMsgs = formattedMessages.map(m => ({
-        role: m.role,
-        content: Array.isArray(m.content)
-          ? m.content.map(p => (typeof p === 'string' ? p : p?.text || '')).filter(Boolean).join('\n')
-          : String(m.content ?? '')
-      }));
-      // Pollinations occasionally maps an alias to a broken upstream model, so
-      // the second attempt tries a different free model name.
-      const pollinationsModels = ['openai-fast', 'mistral'];
-      for (let attempt = 0; attempt < pollinationsModels.length && !chosenContent; attempt++) {
-        if (attempt > 0) await new Promise(r => setTimeout(r, 800));
-        const pModel = pollinationsModels[attempt];
-        try {
-          const pResp = await fetch('https://text.pollinations.ai/openai/chat/completions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ model: pModel, messages: pollinationsMsgs }),
-            signal: AbortSignal.timeout(20000)
-          });
-          const rawText = await pResp.text().catch(() => '');
-          let pData = null;
-          try { pData = rawText ? JSON.parse(rawText) : null; } catch {}
-          const content = pData?.choices?.[0]?.message?.content;
-          if (pResp.ok && content) {
-            chosenModel = 'openai-fast';
-            chosenContent = content;
-            chosenReasoning = pData.choices[0].message.reasoning;
-          } else {
-            upstreamError = String(pData?.error?.message || rawText || '').trim().slice(0, 240) || `Pollinations returned HTTP ${pResp.status}`;
-            console.warn('Pollinations fallback warning:', upstreamError);
-          }
-        } catch (pErr) {
-          upstreamError = pErr.message || 'Pollinations request failed';
-          console.warn('Pollinations fallback warning:', upstreamError);
-        }
-      }
+    } else {
+      upstreamError = 'Cloudflare Workers AI keys are not set yet. Add CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN to GitHub Secrets and redeploy.';
     }
 
     if (chosenContent) {
@@ -1621,7 +1499,7 @@ app.post('/api/ai/work', async (req, res) => {
   const {
     prompt = '',
     messages = [],
-    model = 'google/gemma-4-26b-a4b-it:free',
+    model = DEFAULT_CF_MODEL,
     thinkingLevel = 'medium',
     attachments = [],
     mcpServerUrl = '',
@@ -1636,12 +1514,12 @@ app.post('/api/ai/work', async (req, res) => {
   let mcpSessionId = '';
 
   const tierObj = AI_TIERS.find(t => t.id === model) || null;
-  const startModel = tierObj ? tierObj.modelId : (model || 'google/gemma-4-26b-a4b-it:free');
+  const startModel = tierObj ? tierObj.modelId : (String(model || '').startsWith('@cf/') ? model : DEFAULT_CF_MODEL);
   const fallbackChain = [...new Set([
     startModel,
-    'nvidia/nemotron-3.5-lightning:free',
-    'google/gemma-4-26b-a4b-it:free',
-    'openrouter/free'
+    '@cf/meta/llama-4-scout-17b-16e-instruct',
+    '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+    '@cf/meta/llama-3.1-8b-instruct'
   ])];
 
   const mcpDesc = mcpServerUrl && isSafePublicUrl(mcpServerUrl) && Array.isArray(mcpTools) && mcpTools.length
@@ -1689,40 +1567,23 @@ Rules:
   }
 
   async function runModelStep(msgs) {
-    if (OPENROUTER_API_KEY) {
-      for (const fbModel of fallbackChain) {
-        try {
-          const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${OPENROUTER_API_KEY}`,
-              'Content-Type': 'application/json',
-              'HTTP-Referer': 'https://asyncubg.vercel.app',
-              'X-Title': 'Async Work Agent'
-            },
-            body: JSON.stringify({ model: fbModel, messages: msgs }),
-            signal: AbortSignal.timeout(11000)
-          });
-          const d = await r.json().catch(() => null);
-          const content = d?.choices?.[0]?.message?.content;
-          if (content) return { model: d.model || fbModel, content };
-        } catch {}
-      }
+    if (!isCloudflareAiConfigured()) return null;
+    for (const fbModel of fallbackChain) {
+      try {
+        const r = await fetch(cloudflareAiUrl(), {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${CLOUDFLARE_API_TOKEN}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ model: fbModel, messages: msgs }),
+          signal: AbortSignal.timeout(14000)
+        });
+        const d = await r.json().catch(() => null);
+        const content = d?.choices?.[0]?.message?.content;
+        if (content) return { model: d.model || fbModel, content };
+      } catch {}
     }
-    // Zero-key fallback via Pollinations AI so Work mode stays free without OpenRouter.
-    try {
-      const pResp = await fetch('https://text.pollinations.ai/openai/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ model: 'openai-fast', messages: msgs }),
-        signal: AbortSignal.timeout(14000)
-      });
-      if (pResp.ok) {
-        const pData = await pResp.json().catch(() => null);
-        const content = pData?.choices?.[0]?.message?.content;
-        if (content) return { model: 'openai-fast', content };
-      }
-    } catch {}
     return null;
   }
 
