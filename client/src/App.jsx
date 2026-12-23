@@ -26,8 +26,38 @@ import SettingsView from './views/SettingsView';
 import OwnerPanelView from './views/OwnerPanelView';
 
 function Shell() {
-  const { view, navMode, theme, themeVariant } = useApp();
+  const { view, navMode, theme, themeVariant, navigate, showToast } = useApp();
   const [customTheme, setCustomTheme] = useState(getSavedCustomTheme);
+
+  // Universal ?join=CODE deep-link router (Watch Party, Music Party, Game Room, Theme, Sync)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const joinCode = params.get('join');
+      if (!joinCode) return;
+      params.delete('join');
+      const nextUrl = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}${window.location.hash}`;
+      window.history.replaceState(null, '', nextUrl);
+      api(`/api/community/join/${encodeURIComponent(joinCode)}?clientId=${encodeURIComponent(getCommunityClientId())}&name=${encodeURIComponent(getCommunityUserName())}`)
+        .then(res => {
+          if (!res?.ok) return;
+          if (res.kind === 'theme' && res.data?.theme) {
+            applyCustomThemePreset({ name: res.data.name, ...res.data.theme });
+            showToast(`Loaded shared theme "${res.data.name}"!`);
+          } else if (res.kind === 'music') {
+            navigate('music');
+            showToast(`Joined Listening Party ${res.code}`);
+          } else if (res.kind === 'watch') {
+            navigate('movies');
+            showToast(`Found Watch Party ${res.code}`);
+          } else if (res.kind === 'game' || res.kind === 'queue' || res.kind === 'sync') {
+            navigate('hub');
+            showToast(`Opened code ${res.code} in Hub`);
+          }
+        })
+        .catch(() => {});
+    } catch {}
+  }, [navigate, showToast]);
 
   useEffect(() => {
     const saved = getSavedCustomTheme();

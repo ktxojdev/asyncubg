@@ -69,6 +69,12 @@ export default function OwnerPanelView() {
   const [pollQuestion, setPollQuestion] = useState('');
   const [pollOptions, setPollOptions] = useState('Movie Watch Party\nMusic Listening Party\nGame Tournament');
   const [activityFeed, setActivityFeed] = useState([]);
+  const [eventsList, setEventsList] = useState([]);
+  const [eventTitle, setEventTitle] = useState('');
+  const [eventWhen, setEventWhen] = useState('');
+  const [modCodes, setModCodes] = useState([]);
+  const [modLabel, setModLabel] = useState('');
+  const [newModCode, setNewModCode] = useState('');
 
   // Mass Actions
   const [massOverlayTitle, setMassOverlayTitle] = useState('Announcement');
@@ -164,14 +170,18 @@ export default function OwnerPanelView() {
   const loadKeysAndPolls = useCallback(async () => {
     if (!unlocked) return;
     try {
-      const [kRes, pRes, aRes] = await Promise.all([
+      const [kRes, pRes, aRes, eRes, mRes] = await Promise.all([
         api('/api/live/owner/keys'),
         api('/api/community/polls'),
-        api('/api/community/activity?limit=20')
+        api('/api/community/activity?limit=20'),
+        api('/api/community/events'),
+        api('/api/live/owner/mods')
       ]);
       if (kRes?.keys) setServerKeys(kRes.keys);
       if (Array.isArray(pRes?.polls)) setPollsList(pRes.polls);
       if (Array.isArray(aRes?.activity)) setActivityFeed(aRes.activity);
+      if (Array.isArray(eRes?.events)) setEventsList(eRes.events);
+      if (Array.isArray(mRes?.mods)) setModCodes(mRes.mods);
     } catch {}
   }, [unlocked]);
 
@@ -1347,7 +1357,7 @@ export default function OwnerPanelView() {
             {activityFeed.length === 0 ? (
               <div className="owner-live__empty">No community events yet.</div>
             ) : (
-              <div className="owner-live__list" style={{ maxHeight: 460 }}>
+              <div className="owner-live__list" style={{ maxHeight: 220 }}>
                 {activityFeed.map(a => (
                   <div key={a.id} className="owner-visitor-card">
                     <div className="owner-visitor-card__sub">{a.text}</div>
@@ -1356,6 +1366,51 @@ export default function OwnerPanelView() {
                 ))}
               </div>
             )}
+
+            <div style={{ borderTop: '1px solid var(--line)', paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <strong style={{ fontSize: 13.5 }}>Schedule Event / Countdown</strong>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                <input className="input" style={{ height: 34, flex: 1, minWidth: 150 }} placeholder="Movie Night / Tournament..." value={eventTitle} onChange={e => setEventTitle(e.target.value)} />
+                <input type="datetime-local" className="input" style={{ height: 34, maxWidth: 190 }} value={eventWhen} onChange={e => setEventWhen(e.target.value)} />
+                <button type="button" className="btn btn--sm btn--primary" style={{ height: 34 }} onClick={async () => {
+                  if (!eventTitle.trim()) return;
+                  await api('/api/live/owner/events', { method: 'POST', body: { title: eventTitle.trim(), kind: 'movie', startsAt: eventWhen || new Date(Date.now() + 3600000).toISOString() } });
+                  setEventTitle(''); setEventWhen(''); showToast('Event scheduled!'); loadKeysAndPolls();
+                }}>Add</button>
+              </div>
+              {eventsList.map(ev => (
+                <div key={ev.id} className="owner-visitor-card" style={{ padding: '8px 12px', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: 12.5 }}><strong>{ev.title}</strong> · {new Date(ev.startsAt).toLocaleString()}</span>
+                  <button type="button" className="owner-visitor-pencil" onClick={async () => { await api(`/api/live/owner/events/${encodeURIComponent(ev.id)}`, { method: 'DELETE' }); loadKeysAndPolls(); }}>
+                    <Trash2 size={12} />
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ borderTop: '1px solid var(--line)', paddingTop: 12, display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <strong style={{ fontSize: 13.5 }}>Trusted Mod Helper Codes</strong>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <input className="input" style={{ height: 34, flex: 1 }} placeholder="Friend's label (e.g. Alex)" value={modLabel} onChange={e => setModLabel(e.target.value)} />
+                <button type="button" className="btn btn--sm" style={{ height: 34 }} onClick={async () => {
+                  const res = await api('/api/live/owner/mods', { method: 'POST', body: { label: modLabel.trim() || 'Helper Mod', hours: 48 } });
+                  if (res?.mod?.code) { setNewModCode(res.mod.code); setModLabel(''); showToast(`Mod code created: ${res.mod.code}`); loadKeysAndPolls(); }
+                }}>Generate 48h Code</button>
+              </div>
+              {newModCode && (
+                <div style={{ fontSize: 12.5, color: '#4ade80' }}>
+                  Share this code once: <strong>{newModCode}</strong>
+                </div>
+              )}
+              {modCodes.map(m => (
+                <div key={m.id} className="owner-visitor-card" style={{ padding: '8px 12px', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontSize: 12.5 }}><strong>{m.label}</strong> ({m.preview})</span>
+                  <button type="button" className="owner-visitor-pencil" onClick={async () => { await api(`/api/live/owner/mods/${encodeURIComponent(m.id)}`, { method: 'DELETE' }); loadKeysAndPolls(); }}>
+                    <Trash2 size={12} />
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}

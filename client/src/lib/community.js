@@ -101,3 +101,80 @@ export function getSavedCustomTheme() {
     return null;
   }
 }
+
+export function playSoundboardSfx(sound = 'ding') {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    const ctx = new Ctx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    if (sound === 'airhorn') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(440, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(420, ctx.currentTime + 0.35);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.38);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.4);
+    } else if (sound === 'wow') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(320, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(760, ctx.currentTime + 0.16);
+      osc.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + 0.32);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.34);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.35);
+    } else if (sound === 'clap') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(180, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(90, ctx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.11, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.11);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.12);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1174, ctx.currentTime + 0.15);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.3);
+    }
+  } catch {}
+}
+
+export function saveResumeItem(kind, item) {
+  try {
+    const raw = localStorage.getItem('async_resume_state');
+    const cur = raw ? JSON.parse(raw) : {};
+    cur[kind] = { ...item, updatedAt: Date.now() };
+    localStorage.setItem('async_resume_state', JSON.stringify(cur));
+  } catch {}
+}
+
+export function getResumeItems() {
+  try {
+    const raw = localStorage.getItem('async_resume_state');
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function cacheHubSnapshot(key, data) {
+  try {
+    localStorage.setItem(`async_cache_${key}`, JSON.stringify({ data, at: Date.now() }));
+  } catch {}
+}
+
+export function loadHubSnapshot(key) {
+  try {
+    const raw = localStorage.getItem(`async_cache_${key}`);
+    return raw ? JSON.parse(raw)?.data || null : null;
+  } catch {
+    return null;
+  }
+}

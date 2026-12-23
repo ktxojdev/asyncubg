@@ -6,10 +6,11 @@ import {
 import { api } from '../lib/api';
 import { useApp } from '../context/AppContext';
 import {
-  applyCustomThemePreset, awardXp, clearCustomThemePreset,
+  applyCustomThemePreset, awardXp, cacheHubSnapshot, clearCustomThemePreset,
   getCommunityClientId, getCommunityUserName, getSavedCustomTheme,
-  isSfxEnabled, playUiSfx, setSfxEnabled
+  isSfxEnabled, loadHubSnapshot, playUiSfx, setSfxEnabled
 } from '../lib/community';
+import { MicroGamesArcade, Wave2Panels, WrappedCard } from '../components/HubWave2';
 
 function fmtAgo(ts) {
   if (!ts) return '';
@@ -20,7 +21,7 @@ function fmtAgo(ts) {
 }
 
 export default function CommunityHubView() {
-  const { navigate, showToast, watchlist, theme, setTheme, themeVariant, setThemeVariant } = useApp();
+  const { navigate, showToast, watchlist, likedTracks, theme, setTheme, themeVariant, setThemeVariant } = useApp();
   const clientId = getCommunityClientId();
   const userName = getCommunityUserName();
 
@@ -61,8 +62,14 @@ export default function CommunityHubView() {
   const loadLobby = useCallback(async () => {
     try {
       const d = await api('/api/community/lobby');
-      if (d?.ok) setLobby(d);
-    } catch {}
+      if (d?.ok) {
+        setLobby(d);
+        cacheHubSnapshot('lobby', d);
+      }
+    } catch {
+      const cached = loadHubSnapshot('lobby');
+      if (cached) setLobby(cached);
+    }
   }, []);
 
   const loadPollsAndRequests = useCallback(async () => {
@@ -325,6 +332,9 @@ export default function CommunityHubView() {
             <button type="button" className={subTab === 'themes' ? 'on' : ''} onClick={() => setSubTab('themes')}>
               <Palette size={13} /> <span>Themes & SFX</span>
             </button>
+            <button type="button" className={subTab === 'arcade' ? 'on' : ''} onClick={() => setSubTab('arcade')}>
+              <Gamepad2 size={13} /> <span>Arcade & Wrapped</span>
+            </button>
           </div>
           <button type="button" className="pill-btn pill-btn--icon" onClick={() => { loadLobby(); loadPollsAndRequests(); loadProfileAndBoard(); }} title="Refresh">
             <RefreshCw size={14} />
@@ -334,6 +344,7 @@ export default function CommunityHubView() {
 
       {/* TAB 1: LIVE LOBBY, GAME ROOMS & ACTIVITY FEED */}
       {subTab === 'lobby' && (
+        <>
         <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 0.85fr)', gap: 16, alignItems: 'start' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -485,6 +496,8 @@ export default function CommunityHubView() {
             </div>
           </div>
         </div>
+        <Wave2Panels showToast={showToast} />
+        </>
       )}
 
       {/* TAB 2: POLLS & COMMUNITY REQUESTS */}
@@ -754,6 +767,19 @@ export default function CommunityHubView() {
               <button type="button" className="btn btn--sm" onClick={() => playUiSfx('pop')} disabled={!sfxOn}>Test Chime</button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* TAB 5: MICRO-GAMES ARCADE & ASYNC WRAPPED */}
+      {subTab === 'arcade' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <MicroGamesArcade showToast={showToast} />
+          <WrappedCard
+            profile={profile}
+            watchlistCount={(watchlist || []).length}
+            likedCount={(likedTracks || []).length}
+            showToast={showToast}
+          />
         </div>
       )}
     </section>

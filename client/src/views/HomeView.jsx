@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { ChevronDown, Cloud, Star } from 'lucide-react';
+import { ChevronDown, Cloud, Film, Music, Play, Star } from 'lucide-react';
+import { useApp } from '../context/AppContext';
+import { getResumeItems } from '../lib/community';
 
 const CURATED_REVIEWS = [
   {
@@ -84,6 +86,9 @@ function ReviewStars({ rating }) {
 }
 
 export default function HomeView() {
+  const { navigate } = useApp();
+  const resume = getResumeItems();
+  const hasResume = Boolean(resume.movie || resume.music || resume.game);
   const scrollToReviews = () => {
     document.getElementById('async-reviews')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -120,6 +125,43 @@ export default function HomeView() {
           </button>
         </div>
       </section>
+
+      {hasResume && (
+        <section style={{ maxWidth: 920, margin: '0 auto 24px', padding: '0 20px' }}>
+          <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--ink3)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 10 }}>
+            Resume where you left off
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
+            {resume.movie && (
+              <button type="button" className="card" style={{ padding: 14, textAlign: 'left', display: 'flex', alignItems: 'center', gap: 10 }} onClick={() => navigate('movies')}>
+                <Film size={18} style={{ color: 'var(--brand)', flexShrink: 0 }} />
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{resume.movie.title}</div>
+                  <div style={{ fontSize: 11.5, color: 'var(--ink3)' }}>{resume.movie.sub || 'Movies & TV'}</div>
+                </div>
+              </button>
+            )}
+            {resume.music && (
+              <button type="button" className="card" style={{ padding: 14, textAlign: 'left', display: 'flex', alignItems: 'center', gap: 10 }} onClick={() => navigate('music')}>
+                <Music size={18} style={{ color: 'var(--brand)', flexShrink: 0 }} />
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{resume.music.title}</div>
+                  <div style={{ fontSize: 11.5, color: 'var(--ink3)' }}>{resume.music.sub || 'Music'}</div>
+                </div>
+              </button>
+            )}
+            {resume.game && (
+              <button type="button" className="card" style={{ padding: 14, textAlign: 'left', display: 'flex', alignItems: 'center', gap: 10 }} onClick={() => navigate('games')}>
+                <Play size={18} style={{ color: 'var(--brand)', flexShrink: 0 }} />
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{resume.game.title}</div>
+                  <div style={{ fontSize: 11.5, color: 'var(--ink3)' }}>Games</div>
+                </div>
+              </button>
+            )}
+          </div>
+        </section>
+      )}
 
       <section id="async-reviews" className="reviews-sec">
         <div className="reviews-head">

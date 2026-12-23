@@ -8978,6 +8978,106 @@ app.delete('/api/live/owner/polls/:id', async (req, res) => {
   res.json({ ok: true });
 });
 
+// ---------- Wave 2: Universal Join, Soundboard, Daily Challenge, Queues, Events, Mod Roles ----------
+app.get('/api/community/join/:code', async (req, res) => {
+  const found = community.resolveUniversalCode(req.params.code);
+  if (found) return res.json({ ok: true, ...found });
+  if (pgDb?.isDbConfigured?.()) {
+    try {
+      const wp = await pgDb.getWatchPartyState(req.params.code, { clientId: req.query.clientId || '', name: req.query.name || 'Guest' });
+      if (wp?.party) return res.json({ ok: true, kind: 'watch', code: wp.party.code, data: wp.party });
+    } catch {}
+  }
+  return res.status(404).json({ error: 'Code not found' });
+});
+
+app.get('/api/community/soundboard/:room', (req, res) => {
+  res.json({ ok: true, last: community.getSoundboard(req.params.room) });
+});
+
+app.post('/api/community/soundboard/:room', (req, res) => {
+  const evt = community.triggerSoundboard(req.params.room, req.body || {});
+  res.json({ ok: true, event: evt });
+});
+
+app.get('/api/community/challenge', (req, res) => {
+  res.json({ ok: true, challenge: community.getDailyChallenge() });
+});
+
+app.post('/api/community/challenge/submit', (req, res) => {
+  const ch = community.submitDailyChallenge(req.body || {});
+  if (!ch) return res.status(400).json({ error: 'clientId and valid score required' });
+  res.json({ ok: true, challenge: ch });
+});
+
+app.post('/api/community/queues/create', (req, res) => {
+  const q = community.createQueue(req.body || {});
+  res.json({ ok: true, queue: q });
+});
+
+app.get('/api/community/queues/:code', (req, res) => {
+  const q = community.getQueue(req.params.code);
+  if (!q) return res.status(404).json({ error: 'Queue not found' });
+  res.json({ ok: true, queue: q });
+});
+
+app.post('/api/community/queues/:code/add', (req, res) => {
+  const q = community.addQueueItem(req.params.code, req.body || {});
+  if (!q) return res.status(400).json({ error: 'Queue not found or invalid title' });
+  res.json({ ok: true, queue: q });
+});
+
+app.post('/api/community/queues/:code/vote', (req, res) => {
+  const q = community.voteQueueItem(req.params.code, req.body?.itemId, req.body?.clientId);
+  if (!q) return res.status(404).json({ error: 'Queue or item not found' });
+  res.json({ ok: true, queue: q });
+});
+
+app.get('/api/community/events', (req, res) => {
+  res.json({ ok: true, events: community.listEvents() });
+});
+
+app.post('/api/live/owner/events', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  const evt = community.createEvent(req.body || {});
+  if (!evt) return res.status(400).json({ error: 'Title and valid start time required' });
+  res.json({ ok: true, event: evt });
+});
+
+app.delete('/api/live/owner/events/:id', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  community.deleteEvent(req.params.id);
+  res.json({ ok: true });
+});
+
+app.get('/api/live/owner/mods', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  res.json({ ok: true, mods: community.listModCodes() });
+});
+
+app.post('/api/live/owner/mods', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  const mod = community.createModCode(req.body || {});
+  res.json({ ok: true, mod });
+});
+
+app.delete('/api/live/owner/mods/:id', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  community.deleteModCode(req.params.id);
+  res.json({ ok: true });
+});
+
+app.post('/api/live/mod/login', (req, res) => {
+  const match = community.verifyModCode(req.body?.code || '');
+  if (!match) return res.status(403).json({ error: 'Invalid or expired mod code' });
+  res.json({ ok: true, mod: match });
+});
+
 // Smart AI Co-Pilot (works with Cloudflare Workers AI + smart local fallback)
 app.post('/api/ai/copilot', async (req, res) => {
   const { kind = 'pick_movie', title = '', description = '', mood = 'fun' } = req.body || {};

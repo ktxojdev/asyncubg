@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { api, apiUrl } from '../lib/api';
 import { useApp } from '../context/AppContext';
-import { getCommunityClientId, getCommunityUserName, playUiSfx } from '../lib/community';
+import { getCommunityClientId, getCommunityUserName, playUiSfx, saveResumeItem } from '../lib/community';
 
 function fmtTime(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return '0:00';
@@ -84,6 +84,12 @@ export default function MusicView() {
     }, 3000);
     return () => clearInterval(id);
   }, [party?.code, clientId, userName, currentTrack, playTrack]);
+
+  useEffect(() => {
+    if (currentTrack?.title) {
+      saveResumeItem('music', { title: currentTrack.title, sub: currentTrack.artist || 'Music' });
+    }
+  }, [currentTrack?.title, currentTrack?.artist]);
 
   useEffect(() => {
     if (!party?.code || party.hostClientId !== clientId || !currentTrack) return;

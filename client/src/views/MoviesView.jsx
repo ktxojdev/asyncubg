@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { api, apiUrl } from '../lib/api';
 import { useApp } from '../context/AppContext';
+import { saveResumeItem } from '../lib/community';
 import YouTubeSection from '../components/YouTubeSection';
 import WatchPartySidebar, { getWatchPartyClientId, getWatchPartyUserName } from '../components/WatchPartySidebar';
 
@@ -482,6 +483,7 @@ export default function MoviesView() {
   const launchTitle = async (item) => {
     const t = item.rawType === 'tv' || item.media_type === 'tv' || item.type === 'tv' ? 'tv' : 'movie';
     setPlayerEpOpen(false);
+    saveResumeItem('movie', { title: item.title, sub: t === 'tv' ? 'TV Show · S1 E1' : 'Movie' });
     setPlayer({
       id: item.id,
       type: t,
