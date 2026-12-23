@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
-  Disc3, Download, FileText, Flame, Heart, Music, Pause, Play, Repeat,
-  Search, Shuffle, SkipBack, SkipForward, Sparkles, Volume2, X
+  Copy, Disc3, Download, FileText, Flame, Headphones, Heart, Music, Pause, Play, Repeat,
+  Search, Send, Shuffle, SkipBack, SkipForward, Sparkles, Volume2, X
 } from 'lucide-react';
 import { api, apiUrl } from '../lib/api';
 import { useApp } from '../context/AppContext';
+import { getCommunityClientId, getCommunityUserName, playUiSfx } from '../lib/community';
 
 function fmtTime(sec) {
   if (!Number.isFinite(sec) || sec <= 0) return '0:00';
@@ -57,6 +58,76 @@ export default function MusicView() {
   const [lyricsText, setLyricsText] = useState('');
   const [lyricsLoading, setLyricsLoading] = useState(false);
   const [loadError, setLoadError] = useState('');
+
+  // Synced Listening Party state
+  const [party, setParty] = useState(null);
+  const [partyOpen, setPartyOpen] = useState(false);
+  const [partyCodeInput, setPartyCodeInput] = useState('');
+  const [partyMsgInput, setPartyMsgInput] = useState('');
+  const clientId = getCommunityClientId();
+  const userName = getCommunityUserName();
+
+  useEffect(() => {
+    if (!party?.code) return undefined;
+    const id = setInterval(async () => {
+      try {
+        const res = await api(`/api/music/party/${encodeURIComponent(party.code)}?clientId=${encodeURIComponent(clientId)}&name=${encodeURIComponent(userName)}`);
+        if (res?.party) {
+          setParty(res.party);
+          if (res.party.hostClientId !== clientId && res.party.track) {
+            const curId = currentTrack?.videoId || currentTrack?.id;
+            const nextId = res.party.track?.videoId || res.party.track?.id;
+            if (nextId && nextId !== curId) playTrack(res.party.track, [res.party.track]);
+          }
+        }
+      } catch {}
+    }, 3000);
+    return () => clearInterval(id);
+  }, [party?.code, clientId, userName, currentTrack, playTrack]);
+
+  useEffect(() => {
+    if (!party?.code || party.hostClientId !== clientId || !currentTrack) return;
+    api(`/api/music/party/${encodeURIComponent(party.code)}/sync`, {
+      method: 'POST',
+      body: { hostClientId: clientId, track: currentTrack, playing, progress }
+    }).catch(() => {});
+  }, [party?.code, party?.hostClientId, clientId, currentTrack, playing]);
+
+  const startMusicParty = async () => {
+    try {
+      const res = await api('/api/music/party/create', {
+        method: 'POST',
+        body: { hostClientId: clientId, hostName: userName, track: currentTrack || null }
+      });
+      if (res?.party) {
+        setParty(res.party);
+        setPartyOpen(true);
+        playUiSfx('win');
+        showToast(`Listening Party ${res.party.code} started!`);
+      }
+    } catch (err) {
+      showToast(err.message || 'Could not start party');
+    }
+  };
+
+  const joinMusicParty = async (e) => {
+    e?.preventDefault?.();
+    const code = partyCodeInput.trim().toUpperCase();
+    if (!code) return;
+    try {
+      const res = await api(`/api/music/party/${encodeURIComponent(code)}?clientId=${encodeURIComponent(clientId)}&name=${encodeURIComponent(userName)}`);
+      if (res?.party) {
+        setParty(res.party);
+        setPartyOpen(true);
+        setPartyCodeInput('');
+        if (res.party.track) playTrack(res.party.track, [res.party.track]);
+        playUiSfx('pop');
+        showToast(`Joined Listening Party ${res.party.code}`);
+      }
+    } catch (err) {
+      showToast(err.message || 'Party not found');
+    }
+  };
 
   const loadFeed = async (cat) => {
     setLoading(true);
@@ -178,16 +249,85 @@ export default function MusicView() {
             <h1 className="serif" style={{ fontSize: 28, margin: 0 }}>
               Music
             </h1>
-            <form className="search-box" style={{ width: 'min(320px, 100%)' }} onSubmit={handleSearch}>
-              <Search size={15} />
-              <input
-                type="search"
-                placeholder="Search songs, artists, albums..."
-                value={query}
-                onChange={e => setQuery(e.target.value)}
-              />
-            </form>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className={`btn btn--sm${party ? ' btn--brand' : ''}`}
+                style={{ height: 36 }}
+                onClick={() => setPartyOpen(o => !o)}
+              >
+                <Headphones size={14} /> {party ? `Party · ${party.code}` : 'Listening Party'}
+              </button>
+              <form className="search-box" style={{ width: 'min(300px, 100%)' }} onSubmit={handleSearch}>
+                <Search size={15} />
+                <input
+                  type="search"
+                  placeholder="Search songs, artists, albums..."
+                  value={query}
+                  onChange={e => setQuery(e.target.value)}
+                />
+              </form>
+            </div>
           </div>
+
+          {partyOpen && (
+            <div className="card" style={{ marginBottom: 18, display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                  <Headphones size={15} style={{ color: 'var(--brand)' }} />
+                  {party ? `Synced Listening Party · ${party.code}` : 'Synced Listening Party'}
+                </strong>
+                <button type="button" className="ibtn" style={{ width: 28, height: 28 }} onClick={() => setPartyOpen(false)}>
+                  <X size={14} />
+                </button>
+              </div>
+              {!party ? (
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <button type="button" className="btn btn--primary btn--sm" onClick={startMusicParty}>Host New Party</button>
+                  <form style={{ display: 'flex', gap: 6, flex: 1, minWidth: 200 }} onSubmit={joinMusicParty}>
+                    <input className="input" style={{ height: 32, flex: 1 }} placeholder="Enter 6-char party code..." value={partyCodeInput} onChange={e => setPartyCodeInput(e.target.value.toUpperCase())} />
+                    <button type="submit" className="btn btn--sm" style={{ height: 32 }}>Join</button>
+                  </form>
+                </div>
+              ) : (
+                <>
+                  <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', fontSize: 12.5, color: 'var(--ink2)' }}>
+                    <span>{(party.members || []).length} listening</span>
+                    <button type="button" className="btn btn--sm" style={{ height: 26, fontSize: 11.5 }} onClick={() => { navigator.clipboard?.writeText(party.code); showToast('Code copied'); }}>
+                      <Copy size={11} /> Copy Code
+                    </button>
+                    {['🔥', '🎧', '❤️', '✨'].map(em => (
+                      <button key={em} type="button" className="pill-btn" style={{ height: 26, padding: '0 8px' }} onClick={() => { api(`/api/music/party/${encodeURIComponent(party.code)}/burst`, { method: 'POST', body: { emoji: em, senderName: userName } }); playUiSfx('pop'); showToast(`Sent ${em}`); }}>
+                        {em}
+                      </button>
+                    ))}
+                    <button type="button" className="btn btn--sm btn--danger" style={{ height: 26, marginLeft: 'auto', fontSize: 11.5 }} onClick={() => { api(`/api/music/party/${encodeURIComponent(party.code)}/leave`, { method: 'POST', body: { clientId } }).catch(() => {}); setParty(null); }}>
+                      Leave
+                    </button>
+                  </div>
+                  <div style={{ maxHeight: 130, overflow: 'auto', display: 'flex', flexDirection: 'column', gap: 4, fontSize: 12.5 }}>
+                    {(party.messages || []).length === 0 ? (
+                      <span style={{ color: 'var(--ink3)' }}>No messages yet — say hi while listening!</span>
+                    ) : (
+                      party.messages.map(m => (
+                        <div key={m.id}><strong>{m.senderName}:</strong> {m.body}</div>
+                      ))
+                    )}
+                  </div>
+                  <form style={{ display: 'flex', gap: 6 }} onSubmit={async e => {
+                    e.preventDefault();
+                    if (!partyMsgInput.trim()) return;
+                    const res = await api(`/api/music/party/${encodeURIComponent(party.code)}/chat`, { method: 'POST', body: { clientId, senderName: userName, body: partyMsgInput.trim() } });
+                    if (res?.message) setParty(p => p ? { ...p, messages: [...(p.messages || []), res.message] } : p);
+                    setPartyMsgInput('');
+                  }}>
+                    <input className="input" style={{ height: 32, flex: 1 }} placeholder="Chat with listeners..." value={partyMsgInput} onChange={e => setPartyMsgInput(e.target.value)} />
+                    <button type="submit" className="btn btn--brand btn--sm" style={{ height: 32 }}><Send size={12} /></button>
+                  </form>
+                </>
+              )}
+            </div>
+          )}
 
           {loading ? (
             <div style={{ padding: 48, textAlign: 'center', color: 'var(--ink3)' }}>Loading tracks...</div>

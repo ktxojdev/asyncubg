@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { AuthProvider } from './context/AuthContext';
 import { AppProvider, useApp } from './context/AppContext';
 import Header from './components/Header';
@@ -9,6 +10,8 @@ import Toast from './components/Toast';
 import LiveBridge from './components/LiveBridge';
 import Aurora from './components/Aurora';
 import ThemeEffectOverlay from './components/ThemeEffectOverlay';
+import { api } from './lib/api';
+import { applyCustomThemePreset, getCommunityClientId, getCommunityUserName, getSavedCustomTheme } from './lib/community';
 import { getThemeVariant } from './lib/themes';
 
 import HomeView from './views/HomeView';
@@ -18,20 +21,61 @@ import MoviesView from './views/MoviesView';
 import AiView from './views/AiView';
 import ChatView from './views/ChatView';
 import VmsView from './views/VmsView';
+import CommunityHubView from './views/CommunityHubView';
 import SettingsView from './views/SettingsView';
 import OwnerPanelView from './views/OwnerPanelView';
 
 function Shell() {
   const { view, navMode, theme, themeVariant } = useApp();
+  const [customTheme, setCustomTheme] = useState(getSavedCustomTheme);
+
+  useEffect(() => {
+    const saved = getSavedCustomTheme();
+    if (saved) applyCustomThemePreset(saved);
+    const onCt = (e) => setCustomTheme(e.detail || null);
+    window.addEventListener('async-custom-theme', onCt);
+    return () => window.removeEventListener('async-custom-theme', onCt);
+  }, []);
+
+  useEffect(() => {
+    const ping = () => {
+      const labelMap = {
+        home: 'Home',
+        games: 'Browsing Games',
+        music: 'Listening to Music',
+        movies: 'Watching Movies & TV',
+        ai: 'Using AI',
+        chat: 'Chatting',
+        hub: 'In Async Hub',
+        vms: 'Using Browser VM',
+        settings: 'Settings'
+      };
+      api('/api/community/presence', {
+        method: 'POST',
+        body: {
+          clientId: getCommunityClientId(),
+          name: getCommunityUserName(),
+          view,
+          activity: labelMap[view] || view
+        }
+      }).catch(() => {});
+    };
+    ping();
+    const id = setInterval(ping, 20000);
+    return () => clearInterval(id);
+  }, [view]);
+
   const isLight = theme === 'light';
   const preset = getThemeVariant(themeVariant);
   const aurora = preset.aurora || {};
   const auroraStops = isLight ? preset.lightStops : preset.darkStops;
   // Smooth full-page gradient for the themed variants (default keeps its plain surface).
   const themeStops = auroraStops && auroraStops.length >= 2 ? auroraStops : null;
-  const gradientBg = preset.id !== 'default' && themeStops
-    ? `radial-gradient(135% 105% at 50% 116%, ${themeStops[themeStops.length - 1]} 0%, ${themeStops[themeStops.length - 2]} 26%, ${themeStops[Math.max(themeStops.length - 3, 1)]} 52%, ${themeStops[0]} 100%)`
-    : null;
+  const gradientBg = customTheme?.bgTop && customTheme?.bgBottom
+    ? `linear-gradient(155deg, ${customTheme.bgTop} 0%, ${customTheme.bgBottom} 100%)`
+    : (preset.id !== 'default' && themeStops
+      ? `radial-gradient(135% 105% at 50% 116%, ${themeStops[themeStops.length - 1]} 0%, ${themeStops[themeStops.length - 2]} 26%, ${themeStops[Math.max(themeStops.length - 3, 1)]} 52%, ${themeStops[0]} 100%)`
+      : null);
 
   const renderView = () => {
     switch (view) {
@@ -40,6 +84,7 @@ function Shell() {
       case 'movies': return <MoviesView />;
       case 'ai': return <AiView />;
       case 'chat': return <ChatView />;
+      case 'hub': return <CommunityHubView />;
       case 'vms': return <VmsView />;
       case 'settings': return <SettingsView />;
       case 'admin':

@@ -354,6 +354,28 @@ export default function YouTubeSection({ joinedParty = null, onClearJoinedParty 
             <Users size={14} />
             <span>{ytParty ? `Party · ${ytParty.code}` : 'Watch Party'}</span>
           </button>
+          <button
+            type="button"
+            className="btn btn--sm"
+            onClick={async () => {
+              showToast('Summarizing video...');
+              try {
+                const res = await api('/api/ai/copilot', {
+                  method: 'POST',
+                  body: {
+                    kind: 'summarize_video',
+                    title: videoInfo?.title || activeVideo.title,
+                    description: videoInfo?.description || ''
+                  }
+                });
+                alert(res?.text || 'No summary available.');
+              } catch (err) {
+                showToast(err.message || 'Could not summarize');
+              }
+            }}
+          >
+            Summarize
+          </button>
         </div>
 
         <div className={ytParty && partyOpen ? 'wp-layout wp-layout--yt' : ''}>

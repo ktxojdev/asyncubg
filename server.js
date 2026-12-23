@@ -10,6 +10,7 @@ const forge = require('node-forge');
 const { execFile } = require('child_process');
 const { Readable } = require('stream');
 const pgDb = require('./lib/db');
+const community = require('./lib/community');
 const { searchGiphy } = require('./lib/giphy');
 
 // Load local .env (KEY=VALUE lines) without overriding real environment variables.
@@ -834,15 +835,20 @@ app.get(['/stream/yt/:id', '/api/stream/yt/:id'], (req, res) => {
 });
 
 // ==================== CLOUDFLARE WORKERS AI & DUCKDUCKGO WEB SEARCH ====================
-const CLOUDFLARE_ACCOUNT_ID = String(process.env.CLOUDFLARE_ACCOUNT_ID || process.env.CF_ACCOUNT_ID || '').trim();
-const CLOUDFLARE_API_TOKEN = String(process.env.CLOUDFLARE_API_TOKEN || process.env.CF_API_TOKEN || '').trim();
+function getCfAccountId() {
+  return community.getRuntimeKey('CLOUDFLARE_ACCOUNT_ID') || String(process.env.CF_ACCOUNT_ID || '').trim();
+}
+
+function getCfApiToken() {
+  return community.getRuntimeKey('CLOUDFLARE_API_TOKEN') || String(process.env.CF_API_TOKEN || '').trim();
+}
 
 function isCloudflareAiConfigured() {
-  return Boolean(CLOUDFLARE_ACCOUNT_ID && CLOUDFLARE_API_TOKEN);
+  return Boolean(getCfAccountId() && getCfApiToken());
 }
 
 function cloudflareAiUrl() {
-  return `https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions`;
+  return `https://api.cloudflare.com/client/v4/accounts/${getCfAccountId()}/ai/v1/chat/completions`;
 }
 
 const DEFAULT_CF_MODEL = '@cf/meta/llama-4-scout-17b-16e-instruct';
@@ -1211,7 +1217,7 @@ app.post('/api/ai/chat', async (req, res) => {
     if (!isCloudflareAiConfigured()) {
       return { ok: false, status: 0, data: null, error: 'Cloudflare Workers AI is not configured yet (missing CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_TOKEN).' };
     }
-    return callOpenAICompat(cloudflareAiUrl(), CLOUDFLARE_API_TOKEN, targetModel);
+    return callOpenAICompat(cloudflareAiUrl(), getCfApiToken(), targetModel);
   }
 
   try {
@@ -1247,7 +1253,7 @@ app.post('/api/ai/chat', async (req, res) => {
         if (errMsg) upstreamError = errMsg;
       }
     } else {
-      upstreamError = 'Cloudflare Workers AI keys are not set yet. Add CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN to GitHub Secrets and redeploy.';
+      upstreamError = 'Cloudflare Workers AI keys are not set yet. Open Admin Panel → Keys to paste CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN.';
     }
 
     if (chosenContent) {
@@ -1573,7 +1579,7 @@ Rules:
         const r = await fetch(cloudflareAiUrl(), {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${CLOUDFLARE_API_TOKEN}`,
+            'Authorization': `Bearer ${getCfApiToken()}`,
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({ model: fbModel, messages: msgs }),
@@ -2387,7 +2393,7 @@ app.get('/api/providers', (req, res) => {
       { id: '2embed', name: '2Embed', role: 'secondary' },
       { id: 'multiembed', name: 'MultiEmbed', role: 'secondary' }
     ],
-    tako: Boolean(String(process.env.TAKO_KEY || '').trim()),
+    tako: Boolean(community.getRuntimeKey('TAKO_KEY')),
     tmdb: tmdbConfigured,
     db: pgDb.isDbConfigured() ? 'postgres' : 'local'
   });
@@ -8784,6 +8790,240 @@ app.post('/api/watchparty/:code/chat/:id/react', async (req, res) => {
   } catch (err) {
     res.status(500).json({ error: err.message || 'Reaction failed' });
   }
+});
+
+// ==================== COMMUNITY HUB, KEYS, POLLS, MUSIC PARTY & CO-PILOT ====================
+app.get('/api/live/owner/keys', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  res.json({ ok: true, keys: community.getRuntimeKeyStatus() });
+});
+
+app.post('/api/live/owner/keys', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  try {
+    const keys = community.saveRuntimeKeys(req.body?.keys || {});
+    res.json({ ok: true, keys });
+  } catch (err) {
+    res.status(500).json({ error: err.message || 'Could not save keys' });
+  }
+});
+
+app.get('/api/community/lobby', (req, res) => {
+  res.json({ ok: true, ...community.getLobbySnapshot() });
+});
+
+app.post('/api/community/presence', (req, res) => {
+  const entry = community.updatePresence(req.body || {});
+  if (!entry) return res.status(400).json({ error: 'clientId required' });
+  res.json({ ok: true, entry });
+});
+
+app.get('/api/community/activity', (req, res) => {
+  res.json({ ok: true, activity: community.getActivity(req.query.limit || 20) });
+});
+
+app.get('/api/community/profile/:clientId', (req, res) => {
+  const profile = community.getProfile(req.params.clientId, req.query.name || 'Guest');
+  if (!profile) return res.status(400).json({ error: 'Invalid clientId' });
+  res.json({ ok: true, profile });
+});
+
+app.post('/api/community/xp', (req, res) => {
+  const profile = community.awardXp(req.body || {});
+  if (!profile) return res.status(400).json({ error: 'clientId required' });
+  res.json({ ok: true, profile });
+});
+
+app.get('/api/community/leaderboard', (req, res) => {
+  res.json({ ok: true, leaderboard: community.getLeaderboard(req.query.limit || 12) });
+});
+
+// Synced Listening Parties (Music)
+app.post('/api/music/party/create', (req, res) => {
+  const party = community.createMusicParty(req.body || {});
+  if (!party) return res.status(400).json({ error: 'hostClientId required' });
+  res.json({ ok: true, party });
+});
+
+app.get('/api/music/party/:code', (req, res) => {
+  const party = community.getMusicParty(req.params.code, {
+    clientId: req.query.clientId || '',
+    name: req.query.name || 'Guest'
+  });
+  if (!party) return res.status(404).json({ error: 'Listening Party not found' });
+  res.json({ ok: true, party });
+});
+
+app.post('/api/music/party/:code/sync', (req, res) => {
+  const party = community.syncMusicParty(req.params.code, req.body || {});
+  if (!party) return res.status(403).json({ error: 'Not host or party not found' });
+  res.json({ ok: true, party });
+});
+
+app.post('/api/music/party/:code/chat', (req, res) => {
+  const message = community.addMusicPartyMessage(req.params.code, req.body || {});
+  if (!message) return res.status(400).json({ error: 'Invalid message' });
+  res.json({ ok: true, message });
+});
+
+app.post('/api/music/party/:code/burst', (req, res) => {
+  const burst = community.burstMusicParty(req.params.code, req.body || {});
+  if (!burst) return res.status(404).json({ error: 'Party not found' });
+  res.json({ ok: true, burst });
+});
+
+app.post('/api/music/party/:code/leave', (req, res) => {
+  community.leaveMusicParty(req.params.code, req.body?.clientId);
+  res.json({ ok: true });
+});
+
+// Game Rooms & Quick Tournaments
+app.get('/api/games/rooms', (req, res) => {
+  res.json({ ok: true, rooms: community.listGameRooms() });
+});
+
+app.post('/api/games/rooms/create', (req, res) => {
+  const room = community.createGameRoom(req.body || {});
+  if (!room) return res.status(400).json({ error: 'hostClientId required' });
+  res.json({ ok: true, room });
+});
+
+app.get('/api/games/rooms/:code', (req, res) => {
+  const room = community.getGameRoom(req.params.code, {
+    clientId: req.query.clientId || '',
+    name: req.query.name || 'Guest'
+  });
+  if (!room) return res.status(404).json({ error: 'Game room not found' });
+  res.json({ ok: true, room });
+});
+
+app.post('/api/games/rooms/:code/score', (req, res) => {
+  const room = community.submitGameRoomScore(req.params.code, req.body || {});
+  if (!room) return res.status(400).json({ error: 'Room not found or invalid score' });
+  res.json({ ok: true, room });
+});
+
+// Cross-Device Save-State Sync
+app.post('/api/community/sync/save', (req, res) => {
+  const saved = community.saveSyncState(req.body || {});
+  res.json({ ok: true, ...saved });
+});
+
+app.get('/api/community/sync/:code', (req, res) => {
+  const entry = community.loadSyncState(req.params.code);
+  if (!entry) return res.status(404).json({ error: 'Sync code not found' });
+  res.json({ ok: true, ...entry });
+});
+
+// Shareable Custom Themes
+app.post('/api/community/themes', (req, res) => {
+  const saved = community.saveCustomTheme(req.body || {});
+  res.json({ ok: true, theme: saved });
+});
+
+app.get('/api/community/themes/:code', (req, res) => {
+  const entry = community.getCustomTheme(req.params.code);
+  if (!entry) return res.status(404).json({ error: 'Theme code not found' });
+  res.json({ ok: true, theme: entry });
+});
+
+// Community Requests & Live Polls
+app.get('/api/community/requests', (req, res) => {
+  res.json({ ok: true, requests: community.listRequests() });
+});
+
+app.post('/api/community/requests', (req, res) => {
+  const item = community.createRequest(req.body || {});
+  if (!item) return res.status(400).json({ error: 'Title required' });
+  res.json({ ok: true, request: item });
+});
+
+app.post('/api/community/requests/:id/vote', (req, res) => {
+  const item = community.toggleRequestVote(req.params.id, req.body?.clientId, req.body?.name);
+  if (!item) return res.status(404).json({ error: 'Request not found' });
+  res.json({ ok: true, request: item });
+});
+
+app.delete('/api/live/owner/requests/:id', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  community.deleteRequest(req.params.id);
+  res.json({ ok: true });
+});
+
+app.get('/api/community/polls', (req, res) => {
+  res.json({ ok: true, polls: community.listPolls() });
+});
+
+app.post('/api/community/polls/:id/vote', (req, res) => {
+  const poll = community.votePoll(req.params.id, req.body?.optionId, req.body?.clientId, req.body?.name);
+  if (!poll) return res.status(404).json({ error: 'Poll or option not found' });
+  res.json({ ok: true, poll });
+});
+
+app.post('/api/live/owner/polls', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  const poll = community.createPoll(req.body || {});
+  if (!poll) return res.status(400).json({ error: 'Question and at least 2 options required' });
+  res.json({ ok: true, poll });
+});
+
+app.delete('/api/live/owner/polls/:id', async (req, res) => {
+  const owner = await requireOwnerUser(req);
+  if (!owner) return res.status(403).json({ error: 'Owner access required' });
+  community.deletePoll(req.params.id);
+  res.json({ ok: true });
+});
+
+// Smart AI Co-Pilot (works with Cloudflare Workers AI + smart local fallback)
+app.post('/api/ai/copilot', async (req, res) => {
+  const { kind = 'pick_movie', title = '', description = '', mood = 'fun' } = req.body || {};
+  const prompt = kind === 'summarize_video'
+    ? `Summarize this video in 3 crisp bullet points:\nTitle: ${title}\nDescription: ${String(description || '').slice(0, 1200)}`
+    : kind === 'explain_game'
+      ? `Give a quick, fun 3-bullet beginner guide for the game "${title}".`
+      : `Recommend 3 great movies or TV shows for someone in a "${mood}" mood. Format as short bullets with title + 1-line pitch.`;
+
+  if (isCloudflareAiConfigured()) {
+    try {
+      const r = await fetch(cloudflareAiUrl(), {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${getCfApiToken()}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: DEFAULT_CF_MODEL,
+          messages: [{ role: 'user', content: prompt }],
+          max_tokens: 450
+        }),
+        signal: AbortSignal.timeout(12000)
+      });
+      const d = await r.json().catch(() => null);
+      const text = d?.choices?.[0]?.message?.content;
+      if (text) return res.json({ ok: true, source: 'cloudflare', text });
+    } catch {}
+  }
+
+  // Clean zero-key local fallback
+  if (kind === 'summarize_video') {
+    const snippet = String(description || '').replace(/\s+/g, ' ').trim().slice(0, 260);
+    return res.json({
+      ok: true,
+      source: 'local',
+      text: snippet
+        ? `• **Topic:** ${title}\n• **Overview:** ${snippet}${snippet.length >= 260 ? '…' : ''}\n• Add your Cloudflare key in **Admin Panel → Keys** for full AI summaries.`
+        : `• **Topic:** ${title}\n• No video description was returned.\n• Add your Cloudflare key in **Admin Panel → Keys** for AI summaries.`
+    });
+  }
+  return res.json({
+    ok: true,
+    source: 'local',
+    text: `• **Trending pick (${mood} mood):** Check the Top 10 row in **Movies & TV** and launch a **Watch Party**!\n• Add your Cloudflare key in **Admin Panel → Keys** to unlock personalized AI Co-Pilot picks.`
+  });
 });
 
 // Unknown page paths: API/asset-looking URLs get a real 404, anything else opens the Async app

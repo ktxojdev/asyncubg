@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Home, Cloud, Gamepad2, Music, Film, Sparkles, Settings,
-  Search, Sun, Moon, Shield, MessageSquare, MessagesSquare, Monitor
+  Search, Sun, Moon, Shield, MessageSquare, MessagesSquare, Monitor, Users
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getAdminToken } from '../lib/api';
@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { id: 'movies', label: 'Movies & TV', Icon: Film },
   { id: 'ai', label: 'AI', Icon: Sparkles },
   { id: 'chat', label: 'Chat', Icon: MessagesSquare },
+  { id: 'hub', label: 'Hub', Icon: Users },
   { id: 'vms', label: 'VMs', Icon: Monitor },
   { id: 'settings', label: 'Settings', Icon: Settings }
 ];

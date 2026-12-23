@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  Bell, Check, Clock, ExternalLink, Image as ImageIcon, Lock, Megaphone,
+  Activity, BarChart3, Bell, Check, Clock, ExternalLink, Image as ImageIcon, KeyRound, Lock, Megaphone,
   MessageSquare, Navigation, PartyPopper, Pencil, RefreshCw, RotateCcw,
   RotateCw, Search, Send, Shield, ShieldAlert, Sparkles, Trash2, Unlock,
   UserCheck, Users, X, Zap
@@ -60,6 +60,15 @@ export default function OwnerPanelView() {
   const [maintMsg, setMaintMsg] = useState('Async is undergoing quick maintenance. Back soon.');
   const [maintActive, setMaintActive] = useState(false);
   const [savingConfig, setSavingConfig] = useState(false);
+
+  // Runtime Server Keys & Polls/Activity
+  const [serverKeys, setServerKeys] = useState({});
+  const [keyDrafts, setKeyDrafts] = useState({ CLOUDFLARE_ACCOUNT_ID: '', CLOUDFLARE_API_TOKEN: '', TAKO_KEY: '', TMDB_API_KEY: '' });
+  const [savingKeys, setSavingKeys] = useState(false);
+  const [pollsList, setPollsList] = useState([]);
+  const [pollQuestion, setPollQuestion] = useState('');
+  const [pollOptions, setPollOptions] = useState('Movie Watch Party\nMusic Listening Party\nGame Tournament');
+  const [activityFeed, setActivityFeed] = useState([]);
 
   // Mass Actions
   const [massOverlayTitle, setMassOverlayTitle] = useState('Announcement');
@@ -152,15 +161,30 @@ export default function OwnerPanelView() {
     } catch {}
   }, [unlocked]);
 
+  const loadKeysAndPolls = useCallback(async () => {
+    if (!unlocked) return;
+    try {
+      const [kRes, pRes, aRes] = await Promise.all([
+        api('/api/live/owner/keys'),
+        api('/api/community/polls'),
+        api('/api/community/activity?limit=20')
+      ]);
+      if (kRes?.keys) setServerKeys(kRes.keys);
+      if (Array.isArray(pRes?.polls)) setPollsList(pRes.polls);
+      if (Array.isArray(aRes?.activity)) setActivityFeed(aRes.activity);
+    } catch {}
+  }, [unlocked]);
+
   useEffect(() => {
     if (!unlocked) return undefined;
     loadState();
+    loadKeysAndPolls();
     const id = setInterval(() => {
       loadState();
       if (activeCid) loadChat(activeCid);
     }, 2500);
     return () => clearInterval(id);
-  }, [unlocked, activeCid, loadState, loadChat]);
+  }, [unlocked, activeCid, loadState, loadKeysAndPolls, loadChat]);
 
   useEffect(() => {
     if (activeCid && unlocked) loadChat(activeCid);
@@ -447,6 +471,12 @@ export default function OwnerPanelView() {
             </button>
             <button type="button" className={tab === 'broadcast' ? 'on' : ''} onClick={() => setTab('broadcast')}>
               <Megaphone size={13} /> <span>Broadcast & Control</span>
+            </button>
+            <button type="button" className={tab === 'keys' ? 'on' : ''} onClick={() => { setTab('keys'); loadKeysAndPolls(); }}>
+              <KeyRound size={13} /> <span>Keys</span>
+            </button>
+            <button type="button" className={tab === 'polls' ? 'on' : ''} onClick={() => { setTab('polls'); loadKeysAndPolls(); }}>
+              <BarChart3 size={13} /> <span>Polls & Feed</span>
             </button>
           </div>
           <button type="button" className="pill-btn pill-btn--icon" onClick={loadState} title="Refresh now">
@@ -1141,6 +1171,187 @@ export default function OwnerPanelView() {
                       </button>
                     </div>
                     <div className="owner-visitor-card__sub">{a.message}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: SERVER RUNTIME KEYS (Saved privately on Lightsail, chmod 600) */}
+      {tab === 'keys' && (
+        <div className="owner-panel-box">
+          <div className="owner-panel-box__head">
+            <div>
+              <strong>Server API Keys (No GitHub Secrets Needed)</strong>
+              <div style={{ fontSize: 12, color: 'var(--ink3)', marginTop: 2 }}>
+                Saved privately on your Lightsail server in <code>data/runtime-keys.json</code> (chmod 600). Takes effect immediately — never committed to GitHub.
+              </div>
+            </div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 12 }}>
+            {[
+              { id: 'CLOUDFLARE_ACCOUNT_ID', label: 'Cloudflare Account ID', hint: 'Needed for Cloudflare Workers AI' },
+              { id: 'CLOUDFLARE_API_TOKEN', label: 'Cloudflare API Token', hint: 'Workers AI Read/Write token' },
+              { id: 'TAKO_KEY', label: 'Tako Relay Key', hint: 'Optional for Tako main movie stream relay' },
+              { id: 'TMDB_API_KEY', label: 'TMDB API Key', hint: 'Optional override for TMDB metadata' }
+            ].map(item => {
+              const info = serverKeys[item.id] || { configured: false, source: 'none', preview: '' };
+              return (
+                <div key={item.id} className="owner-visitor-card" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <strong style={{ fontSize: 13 }}>{item.label}</strong>
+                    <span className="owner-visitor-tag" style={{ color: info.configured ? '#4ade80' : 'var(--ink3)' }}>
+                      {info.configured ? `Set (${info.preview})` : 'Not set'}
+                    </span>
+                  </div>
+                  <div style={{ fontSize: 11.5, color: 'var(--ink3)' }}>{item.hint}</div>
+                  <input
+                    type="password"
+                    className="input"
+                    style={{ height: 34, fontSize: 12.5 }}
+                    placeholder={info.configured ? 'Paste new value to replace...' : `Paste ${item.id}...`}
+                    value={keyDrafts[item.id] || ''}
+                    onChange={e => setKeyDrafts(prev => ({ ...prev, [item.id]: e.target.value }))}
+                  />
+                  {info.configured && info.source === 'runtime' && (
+                    <button
+                      type="button"
+                      className="btn btn--sm btn--danger"
+                      style={{ alignSelf: 'flex-start', height: 26, fontSize: 11 }}
+                      onClick={async () => {
+                        try {
+                          const res = await api('/api/live/owner/keys', { method: 'POST', body: { keys: { [item.id]: '' } } });
+                          if (res?.keys) setServerKeys(res.keys);
+                          showToast(`Cleared ${item.id}`);
+                        } catch (err) {
+                          showToast(err.message);
+                        }
+                      }}
+                    >
+                      Clear saved key
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+            <button
+              type="button"
+              className="btn btn--primary"
+              disabled={savingKeys}
+              onClick={async () => {
+                const payload = {};
+                for (const [k, v] of Object.entries(keyDrafts)) {
+                  if (v && v.trim()) payload[k] = v.trim();
+                }
+                if (!Object.keys(payload).length) {
+                  showToast('Paste at least one key first');
+                  return;
+                }
+                setSavingKeys(true);
+                try {
+                  const res = await api('/api/live/owner/keys', { method: 'POST', body: { keys: payload } });
+                  if (res?.keys) setServerKeys(res.keys);
+                  setKeyDrafts({ CLOUDFLARE_ACCOUNT_ID: '', CLOUDFLARE_API_TOKEN: '', TAKO_KEY: '', TMDB_API_KEY: '' });
+                  showToast('Keys saved & live immediately!');
+                } catch (err) {
+                  showToast('Failed to save keys', err.message);
+                } finally {
+                  setSavingKeys(false);
+                }
+              }}
+            >
+              <KeyRound size={14} /> {savingKeys ? 'Saving...' : 'Save Keys Live'}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 5: LIVE POLLS & COMMUNITY ACTIVITY FEED */}
+      {tab === 'polls' && (
+        <div className="owner-dash__split">
+          <div className="owner-panel-box">
+            <div className="owner-panel-box__head">
+              <strong>Create Live Poll</strong>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <input
+                className="input"
+                placeholder="Poll question (e.g. Next Watch Party movie?)"
+                value={pollQuestion}
+                onChange={e => setPollQuestion(e.target.value)}
+              />
+              <textarea
+                className="textarea"
+                placeholder="One option per line..."
+                value={pollOptions}
+                onChange={e => setPollOptions(e.target.value)}
+              />
+              <button
+                type="button"
+                className="btn btn--primary btn--sm"
+                style={{ alignSelf: 'flex-start' }}
+                onClick={async () => {
+                  const opts = pollOptions.split('\n').map(s => s.trim()).filter(Boolean);
+                  if (!pollQuestion.trim() || opts.length < 2) {
+                    showToast('Enter a question and at least 2 options');
+                    return;
+                  }
+                  try {
+                    const res = await api('/api/live/owner/polls', { method: 'POST', body: { question: pollQuestion.trim(), options: opts } });
+                    if (res?.poll) {
+                      setPollQuestion('');
+                      showToast('Live poll published to Hub!');
+                      loadKeysAndPolls();
+                    }
+                  } catch (err) {
+                    showToast(err.message);
+                  }
+                }}
+              >
+                Publish Live Poll
+              </button>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 10 }}>
+              {pollsList.map(p => (
+                <div key={p.id} className="owner-visitor-card">
+                  <div className="owner-visitor-card__top">
+                    <strong>{p.question}</strong>
+                    <button
+                      type="button"
+                      className="owner-visitor-pencil"
+                      style={{ marginLeft: 'auto' }}
+                      onClick={async () => {
+                        await api(`/api/live/owner/polls/${encodeURIComponent(p.id)}`, { method: 'DELETE' });
+                        loadKeysAndPolls();
+                      }}
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                  </div>
+                  <div className="owner-visitor-card__meta">
+                    {p.options.map(o => `${o.label} (${o.votes?.length || 0})`).join(' · ')}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="owner-panel-box">
+            <div className="owner-panel-box__head">
+              <strong>Live Community Activity Feed ({activityFeed.length})</strong>
+            </div>
+            {activityFeed.length === 0 ? (
+              <div className="owner-live__empty">No community events yet.</div>
+            ) : (
+              <div className="owner-live__list" style={{ maxHeight: 460 }}>
+                {activityFeed.map(a => (
+                  <div key={a.id} className="owner-visitor-card">
+                    <div className="owner-visitor-card__sub">{a.text}</div>
+                    <div className="owner-visitor-card__meta">{formatAgo(a.createdAt)}</div>
                   </div>
                 ))}
               </div>

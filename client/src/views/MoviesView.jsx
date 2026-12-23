@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft, Calendar, Check, ChevronDown, ChevronLeft, ChevronRight,
-  Clock, Film, Heart, Info, ListVideo, Play, RotateCw, Search, Star, Users, X
+  Clock, Film, Heart, Info, ListVideo, Play, RotateCw, Search, Sparkles, Star, Users, X
 } from 'lucide-react';
 import { api, apiUrl } from '../lib/api';
 import { useApp } from '../context/AppContext';
@@ -151,6 +151,23 @@ export default function MoviesView() {
   const [joinCodeInput, setJoinCodeInput] = useState('');
   const [joiningParty, setJoiningParty] = useState(false);
   const [bursts, setBursts] = useState([]);
+  const [copilotOpen, setCopilotOpen] = useState(false);
+  const [copilotMood, setCopilotMood] = useState('chill sci-fi');
+  const [copilotText, setCopilotText] = useState('');
+  const [copilotBusy, setCopilotBusy] = useState(false);
+
+  const runMovieCopilot = async () => {
+    setCopilotBusy(true);
+    setCopilotText('');
+    try {
+      const res = await api('/api/ai/copilot', { method: 'POST', body: { kind: 'pick_movie', mood: copilotMood } });
+      setCopilotText(res?.text || 'No recommendation returned.');
+    } catch (err) {
+      setCopilotText(err.message || 'Co-Pilot unavailable');
+    } finally {
+      setCopilotBusy(false);
+    }
+  };
 
   const triggerBurst = useCallback((b) => {
     const id = b?.id || ('b_' + Date.now() + Math.random());
@@ -801,6 +818,15 @@ export default function MoviesView() {
           >
             <Users size={14} /> <span>Watch Party</span>
           </button>
+          <button
+            type="button"
+            className="btn btn--sm"
+            style={{ height: 36 }}
+            onClick={() => setCopilotOpen(o => !o)}
+            title="AI Movie Co-Pilot"
+          >
+            <Sparkles size={14} /> <span>AI Pick</span>
+          </button>
           {tab !== 'youtube' && (
             <form className="search-box" style={{ width: 250 }} onSubmit={handleSearch}>
               <Search size={14} />
@@ -809,6 +835,26 @@ export default function MoviesView() {
           )}
         </div>
       </div>
+
+      {copilotOpen && (
+        <div className="card" style={{ marginBottom: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+              <Sparkles size={14} style={{ color: 'var(--brand)' }} /> AI Co-Pilot — What should we watch?
+            </strong>
+            <button type="button" className="ibtn" style={{ width: 28, height: 28 }} onClick={() => setCopilotOpen(false)}><X size={14} /></button>
+          </div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <input className="input" style={{ height: 34, flex: 1, minWidth: 180 }} placeholder="Mood (e.g. funny action, cozy mystery, sci-fi)..." value={copilotMood} onChange={e => setCopilotMood(e.target.value)} />
+            <button type="button" className="btn btn--brand btn--sm" style={{ height: 34 }} disabled={copilotBusy} onClick={runMovieCopilot}>
+              {copilotBusy ? 'Thinking...' : 'Get Picks'}
+            </button>
+          </div>
+          {copilotText && (
+            <div style={{ fontSize: 13, color: 'var(--ink2)', whiteSpace: 'pre-wrap', lineHeight: 1.55 }}>{copilotText}</div>
+          )}
+        </div>
+      )}
 
       {tab === 'youtube' ? (
         <YouTubeSection
