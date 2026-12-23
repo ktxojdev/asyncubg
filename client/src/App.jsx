@@ -21,6 +21,7 @@ import MoviesView from './views/MoviesView';
 import AiView from './views/AiView';
 import ChatView from './views/ChatView';
 import VmsView from './views/VmsView';
+import SocialsView from './views/SocialsView';
 import CommunityHubView from './views/CommunityHubView';
 import SettingsView from './views/SettingsView';
 import OwnerPanelView from './views/OwnerPanelView';
@@ -114,7 +115,8 @@ function Shell() {
       case 'movies': return <MoviesView />;
       case 'ai': return <AiView />;
       case 'chat': return <ChatView />;
-      case 'hub': return <CommunityHubView />;
+      case 'social':
+      case 'hub': return <SocialsView />;
       case 'vms': return <VmsView />;
       case 'settings': return <SettingsView />;
       case 'admin':

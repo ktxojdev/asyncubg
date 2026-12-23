@@ -12,7 +12,7 @@ const NAV_ITEMS = [
   { id: 'movies', label: 'Movies & TV', Icon: Film },
   { id: 'ai', label: 'AI', Icon: Sparkles },
   { id: 'chat', label: 'Chat', Icon: MessagesSquare },
-  { id: 'hub', label: 'Hub', Icon: Users },
+  { id: 'social', label: 'Social', Icon: Users },
   { id: 'vms', label: 'VMs', Icon: Monitor },
   { id: 'settings', label: 'Settings', Icon: Settings }
 ];

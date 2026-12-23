@@ -9078,6 +9078,59 @@ app.post('/api/live/mod/login', (req, res) => {
   res.json({ ok: true, mod: match });
 });
 
+// ---------- Socials by Async (Twitter/X + Threads + IG + YT Real Feed) ----------
+app.get('/api/socials/posts', (req, res) => {
+  const data = community.listSocialPosts({
+    clientId: String(req.query.clientId || ''),
+    tab: String(req.query.tab || 'foryou'),
+    q: String(req.query.q || '')
+  });
+  res.json({ ok: true, ...data });
+});
+
+app.post('/api/socials/posts', (req, res) => {
+  const post = community.createSocialPost(req.body || {});
+  if (!post) return res.status(400).json({ error: 'Write a post or attach an image/video URL.' });
+  res.json({ ok: true, post });
+});
+
+app.post('/api/socials/posts/:id/like', (req, res) => {
+  const post = community.toggleSocialPostField(req.params.id, 'likes', req.body?.clientId);
+  if (!post) return res.status(404).json({ error: 'Post not found' });
+  res.json({ ok: true, post });
+});
+
+app.post('/api/socials/posts/:id/repost', (req, res) => {
+  const post = community.toggleSocialPostField(req.params.id, 'reposts', req.body?.clientId);
+  if (!post) return res.status(404).json({ error: 'Post not found' });
+  res.json({ ok: true, post });
+});
+
+app.post('/api/socials/posts/:id/bookmark', (req, res) => {
+  const post = community.toggleSocialPostField(req.params.id, 'bookmarks', req.body?.clientId);
+  if (!post) return res.status(404).json({ error: 'Post not found' });
+  res.json({ ok: true, post });
+});
+
+app.post('/api/socials/posts/:id/reply', (req, res) => {
+  const out = community.addSocialReply(req.params.id, req.body || {});
+  if (!out) return res.status(400).json({ error: 'Reply text required' });
+  res.json({ ok: true, ...out });
+});
+
+app.delete('/api/socials/posts/:id', (req, res) => {
+  const cid = String(req.body?.clientId || req.query.clientId || '');
+  const ok = community.deleteSocialPost(req.params.id, cid);
+  if (!ok) return res.status(404).json({ error: 'Post not found or unauthorized' });
+  res.json({ ok: true });
+});
+
+app.post('/api/socials/follow', (req, res) => {
+  const out = community.toggleSocialFollow(req.body?.clientId, req.body?.handle);
+  if (!out) return res.status(400).json({ error: 'clientId and handle required' });
+  res.json({ ok: true, ...out });
+});
+
 // Smart AI Co-Pilot (works with Cloudflare Workers AI + smart local fallback)
 app.post('/api/ai/copilot', async (req, res) => {
   const { kind = 'pick_movie', title = '', description = '', mood = 'fun' } = req.body || {};

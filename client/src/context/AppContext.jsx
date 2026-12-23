@@ -13,6 +13,8 @@ export const VIEW_TITLES = {
   movies: 'Movies & TV',
   ai: 'AI',
   chat: 'Chat',
+  social: 'Socials by Async',
+  hub: 'Socials by Async',
   vms: 'VMs',
   settings: 'Settings',
   admin: 'Admin Panel'

@@ -644,14 +644,14 @@ html[data-theme-variant] .hero__tagline {
 }
 
 html[data-theme-variant] .hero__gif {
-  width: 96px;
+  width: 156px;
   height: auto;
-  max-height: 96px;
+  max-height: 156px;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: 16px;
   border: 1px solid var(--rk-line-hi);
   box-shadow: var(--shadow-sm);
-  margin: 2px 0 4px;
+  margin: 4px 0 6px;
   display: block;
 }
 
@@ -945,7 +945,9 @@ html[data-theme-variant] .theme-swatch {
 
 html[data-theme-variant] .btn:active,
 html[data-theme-variant] .pill-btn:active,
-html[data-theme-variant] .hero__nudge:active,
+html[data-theme-variant] .hero__nudge:active {
+  transform: translateX(-50%) scale(0.975);
+}
 html[data-theme-variant] .hero__discord:active {
   transform: scale(0.975);
 }
